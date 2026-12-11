@@ -11,23 +11,9 @@
 <header class="masthead">
 <div class="shell">
 <a href="./">國際金融早報</a>
-<nav class="view-nav" aria-label="早報功能">
-<a class="reports-link" href="#reports">正式早報</a>
-<a class="selection-link" href="#candidates">候選選稿</a>
-</nav>
 </div>
 </header>
 <section class="hero"><div class="shell"><h1>國際金融早報</h1></div></section>
-<section class="shell panel candidates" id="candidates" aria-labelledby="candidate-title">
-<h2 id="candidate-title">早報候選</h2>
-<p class="status" id="candidate-status" aria-live="polite">正在載入候選新聞。</p>
-<form id="candidate-form">
-<fieldset hidden disabled><legend>勾選兩則新聞</legend><div id="candidate-options"></div></fieldset>
-<p id="candidate-help">候選公布後，勾選兩則即可前往 GitHub 送出。</p>
-<button type="submit" disabled>前往 GitHub 送出選擇</button>
-</form>
-<noscript>啟用 JavaScript 後即可查看候選與選稿。</noscript>
-</section>
 <main class="shell" id="reports">
 <aside class="panel archive" aria-labelledby="archive-title">
 <h2 id="archive-title">查找歷史</h2>
@@ -78,6 +64,5 @@ if (items.length) {
   selectIssue();
 }
 </script>
-<script src="candidates.js" defer></script>
 </body>
 </html>
