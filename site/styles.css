@@ -36,3 +36,6 @@ time, .status { color: #435e64; }
 @media (max-width: 45rem) { main { grid-template-columns: 1fr; } .archive { order: 1; } }
 .feature { display: block; max-width: 53rem; }
 .fomc-link { float: right; margin-inline-start: 1rem; color: #0c5a56; }
+
+.masthead .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.masthead .selection-link { color: #0c5a56; }
