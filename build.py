@@ -4,8 +4,15 @@ from pathlib import Path
 import re
 import sys
 
+from markdown_it import MarkdownIt
+
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1])
+markdown = MarkdownIt("commonmark", {"html": False, "breaks": True}).enable("table")
+markdown.renderer.rules["table_open"] = (
+    lambda *_: '<div class="table-scroll" tabindex="0" role="region" aria-label="資料表"><table>\n'
+)
+markdown.renderer.rules["table_close"] = lambda *_: "</table></div>\n"
 reports = []
 for source in sorted((root / "reports").glob("*.txt"), reverse=True):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source.stem):
@@ -14,11 +21,8 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
     title, _, body = source.read_text(encoding="utf-8").strip().partition("\n")
     if not title.strip() or not body.strip():
         raise ValueError(f"Report requires a title and body: {source.name}")
-    paragraphs = "\n".join(
-        f"<p>{escape(paragraph.strip())}</p>"
-        for paragraph in re.split(r"\n\s*\n", body.strip())
-    )
-    reports.append((day, escape(title.strip()), paragraphs))
+    body = re.sub(r"<br\s*/?>", "\n", body.strip(), flags=re.IGNORECASE)
+    reports.append((day, escape(title.strip()), markdown.render(body)))
 
 template = (root / "site/index.html").read_text(encoding="utf-8")
 archive = "\n".join(
@@ -29,8 +33,8 @@ archive = "\n".join(
 articles = "\n".join(
     f'<article id="issue-{day}"><time datetime="{day}">{day}</time>'
     f'<h2>{title}</h2><div class="edition">清晨正式稿</div>'
-    f'<div class="copy">{paragraphs}</div></article>'
-    for day, title, paragraphs in reports
+    f'<div class="copy">{body_html}</div></article>'
+    for day, title, body_html in reports
 )
 slots = {
     "COUNT": f"共 {len(reports)} 期",
