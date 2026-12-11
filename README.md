@@ -8,3 +8,5 @@ GitHub Pages 以 GitHub Actions 作為發布來源。主分支為 `main`。
 若由外部排程寫入 GitHub，請使用有該儲存庫內容寫入權限的 GitHub App 或細粒度權杖。若改由同一儲存庫的 GitHub Actions 使用預設 GITHUB_TOKEN 提交稿件，請在同一個工作流程銜接部署，因為該權杖產生的 push 不會觸發另一個工作流程。
 
 本機先執行 `python3 -m pip install -r requirements.txt`，建置指令為 `python3 build.py _site`。
+
+包含 Markdown「FOMC專題」或「FOMC 報告」小標的早報，會自動產生 `fomc/YYYY-MM-DD/` 獨立頁及當期入口。
