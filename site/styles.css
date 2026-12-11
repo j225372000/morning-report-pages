@@ -47,3 +47,9 @@ time, .status { color: #435e64; }
 .candidates input[type="checkbox"] { width: auto; min-height: 0; accent-color: #0c5a56; }
 .candidates button { font: inherit; padding: .5rem .85rem; border: 1px solid #0c5a56; border-radius: .45rem; background: #0c5a56; color: white; }
 .candidates button:disabled { opacity: .55; }
+
+.view-nav { display: flex; flex-wrap: wrap; gap: .3rem .65rem; }
+.view-nav a { padding: .35rem .65rem; border-radius: .45rem; }
+body:not(:has(#candidates:target)) .reports-link,
+body:has(#candidates:target) .selection-link { background: #e8f4ef; color: #0c5a56; }
+#candidates:not(:target), #candidates:target ~ #reports { display: none; }

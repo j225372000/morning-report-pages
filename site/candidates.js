@@ -2,6 +2,8 @@ const candidateStatus = document.getElementById('candidate-status');
 const candidateForm = document.getElementById('candidate-form');
 const candidateOptions = document.getElementById('candidate-options');
 const candidateSubmit = candidateForm.querySelector('button');
+const candidateFieldset = candidateForm.querySelector('fieldset');
+const candidateHelp = document.getElementById('candidate-help');
 
 async function showCandidates() {
   const response = await fetch('candidates.json', {cache: 'no-store'});
@@ -54,7 +56,9 @@ async function showCandidates() {
     issueUrl.searchParams.set('body', `出刊日：${date}\n選號：${selected.map(choice => choice.value).join('＋')}`);
     location.assign(issueUrl);
   });
-  candidateForm.hidden = false;
+  candidateFieldset.hidden = false;
+  candidateFieldset.disabled = false;
+  candidateHelp.textContent = '請用 j225372000 帳號在 GitHub 確認建立 Issue，才算完成選稿。';
   refreshSelection();
   const delay = deadline - Date.now();
   if (delay > 0 && delay <= 2_147_483_647) setTimeout(refreshSelection, delay);
