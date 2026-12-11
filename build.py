@@ -65,7 +65,8 @@ output.mkdir(parents=True, exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf-8")
 
 copyfile(root / "site/styles.css", output / "styles.css")
-copyfile(root / "site/manual-test.html", output / "manual-test.html")
+for test_page in (root / "site").glob("manual-test*.html"):
+    copyfile(test_page, output / test_page.name)
 
 feature_template = (root / "site/fomc.html").read_text(encoding="utf-8")
 for day, versions in features.items():
