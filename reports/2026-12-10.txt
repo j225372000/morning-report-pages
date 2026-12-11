@@ -1,0 +1,65 @@
+2026-12-10 國際金融早報
+## 隔夜檢查
+
+查核區間：2026-12-09 23:34:32 至 2026-12-10 06:06:08（臺北時間）。加拿大央行記者會更新見 D01，Fed 凌晨公布結果見 D02 與 FOMC 專題。市場資料涵蓋 05:30 後發布的收盤稿。
+
+## 第一級經濟數據新聞
+
+| 檢查點 | 臺北發布時間 | 實際值 | 預期值 | 前值／修正值 | 來源 |
+| --- | --- | --- | --- | --- | --- |
+| D01 加拿大隔夜利率 | 2026-12-09 22:45 | 2.75%，升25基點 | 2.75% | 2.50%；利率無修正 | BoC官方決議；FRC日曆 |
+| D02 美國利率與會後文件 | 2026-12-10 03:00；記者會03:30 | 4.00%–4.25%，升25基點；12–0 | 上限4.25%（日曆口徑） | 3.75%–4.00%；利率無修正 | Fed當期官方發布；FRC日曆 |
+
+### D01｜【加拿大連續升息，利率回到中性區間中段】
+
+加拿大央行升息1碼，將隔夜利率由2.50%調至2.75%，符合預期，為連續第二次升息。央行指出，上半年國民帳上修後，前三季成長速度達2.4%，經濟閒置程度低於原估；10月通膨3.1%，排除汽油為2.2%，仍須防範成本廣泛轉嫁。Macklem表示，利率已回到中性區間中段，政策適合因應後續風險，並刪去先前可能續升息的措辭。Reuters報導，市場將明年兩次升息押注調整為6月一次，加幣初步貶約0.1%；後續路徑仍取決於成本傳導及景氣，而非已承諾再升息。
+
+官方來源：[BoC決議](https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/)｜[記者會開場稿](https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/)。<br />完整媒體：[Reuters記者會後解讀](https://www.reuters.com/markets/us/bank-canada-hikes-rates-says-it-is-well-placed-manage-risks-2026-12-09/)，12月9日發稿，本次06:06前重新讀取更新版。國民帳上半年上修，官方未於此稿列完整修正前分項，未猜填。
+
+### D02｜【Fed一致升息，政策由暫停轉為進一步緊縮】
+
+Fed在12月會議一致升息25個基點，將聯邦資金利率目標區間提高至4.00%–4.25%，並維持準備金充裕框架。這不只是政策利率由暫停轉為上調：10月仍有兩名委員主張升息、最終卻維持利率不變，本次則形成12–0的緊縮共識；聲明也刪除等待更多資訊再判斷政策立場的語句，改稱本次行動有助通膨及時回到2%。Implementation Note同步上調IORB至4.15%、常備附買回利率至4.25%、隔夜逆回購利率至4.00%，資產負債表操作仍以維持充裕準備金為核心，沒有宣布量化緊縮或再投資制度的新方向。
+
+官方來源：[本次聲明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2)｜[前次聲明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm)｜[執行細則](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm)，本次發布時間2026-12-10 03:00臺北。<br />完整媒體：[Reuters政策及市場反應](https://www.reuters.com/business/view-fed-unanimously-raises-rates-by-quarter-point-2026-12-09/)。其收盤後更新版記載美股接近平盤、10年期殖利率下降、美元回吐早先升幅；僅作D02反應核對，不與下列市場主來源數值混算。<br />預期值核對：[FRC日曆](https://www.researchfrc.com/economic-calendar)｜[Scotiabank日曆](https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html)。
+
+## 壹、國際重大新聞
+
+### N01｜【ECB續升息預期略占多數，明年路徑仍有分歧】
+
+Reuters調查顯示，73名經濟學家全數預期ECB於12月17日升息1碼至2.75%，其中38人預期明年第一季再升至3%。相較上月多數預期本月結束升息，能源通膨壓力使續升看法略占上風。然而，34人仍預期本月為最後一次升息，調查反映的是經濟學家預測，並非ECB承諾，明年路徑尚未形成一致看法。
+
+來源：Reuters；2026-12-09 20:22:33（Asia/Taipei）。交叉來源：尚無（Reuters原始調查）。<br />[N01完整新聞](https://www.reuters.com/world/ecb-hike-rates-december-17-again-next-quarter-economists-say-2026-12-09/)
+
+### N02｜【歐盟提案加快貿易反制，分散關鍵供應依賴】
+
+歐盟執委會公布DiversifyEU提案，擬支援企業轉換供應商，並擴大快速限制外國業者進入單一市場的權限，以降低關鍵供應依賴。相較現行反制程序，方案著重縮短調查及表決時間，工具涵蓋關稅、配額及部分服務與投資限制。措施仍屬提案，企業不受強制採購目標約束；能否降低供應風險，取決於後續授權範圍與啟動條件。
+
+主來源：AP；2026-12-09 22:45:14（Asia/Taipei）。交叉來源：Reuters；2026-12-09 23:06:25（Asia/Taipei）。<br />[N02完整新聞](https://apnews.com/article/eu-china-trade-tariffs-critical-minerals-21e5e5a7a61b5b94ccefcebe312c1884)｜[Reuters完整交叉解說](https://www.reuters.com/world/china/what-are-eu-plans-cut-high-risk-reliance-countries-like-china-2026-12-09/)
+
+## 貳、國際金融市場
+
+### 一、美股
+
+Fed較鷹派的利率展望一度引發賣壓，隨長天期美債殖利率回落及半導體股撐盤，美股尾盤收復跌幅。12月9日收盤，道瓊下跌3.63點（0.01%）至50,735.17點，S&P 500上漲0.99點（0.01%）至7,258.07點，那斯達克上漲37.28點（0.16%）至24,063.38點，費城半導體上漲294.32點（3.29%）至9,228.14點。
+
+S01來源：[鉅亨網完整盤後稿](https://news.cnyes.com/news/id/6686570)，2026-12-10 05:47臺北；交易日2026-12-09，美股現貨收盤為臺北12月10日05:00。[Reuters完整交叉核對](https://www.reuters.com/business/us-stock-futures-edge-down-after-recovery-fed-focus-2026-12-09/)。
+
+### 二、匯債市場
+
+**美元指數**<br />美元在升息決議後一度走強，隨主席記者會進行而回吐漲幅；Reuters引述交易員認為，主席對供給衝擊的說明使市場降低對更鷹派訊號的解讀。依鉅亨網明列的12月10日05:30臺北時間報價，美元指數為104.5897，下跌0.1365%；此為12月9日紐約尾盤觀察值。
+
+F01主來源：[Reuters／MarketScreener完整外匯稿](https://www.marketscreener.com/news/us-dollar-jumps-after-fed-delivers-hawkish-rate-hike-ce7850dbda8cf423)，更新於2026-12-10 05:42臺北；報價核對：[鉅亨網完整匯市稿](https://news.cnyes.com/news/id/6686407)，05:33發布，明列05:30報價。
+
+**美國10年期公債**<br />投資人期待升息有助抑制通膨，長天期美債價格走高。鉅亨網12月10日05:47臺北時間盤後稿記載，12月9日紐約尾盤10年期公債殖利率回落至約4.96%，下跌約7個基點；採用該稿同一時點與口徑，未與其他盤中報價混算。
+
+B01來源：[鉅亨網完整盤後稿](https://news.cnyes.com/news/id/6686570)，2026-12-10 05:47臺北；與S01共用同篇完整綜述。殖利率為12月9日紐約尾盤報價，非美國財政部殖利率曲線估值。
+
+## FOMC專題｜鷹派但仍保留資料依賴
+
+本節補充 D02 的政策分析，依官方發布文件核對。
+
+SEP與點陣圖把鷹派訊號具體化：2026年實質GDP成長中位數上修至2.9%，2027年核心PCE上修至2.7%，2027年底政策利率中位數由4.1%大幅升至4.6%。2027年點位中，9人在4.625%、8人在4.875%，代表大多數參與者的基準路徑至少包含再升息兩碼，且相當多人預期三碼；但2028–2029年利率中位數回落，顯示「更高、維持更久」而非無限期升息。主席Kevin Warsh不提交個人利率預測，因此不能把4.6%的中位數直接視為主席承諾。
+
+記者會沒有削弱上述鷹派訊號。Warsh明確表示通膨仍過高、會議前趨勢顯示需要進一步行動，並稱Fed必須嚴肅、穩健、審慎且果斷；他同時拒絕Fed已落後曲線的說法，指出第四季成長看來相當強勁、企業固定投資增速亮眼。對下一步則保留條件性：金融情勢自9月以來已收緊，但尚難稱整體偏緊；美元升值會向下壓抑通膨。綜合聲明、SEP與記者會，本次相較10月為明確轉鷹，政策重心在恢復2%通膨可信度；反向風險是金融情勢與美元已自行收緊，若核心通膨明顯降溫或勞動市場轉弱，連續升息節奏仍可能放慢。
+
+資料界線：已取得官方主席開場稿，文件標示PRELIMINARY，僅含開場、未含完整問答；不稱為官方完整問答逐字稿。記者問答部分仍以Reuters即時全文交叉核對。<br />官方：[會議行事曆](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)｜[本次會議頁](https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm)｜[SEP與點陣圖](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm)｜[主席開場稿](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf)。<br />聲明、執行細則及SEP於臺北12月10日03:00發布，記者會03:30開始，因此今日符合正式會後交付日門檻。
