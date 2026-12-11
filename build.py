@@ -28,7 +28,14 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
     if not title.strip() or not body.strip():
         raise ValueError(f"Report requires a title and body: {source.name}")
     body = re.sub(r"<br\s*/?>", "\n", body.strip(), flags=re.IGNORECASE)
-    reports.append((day, escape(title.strip()), markdown.render(body)))
+    title = title.strip()
+    evening_suffix = "｜晚間正式稿"
+    evening = title.endswith(evening_suffix)
+    edition = "晚間正式稿" if evening else "清晨正式稿"
+    title = title.removesuffix(evening_suffix).strip()
+    if not title:
+        raise ValueError(f"Report requires a title: {source.name}")
+    reports.append((day, escape(title), edition, markdown.render(body)))
 for source in sorted((root / "fomc-reports").glob("*.txt"), reverse=True):
     match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(V[123])", source.stem)
     if not match:
@@ -43,7 +50,7 @@ template = (root / "site/index.html").read_text(encoding="utf-8")
 archive = "\n".join(
     f'<li><a class="issue-link" href="#issue-{day}" data-date="{day}">'
     f'{day}<br>{title}</a></li>'
-    for day, title, _ in reports
+    for day, title, _, _ in reports
 )
 feature_links = {
     day: f'<a class="fomc-link" href="fomc/{day}/">FOMC 報告</a>'
@@ -51,9 +58,9 @@ feature_links = {
 }
 articles = "\n".join(
     f'<article id="issue-{day}"><time datetime="{day}">{day}</time>'
-    f'<h2>{title}</h2><div class="edition">清晨正式稿{feature_links.get(day, "")}</div>'
+    f'<h2>{title}</h2><div class="edition">{edition}{feature_links.get(day, "")}</div>'
     f'<div class="copy">{body_html}</div></article>'
-    for day, title, body_html in reports
+    for day, title, edition, body_html in reports
 )
 slots = {
     "COUNT": f"共 {len(reports)} 期",
