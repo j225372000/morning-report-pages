@@ -9,4 +9,5 @@ GitHub Pages 以 GitHub Actions 作為發布來源。主分支為 `main`。
 
 本機先執行 `python3 -m pip install -r requirements.txt`，建置指令為 `python3 build.py _site`。
 
-包含 Markdown「FOMC專題」或「FOMC 報告」小標的早報，會自動產生 `fomc/YYYY-MM-DD/` 獨立頁及當期入口。
+
+FOMC 獨立頁使用 FOMC 技能驗收的完整報告。在 `fomc-reports/YYYY-MM-DD-V2.txt` 保存 V2，首行為標題，其後為完整 Markdown。V3 另存 `fomc-reports/YYYY-MM-DD-V3.txt`，同頁依版本由新至舊排列。

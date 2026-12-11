@@ -2,7 +2,7 @@ name: 發布每日早報
 on:
   push:
     branches: [main]
-    paths: ['reports/**', 'site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml']
+    paths: ['reports/**', 'fomc-reports/**', 'site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 concurrency:

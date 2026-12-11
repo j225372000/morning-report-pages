@@ -18,28 +18,6 @@ def render_page(template, slots):
     return re.sub(r"<!-- ([A-Z]+) -->", lambda match: slots[match[1]], template)
 
 
-def fomc_section(body):
-    """Find the FOMC report and keep its subsections up to the next peer heading."""
-    tokens = markdown.parse(body)
-    headings = [
-        (token.tag, token.map, tokens[index + 1].content.strip())
-        for index, token in enumerate(tokens)
-        if token.type == "heading_open" and token.level == 0
-    ]
-    lines = body.splitlines()
-    for index, (level, (_, start), title) in enumerate(headings):
-        if not re.match(r"FOMC\s*(?:專題|完整報告|會後報告|報告)", title, re.IGNORECASE):
-            continue
-        end = next(
-            (position[0] for tag, position, _ in headings[index + 1:] if tag <= level),
-            len(lines),
-        )
-        section = "\n".join(lines[start:end]).strip()
-        if section:
-            return title, section
-    return None
-
-
 reports = []
 features = {}
 for source in sorted((root / "reports").glob("*.txt"), reverse=True):
@@ -51,9 +29,15 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
         raise ValueError(f"Report requires a title and body: {source.name}")
     body = re.sub(r"<br\s*/?>", "\n", body.strip(), flags=re.IGNORECASE)
     reports.append((day, escape(title.strip()), markdown.render(body)))
-    feature = fomc_section(body)
-    if feature:
-        features[day] = feature
+for source in sorted((root / "fomc-reports").glob("*.txt"), reverse=True):
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(V[123])", source.stem)
+    if not match:
+        raise ValueError(f"Invalid FOMC report filename: {source.name}")
+    day, version = date.fromisoformat(match[1]), match[2]
+    title, _, body = source.read_text(encoding="utf-8").strip().partition("\n")
+    if not title.strip() or not body.strip():
+        raise ValueError(f"FOMC report requires a title and body: {source.name}")
+    features.setdefault(day, []).append((version, escape(title.strip()), markdown.render(body)))
 
 template = (root / "site/index.html").read_text(encoding="utf-8")
 archive = "\n".join(
@@ -83,12 +67,15 @@ output.mkdir(parents=True, exist_ok=True)
 copyfile(root / "site/styles.css", output / "styles.css")
 
 feature_template = (root / "site/fomc.html").read_text(encoding="utf-8")
-for day, (title, body) in features.items():
+for day, versions in features.items():
     feature_dir = output / "fomc" / str(day)
     feature_dir.mkdir(parents=True, exist_ok=True)
     feature_page = render_page(feature_template, {
-        "TITLE": escape(title),
+        "TITLE": versions[0][1],
         "DATE": str(day),
-        "REPORT": markdown.render(body),
+        "REPORT": "\n".join(
+            f'<section id="{version}"><h2>{version}｜{title}</h2>{body_html}</section>'
+            for version, title, body_html in versions
+        ),
     })
     (feature_dir / "index.html").write_text(feature_page, encoding="utf-8")
