@@ -64,7 +64,8 @@ page = render_page(template, slots)
 output.mkdir(parents=True, exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf-8")
 
-copyfile(root / "site/styles.css", output / "styles.css")
+for asset in ("styles.css", "candidates.js", "candidates.json"):
+    copyfile(root / "site" / asset, output / asset)
 for test_page in (root / "site").glob("manual-test*.html"):
     copyfile(test_page, output / test_page.name)
 
