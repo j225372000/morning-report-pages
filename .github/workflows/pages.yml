@@ -1,7 +1,7 @@
 name: 發布每日早報
 on:
   push:
-    branches: [main]
+    branches: ['test/brief-20261211053717']
     paths: ['reports/**', 'site/**', 'build.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 
@@ -17,10 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 build.py _site
+      - name: Check generated mock issues
+        run: |
+          grep -Fq "美元模擬正文" _site/index.html
+          grep -Fq "債券模擬正文" _site/index.html
+          grep -Fq "issue-9998-12-11" _site/index.html
+          grep -Fq "issue-9998-12-10" _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
   deploy:
+    if: false
     needs: build
     runs-on: ubuntu-latest
     permissions:
