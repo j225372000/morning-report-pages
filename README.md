@@ -1,1 +1,10 @@
 # morning-report-pages
+GitHub Pages 以 GitHub Actions 作為發布來源。主分支為 `main`。
+
+將核准公開的早報寫入 `reports/YYYY-MM-DD.txt`。檔案使用 UTF-8，第一行是標題，後面是正文，空行用來分段。日期以早報標示的出版日期為準。更新同一天的檔案即可補發。
+
+網站建置會驗證檔名和內容，並顯示日期最新的一期。建置失敗時，已部署的網站會繼續服務。可從 Actions 手動重新執行部署。
+
+若由外部排程寫入 GitHub，請使用有該儲存庫內容寫入權限的 GitHub App 或細粒度權杖。若改由同一儲存庫的 GitHub Actions 使用預設 GITHUB_TOKEN 提交稿件，請在同一個工作流程銜接部署，因為該權杖產生的 push 不會觸發另一個工作流程。
+
+本機建置指令為 `python3 build.py _site`。

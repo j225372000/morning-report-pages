@@ -1,0 +1,35 @@
+name: 發布每日早報
+on:
+  push:
+    branches: [main]
+    paths: ['reports/**', 'site/**', 'build.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: morning-report-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署網站
+        id: deployment
+        uses: actions/deploy-pages@v4
