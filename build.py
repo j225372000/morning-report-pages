@@ -72,6 +72,7 @@ output.mkdir(parents=True, exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf-8")
 
 copyfile(root / "site/styles.css", output / "styles.css")
+copyfile(root / "site/beige-book-2026-11-25.html", output / "beige-book-2026-11-25.html")
 for test_page in (root / "site").glob("manual-test*.html"):
     copyfile(test_page, output / test_page.name)
 
