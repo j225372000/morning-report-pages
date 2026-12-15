@@ -18,6 +18,19 @@ def render_page(template, slots):
     return re.sub(r"<!-- ([A-Z]+) -->", lambda match: slots[match[1]], template)
 
 
+def render_tabs(prefix, current):
+    template = (root / "site/tabs.html").read_text(encoding="utf-8")
+    return render_page(template, {
+        "NEWSURL": prefix or "./",
+        "DATAURL": prefix + "economic-data/",
+        "FOMCURL": prefix + "fomc/",
+        **{
+            f"{section}CURRENT": ' aria-current="page"' if section == current else ""
+            for section in ("NEWS", "DATA", "FOMC")
+        },
+    })
+
+
 def split_economic_data(body):
     lines = body.splitlines(keepends=True)
     tokens = markdown.parse(body)
@@ -78,21 +91,22 @@ archive = "\n".join(
 
 for economic in (False, True):
     prefix = "../" if economic else ""
-    section = "經濟數據" if economic else "重大新聞"
+    section = "經濟數據" if economic else "早報新聞"
     articles = []
     for day, title, edition, news_html, data_html in reports:
         if economic:
-            sibling = f'<a href="../#issue-{day}">看同日重大新聞</a>'
+            sibling = ""
             body = data_html or "<p>本期尚無已刊登的經濟數據。</p>"
         else:
-            sibling = f'<a href="economic-data/#issue-{day}">看同日經濟數據</a>'
-            if day in features:
-                sibling += f' <a href="fomc/{day}/">FOMC 報告</a>'
+            sibling = (
+                f'<nav class="issue-nav" aria-label="同日報告"><a href="fomc/{day}/">FOMC 報告</a></nav>'
+                if day in features else ""
+            )
             body = news_html or "<p>本期尚無已刊登的重大新聞。</p>"
         articles.append(
             f'<article id="issue-{day}"><time datetime="{day}">{day}</time>'
             f'<h2>{title}</h2><div class="edition">{edition}</div>'
-            f'<nav class="issue-nav" aria-label="同日頁面">{sibling}</nav>'
+            f'{sibling}'
             f'<div class="copy">{body}</div></article>'
         )
     slots = {
@@ -101,10 +115,7 @@ for economic in (False, True):
         "REPORT": "\n".join(articles) or "<p>第一期早報尚未發布。</p>",
         "PREFIX": prefix,
         "SECTION": section,
-        "NEWSLINK": "../" if economic else "./",
-        "DATALINK": "./" if economic else "economic-data/",
-        "NEWSCURRENT": "" if economic else ' aria-current="page"',
-        "DATACURRENT": ' aria-current="page"' if economic else "",
+        "TABS": render_tabs(prefix, "DATA" if economic else "NEWS"),
     }
     destination = output / "economic-data" if economic else output
     destination.mkdir(parents=True, exist_ok=True)
@@ -115,14 +126,32 @@ copyfile(root / "site/beige-book-2026-11-25.html", output / "beige-book-2026-11-
 for test_page in (root / "site").glob("manual-test*.html"):
     copyfile(test_page, output / test_page.name)
 
+fomc_root = output / "fomc"
+fomc_root.mkdir(exist_ok=True)
 feature_template = (root / "site/fomc.html").read_text(encoding="utf-8")
+feature_archive = "\n".join(
+    f'<li><a href="{day}/"><time datetime="{day}">{day}</time> {versions[0][1]}</a></li>'
+    for day, versions in features.items()
+)
+(fomc_root / "index.html").write_text(render_page(feature_template, {
+    "TITLE": "FOMC",
+    "PREFIX": "../",
+    "TABS": render_tabs("../", "FOMC"),
+    "REPORT": (
+        '<h2>會議報告</h2>'
+        + (f'<ol class="feature-list">{feature_archive}</ol>' if feature_archive else '<p>尚無會議報告。</p>')
+        + '<h2>聯準會褐皮書</h2>'
+        '<ol class="feature-list"><li><a href="../beige-book-2026-11-25.html">2026-11-25 褐皮書</a></li></ol>'
+    ),
+}), encoding="utf-8")
 for day, versions in features.items():
     feature_dir = output / "fomc" / str(day)
     feature_dir.mkdir(parents=True, exist_ok=True)
     feature_page = render_page(feature_template, {
         "TITLE": versions[0][1],
-        "DATE": str(day),
-        "REPORT": "\n".join(
+        "PREFIX": "../../",
+        "TABS": render_tabs("../../", "FOMC"),
+        "REPORT": f'<time datetime="{day}">{day}</time>' + "\n".join(
             f'<section id="{version}"><h2>{version}｜{title}</h2>{body_html}</section>'
             for version, title, body_html in versions
         ),

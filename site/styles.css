@@ -35,7 +35,13 @@ time, .status { color: #435e64; }
 .copy th { background: #e8f4ef; }
 @media (max-width: 45rem) { main { grid-template-columns: 1fr; } .archive { order: 1; } }
 .feature { display: block; max-width: 53rem; }
-.issue-nav, .section-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.issue-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 .issue-nav { margin-block: .65rem 1rem; }
 .issue-nav a { color: #0c5a56; }
-.section-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+.section-tabs { display: flex; gap: .3rem; align-items: end; }
+.section-tabs form { display: flex; min-width: 0; }
+.section-tabs button { padding: .65rem clamp(.65rem, 3vw, 1.4rem); border: 1px solid #b9cfca; border-radius: .6rem .6rem .15rem .15rem; background: #eff5f3; color: #16423f; font: inherit; font-weight: 700; cursor: pointer; }
+.section-tabs button:hover { background: #dfede9; }
+.section-tabs button[aria-current="page"] { background: #112e36; border-color: #112e36; color: #fff; }
+.feature-list a { display: block; padding: .6rem .8rem; border: 1px solid #d7e3df; border-radius: .4rem; color: #0c5a56; }
+.feature-list time { margin-inline-end: .5rem; }

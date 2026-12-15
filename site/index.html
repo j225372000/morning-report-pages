@@ -10,11 +10,7 @@
 <body>
 <header class="masthead">
 <div class="shell">
-<nav class="section-nav" aria-label="早報分類">
-<a href="<!-- NEWSLINK -->"<!-- NEWSCURRENT -->>重大新聞</a>
-<a href="<!-- DATALINK -->"<!-- DATACURRENT -->>經濟數據</a>
-<a href="<!-- PREFIX -->beige-book-2026-11-25.html">聯準會褐皮書</a>
-</nav>
+<!-- TABS -->
 </div>
 </header>
 <section class="hero"><div class="shell"><h1><!-- SECTION --></h1></div></section>
@@ -60,6 +56,16 @@ if (items.length) {
       if (matches) count += 1;
     }
     status.textContent = count ? `共 ${count} 期` : '找不到符合條件的早報。';
+  }
+
+  for (const form of document.querySelectorAll('.section-tabs form:not(:last-child)')) {
+    form.addEventListener('submit', event => {
+      const selected = items.find(({link}) => link.hash === location.hash) || items[0];
+      const target = new URL(form.action);
+      target.hash = selected.link.hash;
+      event.preventDefault();
+      location.assign(target);
+    });
   }
 
   keyword.addEventListener('input', filterIssues);
