@@ -35,4 +35,7 @@ time, .status { color: #435e64; }
 .copy th { background: #e8f4ef; }
 @media (max-width: 45rem) { main { grid-template-columns: 1fr; } .archive { order: 1; } }
 .feature { display: block; max-width: 53rem; }
-.fomc-link { float: right; margin-inline-start: 1rem; color: #0c5a56; }
+.issue-nav, .section-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.issue-nav { margin-block: .65rem 1rem; }
+.issue-nav a { color: #0c5a56; }
+.section-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
