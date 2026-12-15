@@ -1,56 +1,56 @@
-:root { color-scheme: light; background: #eff5f3; color: #162e37; font: 16px/1.65 system-ui, sans-serif; }
+:root { color-scheme: light; background: #f2f5f9; color: #202d40; font: 16px/1.65 system-ui, sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .shell { width: min(100% - 2rem, 75rem); margin-inline: auto; }
-.masthead { background: #fff; padding: .85rem 0; border-bottom: 1px solid #d7e3df; }
+.masthead { background: #fff; padding: .85rem 0; border-bottom: 1px solid #dce3ec; }
 .masthead a { color: inherit; font-weight: 750; text-decoration: none; }
-.hero { color: #16343a; padding-top: clamp(1.35rem, 3vw, 2.25rem); }
-.hero .shell { border-bottom: 1px solid #ccdcd8; padding-bottom: .85rem; }
+.hero { color: #273952; padding-top: clamp(1.35rem, 3vw, 2.25rem); }
+.hero .shell { border-bottom: 1px solid #d5dde8; padding-bottom: .85rem; }
 .hero + main { padding-top: 1rem; }
 h1, h2, h3 { line-height: 1.25; }
 .hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); margin: 0; font-weight: 700; letter-spacing: -.025em; overflow-wrap: anywhere; }
 main { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr); gap: 1.4rem; padding-block: 1.75rem 4rem; align-items: start; }
-.panel { background: #fff; border: 1px solid #d7e3df; border-radius: .8rem; padding: 1.2rem; }
+.panel { background: #fff; border: 1px solid #dce3ec; border-radius: .8rem; padding: 1.2rem; }
 .archive h2 { margin: 0 0 1rem; font-size: 1.1rem; }
 label { display: block; margin: .7rem 0 .2rem; font-size: .9rem; }
-input { width: 100%; min-width: 0; min-height: 2.55rem; padding: .45rem .6rem; border: 1px solid #91a9a5; border-radius: .4rem; font: inherit; color: inherit; }
+input { width: 100%; min-width: 0; min-height: 2.55rem; padding: .45rem .6rem; border: 1px solid #8595a9; border-radius: .4rem; font: inherit; color: inherit; }
 ol { margin: .8rem 0 0; padding: 0; list-style: none; }
 li + li { margin-top: .45rem; }
-.issue-link { display: block; border: 1px solid #d7e3df; border-radius: .45rem; padding: .5rem .65rem; color: #0c5a56; text-decoration: none; font-weight: 650; }
-.issue-link[aria-current], .issue-link:hover { background: #e8f4ef; border-color: #2c7a70; }
-:focus-visible { outline: 2px solid #0c6961; outline-offset: 3px; }
+.issue-link { display: block; border: 1px solid #dce3ec; border-radius: .45rem; padding: .5rem .65rem; color: #234f8f; text-decoration: none; font-weight: 650; }
+.issue-link[aria-current], .issue-link:hover { background: #edf3fb; border-color: #416ca8; }
+:focus-visible { outline: 2px solid #305d9b; outline-offset: 3px; }
 .reader { padding: clamp(1rem, 3vw, 2rem); overflow-wrap: anywhere; }
-.reader article + article { border-top: 1px solid #d7e3df; margin-top: 2rem; padding-top: 2rem; }
+.reader article + article { border-top: 1px solid #dce3ec; margin-top: 2rem; padding-top: 2rem; }
 .reader h2 { margin: .45rem 0 1rem; font-size: clamp(1.4rem, 3.5vw, 2rem); }
-time, .status { color: #435e64; }
-.edition { color: #0c5a56; font-weight: 700; border-bottom: 2px solid #d7e3df; padding-bottom: .65rem; }
+time, .status { color: #526178; }
+.edition { color: #234f8f; font-weight: 700; border-bottom: 2px solid #dce3ec; padding-bottom: .65rem; }
 .copy { margin-top: 1rem; }
 .copy h2, .copy h3, .copy h4 { margin: 1.6rem 0 .6rem; }
 .copy h2 { font-size: 1.28rem; }
 .copy h3, .copy h4 { font-size: 1.08rem; }
-.copy a { color: #0c5a56; text-underline-offset: .16em; }
+.copy a { color: #234f8f; text-underline-offset: .16em; }
 .copy ol, .copy ul { padding-inline-start: 1.5rem; }
 .copy ol { list-style: decimal; }
 .table-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
 .copy table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .95rem; }
-.copy th, .copy td { border: 1px solid #d7e3df; padding: .55rem .65rem; text-align: start; vertical-align: top; }
-.copy th { background: #e8f4ef; }
+.copy th, .copy td { border: 1px solid #dce3ec; padding: .55rem .65rem; text-align: start; vertical-align: top; }
+.copy th { background: #edf3fb; }
 @media (max-width: 45rem) { main { grid-template-columns: 1fr; } .archive { order: 1; } }
 .feature { display: block; max-width: 53rem; }
 .issue-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 .issue-nav { margin-block: .65rem 1rem; }
-.issue-nav a { color: #0c5a56; }
+.issue-nav a { color: #234f8f; }
 .section-tabs { display: flex; gap: .3rem; align-items: end; }
 .section-tabs form { display: flex; min-width: 0; }
-.section-tabs button { padding: .65rem clamp(.65rem, 3vw, 1.4rem); border: 1px solid #b9cfca; border-radius: .6rem .6rem .15rem .15rem; background: #eff5f3; color: #16423f; font: inherit; font-weight: 700; cursor: pointer; }
-.section-tabs button:hover { background: #dfede9; }
-.section-tabs button[aria-current="page"] { background: #112e36; border-color: #112e36; color: #fff; }
-.feature-list a { display: block; padding: .6rem .8rem; border: 1px solid #d7e3df; border-radius: .4rem; color: #0c5a56; }
+.section-tabs button { padding: .65rem clamp(.65rem, 3vw, 1.4rem); border: 1px solid #c3cfdf; border-radius: .6rem .6rem .15rem .15rem; background: #f2f5f9; color: #284264; font: inherit; font-weight: 700; cursor: pointer; }
+.section-tabs button:hover { background: #e5eefb; }
+.section-tabs button[aria-current="page"] { background: #172940; border-color: #172940; color: #fff; }
+.feature-list a { display: block; padding: .6rem .8rem; border: 1px solid #dce3ec; border-radius: .4rem; color: #234f8f; }
 .feature-list time { margin-inline-end: .5rem; }
 
-.brief-site { margin: 0; min-height: 100vh; background: #f6f7f2; }
+.brief-site { margin: 0; min-height: 100vh; background: #f5f7fb; }
 .brief-layout { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); min-height: 100vh; max-width: 96rem; margin-inline: auto; }
-.brief-sidebar { position: sticky; top: 0; height: 100vh; padding: 2.25rem 1.15rem; background: #113631; color: #fff; }
+.brief-sidebar { position: sticky; top: 0; height: 100vh; padding: 2.25rem 1.15rem; background: #172940; color: #fff; }
 .brief-brand { margin: 0 .55rem 1.75rem; font-size: 1.03rem; font-weight: 750; letter-spacing: .04em; }
 .brief-sidebar .section-tabs { flex-direction: column; align-items: stretch; gap: .35rem; }
 .brief-sidebar .section-tabs button {
@@ -59,14 +59,14 @@ time, .status { color: #435e64; }
   border: 1px solid transparent;
   border-radius: .4rem;
   background: transparent;
-  color: #e5efea;
+  color: #e5edf8;
 }
-.brief-sidebar .section-tabs button:hover { background: #23504a; }
-.brief-sidebar .section-tabs button[aria-current="page"] { background: #dcebe0; color: #113631; }
-.brief-sidebar button:focus-visible { outline: 2px solid #addec9; }
+.brief-sidebar .section-tabs button:hover { background: #28466d; }
+.brief-sidebar .section-tabs button[aria-current="page"] { background: #dfebfc; color: #172940; }
+.brief-sidebar button:focus-visible { outline: 2px solid #a6c8ff; }
 .brief-main { display: block; padding: clamp(1.3rem, 3.3vw, 3.2rem); min-width: 0; }
-.brief-heading { border-bottom: 1px solid #d2dcd2; padding-bottom: .8rem; margin-bottom: 1.2rem; }
-.brief-heading h1 { font-size: clamp(1.45rem, 3.1vw, 2.4rem); margin: 0; color: #15392f; overflow-wrap: anywhere; }
+.brief-heading { border-bottom: 1px solid #d6dfea; padding-bottom: .8rem; margin-bottom: 1.2rem; }
+.brief-heading h1 { font-size: clamp(1.45rem, 3.1vw, 2.4rem); margin: 0; color: #1d3457; overflow-wrap: anywhere; }
 .brief-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 14rem;
@@ -78,7 +78,7 @@ time, .status { color: #435e64; }
   grid-area: reader;
   min-width: 0;
   background: #fff;
-  border: 1px solid #dce4da;
+  border: 1px solid #dce3ec;
   border-radius: .55rem;
   padding: clamp(1rem, 3vw, 2.4rem);
 }
@@ -95,14 +95,14 @@ time, .status { color: #435e64; }
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
   padding: .9rem;
-  border: 1px solid #d2dcd2;
+  border: 1px solid #d6dfea;
   border-radius: .55rem;
-  background: #eef2e9;
+  background: #edf1f7;
 }
 .brief-columns summary { cursor: pointer; font-weight: 750; }
 .brief-columns .archive .status { margin-block: .75rem .4rem; font-size: .85rem; }
 .brief-columns .issue-link { font-size: .89rem; background: #fff; }
-.brief-columns .issue-link[aria-current], .brief-columns .issue-link:hover { background: #dcebe0; }
+.brief-columns .issue-link[aria-current], .brief-columns .issue-link:hover { background: #dfebfc; }
 @media (max-width: 68rem) {
   .brief-columns { grid-template-columns: minmax(0, 1fr); grid-template-areas: "history" "reader"; gap: .8rem; }
   .brief-columns .archive { position: static; max-height: none; overflow: visible; }
