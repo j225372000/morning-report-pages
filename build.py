@@ -1,8 +1,10 @@
+from collections import Counter
 from datetime import date
 from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copyfile
+import json
 import re
 import sys
 
@@ -53,6 +55,51 @@ def split_economic_data(body):
     return "".join(news), "".join(data)
 
 
+def polished_news(news, path):
+    try:
+        edits = json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, UnicodeError, json.JSONDecodeError):
+        return ""
+    if not isinstance(edits, dict):
+        return ""
+
+    lines = news.splitlines(keepends=True)
+    tokens = markdown.parse(news)
+    replacements = []
+    in_news = False
+    for index, token in enumerate(tokens):
+        if token.level != 0:
+            continue
+        if token.type == "heading_open":
+            heading = tokens[index + 1].content
+            in_news = bool(re.match(r"^N[0-9]{2}(?![0-9])", heading))
+        if token.type != "paragraph_open" or not in_news:
+            continue
+        start, end = token.map
+        original = "".join(lines[start:end]).rstrip("\n")
+        if re.match(r"^(?:\*\*)?(?:來源|資料來源|待補)[：:]", original):
+            continue
+        revised = edits.get(original)
+        if not isinstance(revised, str) or not revised.strip():
+            return ""
+        parsed = markdown.parse(revised)
+        if [part.type for part in parsed] != ["paragraph_open", "inline", "paragraph_close"]:
+            return ""
+        if Counter(re.findall(r"[0-9][0-9,.]*", original)) != Counter(re.findall(r"[0-9][0-9,.]*", revised)):
+            return ""
+        original_links = [part.attrGet("href") for part in tokens[index + 1].children if part.type == "link_open"]
+        revised_links = [part.attrGet("href") for part in parsed[1].children if part.type == "link_open"]
+        if original_links != revised_links:
+            return ""
+        replacements.append((start, end, revised.rstrip("\n") + "\n"))
+
+    if not replacements:
+        return ""
+    for start, end, revised in reversed(replacements):
+        lines[start:end] = [revised]
+    return markdown.render("".join(lines))
+
+
 reports = []
 features = {}
 for source in sorted((root / "reports").glob("*.txt"), reverse=True):
@@ -74,7 +121,8 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
     if not title:
         raise ValueError(f"Report requires a title: {source.name}")
     news, data = split_economic_data(body)
-    reports.append((day, escape(title), edition, markdown.render(news), markdown.render(data)))
+    polished = polished_news(news, source.parent / "polished" / f"{day}.json")
+    reports.append((day, escape(title), edition, markdown.render(news), markdown.render(data), polished))
 for source in sorted((root / "fomc-reports").glob("*.txt"), reverse=True):
     match = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(V[123])", source.stem)
     if not match:
@@ -89,28 +137,36 @@ template = (root / "site/index.html").read_text(encoding="utf-8")
 archive = "\n".join(
     f'<li><a class="issue-link" href="#issue-{day}" data-date="{day}">'
     f'{day}<br>{title}</a></li>'
-    for day, title, _, _, _ in reports
+    for day, title, _, _, _, _ in reports
 )
 
 for economic in (False, True):
     prefix = "../" if economic else ""
     section = "經濟數據" if economic else "早報新聞"
     articles = []
-    for day, title, edition, news_html, data_html in reports:
+    for day, title, edition, news_html, data_html, polished in reports:
         if economic:
             sibling = ""
-            body = data_html or "<p>本期尚無已刊登的經濟數據。</p>"
+            content = f'<div class="copy">{data_html or "<p>本期尚無已刊登的經濟數據。</p>"}</div>'
         else:
             sibling = (
                 f'<nav class="issue-nav" aria-label="同日報告"><a href="fomc/{day}/">FOMC 報告</a></nav>'
                 if day in features else ""
             )
-            body = news_html or "<p>本期尚無已刊登的重大新聞。</p>"
+            original = news_html or "<p>本期尚無已刊登的重大新聞。</p>"
+            if polished:
+                content = (
+                    f'<section class="copy" aria-labelledby="polished-{day}">'
+                    f'<h3 id="polished-{day}">潤飾版</h3>{polished}</section>'
+                    f'<details class="copy"><summary>查核版</summary>{original}</details>'
+                )
+            else:
+                content = f'<div class="copy"><h3>查核版</h3>{original}</div>'
         articles.append(
             f'<article id="issue-{day}"><time datetime="{day}">{day}</time>'
             f'<h2>{title}</h2><div class="edition">{edition}</div>'
             f'{sibling}'
-            f'<div class="copy">{body}</div></article>'
+            f'{content}</article>'
         )
     slots = {
         "COUNT": f"共 {len(reports)} 期",
