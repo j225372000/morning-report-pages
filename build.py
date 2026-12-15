@@ -30,7 +30,7 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
     body = re.sub(r"<br\s*/?>", "\n", body.strip(), flags=re.IGNORECASE)
     title = title.strip()
     edition = "清晨正式稿"
-    for published_edition in ("晚間正式稿", "清晨更新中"):
+    for published_edition in ("晚間更新中", "晚間正式稿", "清晨更新中"):
         suffix = f"｜{published_edition}"
         if title.endswith(suffix):
             edition = published_edition
