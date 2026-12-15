@@ -4,9 +4,11 @@
 .shell { width: min(100% - 2rem, 75rem); margin-inline: auto; }
 .masthead { background: #fff; padding: .85rem 0; border-bottom: 1px solid #d7e3df; }
 .masthead a { color: inherit; font-weight: 750; text-decoration: none; }
-.hero { background: #112e36; color: #fff; padding: clamp(2rem, 6vw, 4rem) 0; }
+.hero { color: #16343a; padding-top: clamp(1.35rem, 3vw, 2.25rem); }
+.hero .shell { border-bottom: 1px solid #ccdcd8; padding-bottom: .85rem; }
+.hero + main { padding-top: 1rem; }
 h1, h2, h3 { line-height: 1.25; }
-h1 { font-size: clamp(2rem, 5.5vw, 3.7rem); margin: 0; letter-spacing: -.035em; }
+.hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); margin: 0; font-weight: 700; letter-spacing: -.025em; overflow-wrap: anywhere; }
 main { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr); gap: 1.4rem; padding-block: 1.75rem 4rem; align-items: start; }
 .panel { background: #fff; border: 1px solid #d7e3df; border-radius: .8rem; padding: 1.2rem; }
 .archive h2 { margin: 0 0 1rem; font-size: 1.1rem; }
