@@ -64,16 +64,19 @@ def polished_news(news, path):
         return ""
 
     lines = news.splitlines(keepends=True)
-    tokens = markdown.parse(news)
-    replacements = []
-    in_news = False
+    env = {}
+    tokens = markdown.parse(news, env)
+    groups = []
+    current = None
     for index, token in enumerate(tokens):
         if token.level != 0:
             continue
         if token.type == "heading_open":
             heading = tokens[index + 1].content
-            in_news = bool(re.match(r"^N[0-9]{2}(?![0-9])", heading))
-        if token.type != "paragraph_open" or not in_news:
+            current = [] if re.match(r"^N[0-9]{2}(?![0-9])", heading) else None
+            if current is not None:
+                groups.append(current)
+        if token.type != "paragraph_open" or current is None:
             continue
         start, end = token.map
         original = "".join(lines[start:end]).rstrip("\n")
@@ -91,13 +94,28 @@ def polished_news(news, path):
         revised_links = [part.attrGet("href") for part in parsed[1].children if part.type == "link_open"]
         if original_links != revised_links:
             return ""
-        replacements.append((start, end, revised.rstrip("\n") + "\n"))
+        current.append((index, parsed))
 
-    if not replacements:
+    if not any(groups):
         return ""
-    for start, end, revised in reversed(replacements):
-        lines[start:end] = [revised]
-    return markdown.render("".join(lines))
+
+    def render(parts):
+        return markdown.renderer.render(parts, markdown.options, env)
+
+    html = []
+    cursor = 0
+    for group in filter(None, groups):
+        start = group[0][0]
+        html.extend((render(tokens[cursor:start]), "<p><strong>潤飾版</strong></p>"))
+        cursor = start
+        checked = []
+        for index, revised in group:
+            html.extend((render(tokens[cursor:index]), render(revised)))
+            cursor = index + 3
+            checked.append(render(tokens[index:cursor]))
+        html.extend(("<details><summary>查核版</summary>", *checked, "</details>\n"))
+    html.append(render(tokens[cursor:]))
+    return "".join(html)
 
 
 reports = []
@@ -155,11 +173,7 @@ for economic in (False, True):
             )
             original = news_html or "<p>本期尚無已刊登的重大新聞。</p>"
             if polished:
-                content = (
-                    f'<section class="copy" aria-labelledby="polished-{day}">'
-                    f'<h3 id="polished-{day}">潤飾版</h3>{polished}</section>'
-                    f'<details class="copy"><summary>查核版</summary>{original}</details>'
-                )
+                content = f'<div class="copy">{polished}</div>'
             else:
                 content = f'<div class="copy"><h3>查核版</h3>{original}</div>'
         articles.append(
