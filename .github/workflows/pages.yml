@@ -4,6 +4,13 @@ on:
     branches: [main]
     paths: ['reports/**', 'fomc-reports/**', 'site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml']
   workflow_dispatch:
+    inputs:
+      report_date:
+        description: 出刊日期 YYYY-MM-DD（留白查今天與明天）
+        type: string
+  schedule:
+    - cron: '43,53 12,15 * * *'
+    - cron: '8,23,43 22,23 * * *'
 
 concurrency:
   group: morning-report-pages
@@ -11,21 +18,44 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
+      - name: 從 Notion 讀取核准稿
+        if: github.event_name != 'push'
+        env:
+          NOTION_REPORT_TOKEN: ${{ secrets.NOTION_REPORT_TOKEN }}
+          NOTION_REPORT_DATA_SOURCE: ${{ vars.NOTION_REPORT_DATA_SOURCE }}
+          REPORT_DATE: ${{ inputs.report_date }}
+        run: python scripts/pull_notion_report.py
       - run: python build.py _site
+      - name: 保存核准稿
+        id: save
+        if: github.event_name != 'push'
+        run: |
+          git add -- reports
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Publish approved morning report from Notion'
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         with:
           path: _site
   deploy:
     needs: build
+    if: github.event_name != 'schedule' || needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
