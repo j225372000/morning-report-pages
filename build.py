@@ -29,10 +29,13 @@ for source in sorted((root / "reports").glob("*.txt"), reverse=True):
         raise ValueError(f"Report requires a title and body: {source.name}")
     body = re.sub(r"<br\s*/?>", "\n", body.strip(), flags=re.IGNORECASE)
     title = title.strip()
-    evening_suffix = "｜晚間正式稿"
-    evening = title.endswith(evening_suffix)
-    edition = "晚間正式稿" if evening else "清晨正式稿"
-    title = title.removesuffix(evening_suffix).strip()
+    edition = "清晨正式稿"
+    for published_edition in ("晚間正式稿", "清晨更新中"):
+        suffix = f"｜{published_edition}"
+        if title.endswith(suffix):
+            edition = published_edition
+            title = title.removesuffix(suffix).strip()
+            break
     if not title:
         raise ValueError(f"Report requires a title: {source.name}")
     reports.append((day, escape(title), edition, markdown.render(body)))
