@@ -24,9 +24,9 @@ def render_page(template, slots):
 def render_tabs(prefix, current):
     template = (root / "site/tabs.html").read_text(encoding="utf-8")
     return render_page(template, {
-        "NEWSURL": prefix + "index.html",
-        "DATAURL": prefix + "economic-data/index.html",
-        "FOMCURL": prefix + "fomc/index.html",
+        "NEWSURL": prefix or "./",
+        "DATAURL": prefix + "economic-data/",
+        "FOMCURL": prefix + "fomc/",
         **{
             f"{section}CURRENT": ' aria-current="page"' if section == current else ""
             for section in ("NEWS", "DATA", "FOMC")
