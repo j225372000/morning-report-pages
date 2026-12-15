@@ -206,6 +206,24 @@ feature_template = (root / "site/fomc.html").read_text(encoding="utf-8")
 feature_entries = [(day, versions[0][1], f"{day}/") for day, versions in features.items()]
 if (root / "site/beige-book-2026-11-25.html").is_file():
     feature_entries.append((date(2026, 11, 25), "聯準會褐皮書", "../beige-book-2026-11-25.html"))
+for source in sorted((root / "fomc-reports/beige-book").glob("*.txt"), reverse=True):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source.stem):
+        raise ValueError(f"Invalid Beige Book filename: {source.name}")
+    day = date.fromisoformat(source.stem)
+    title, _, body = source.read_text(encoding="utf-8").strip().partition("\n")
+    if not title.strip() or not body.strip():
+        raise ValueError(f"Beige Book report requires a title and body: {source.name}")
+    title = escape(title.strip())
+    url = f"beige-book/{day}/"
+    feature_entries.append((day, title, url))
+    report_dir = fomc_root / url
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "index.html").write_text(render_page(feature_template, {
+        "TITLE": title,
+        "PREFIX": "../../../",
+        "TABS": render_tabs("../../../", "FOMC"),
+        "REPORT": f'<time datetime="{day}">{day}</time>' + markdown.render(body),
+    }), encoding="utf-8")
 feature_archive = "\n".join(
     f'<li><a href="{url}"><time datetime="{day}">{day}</time><span>{title}</span></a></li>'
     for day, title, url in sorted(feature_entries, reverse=True)
