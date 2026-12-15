@@ -129,19 +129,20 @@ for test_page in (root / "site").glob("manual-test*.html"):
 fomc_root = output / "fomc"
 fomc_root.mkdir(exist_ok=True)
 feature_template = (root / "site/fomc.html").read_text(encoding="utf-8")
+feature_entries = [(day, versions[0][1], f"{day}/") for day, versions in features.items()]
+if (root / "site/beige-book-2026-11-25.html").is_file():
+    feature_entries.append((date(2026, 11, 25), "聯準會褐皮書", "../beige-book-2026-11-25.html"))
 feature_archive = "\n".join(
-    f'<li><a href="{day}/"><time datetime="{day}">{day}</time> {versions[0][1]}</a></li>'
-    for day, versions in features.items()
+    f'<li><a href="{url}"><time datetime="{day}">{day}</time><span>{title}</span></a></li>'
+    for day, title, url in sorted(feature_entries, reverse=True)
 )
 (fomc_root / "index.html").write_text(render_page(feature_template, {
     "TITLE": "FOMC",
     "PREFIX": "../",
     "TABS": render_tabs("../", "FOMC"),
     "REPORT": (
-        '<h2>會議報告</h2>'
-        + (f'<ol class="feature-list">{feature_archive}</ol>' if feature_archive else '<p>尚無會議報告。</p>')
-        + '<h2>聯準會褐皮書</h2>'
-        '<ol class="feature-list"><li><a href="../beige-book-2026-11-25.html">2026-11-25 褐皮書</a></li></ol>'
+        '<h2>歷次報告</h2>'
+        + (f'<ol class="feature-list">{feature_archive}</ol>' if feature_archive else '<p>尚無報告。</p>')
     ),
 }), encoding="utf-8")
 for day, versions in features.items():
