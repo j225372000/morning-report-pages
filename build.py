@@ -1,4 +1,5 @@
 from datetime import date
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from shutil import copyfile
@@ -9,21 +10,23 @@ from markdown_it import MarkdownIt
 
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1])
+stylesheet = (root / "site/styles.css").read_bytes()
+stylesheet_name = f"styles-{sha256(stylesheet).hexdigest()[:12]}.css"
 markdown = MarkdownIt("commonmark", {"html": False, "breaks": True}).enable("table")
 markdown.renderer.rules["table_open"] = (
     lambda *_: '<div class="table-scroll" tabindex="0" role="region" aria-label="資料表"><table>\n'
 )
 markdown.renderer.rules["table_close"] = lambda *_: "</table></div>\n"
 def render_page(template, slots):
-    return re.sub(r"<!-- ([A-Z]+) -->", lambda match: slots[match[1]], template)
+    return re.sub(r"<!-- ([A-Z]+) -->", lambda match: (stylesheet_name if match[1] == "STYLESHEET" else slots[match[1]]), template)
 
 
 def render_tabs(prefix, current):
     template = (root / "site/tabs.html").read_text(encoding="utf-8")
     return render_page(template, {
-        "NEWSURL": prefix or "./",
-        "DATAURL": prefix + "economic-data/",
-        "FOMCURL": prefix + "fomc/",
+        "NEWSURL": prefix + "index.html",
+        "DATAURL": prefix + "economic-data/index.html",
+        "FOMCURL": prefix + "fomc/index.html",
         **{
             f"{section}CURRENT": ' aria-current="page"' if section == current else ""
             for section in ("NEWS", "DATA", "FOMC")
@@ -121,7 +124,8 @@ for economic in (False, True):
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "index.html").write_text(render_page(template, slots), encoding="utf-8")
 
-copyfile(root / "site/styles.css", output / "styles.css")
+(output / stylesheet_name).write_bytes(stylesheet)
+(output / "styles.css").write_bytes(stylesheet)
 copyfile(root / "site/beige-book-2026-11-25.html", output / "beige-book-2026-11-25.html")
 for test_page in (root / "site").glob("manual-test*.html"):
     copyfile(test_page, output / test_page.name)
