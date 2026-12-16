@@ -2,7 +2,7 @@
 
 ## 隔夜更新與待補項目
 
-本版沿用同日已刊出的N01–N06六則正式正文，新增12月16日美股三大指數收盤及美元紐約尾盤資料。費城半導體指數、美國10年期公債尾盤，以及數據章節所列D03–D09尚待完成驗收；隔夜重大事件增量檢查仍待補齊，故本版為清晨更新中。
+本版沿用同日已刊出的N01–N06六則正式正文，新增12月16日美股三大指數收盤及美元紐約尾盤資料。新增義大利CPI終值已驗收部分及費半收盤漲幅。費半收盤點位、美國10年期公債尾盤、D03–D08及D09核心通膨分項仍待驗收；隔夜重大事件增量檢查仍待補齊，故本版為清晨更新中。
 
 ## 第一級經濟數據與央行事件
 
@@ -26,9 +26,15 @@
 
 來源：[美國人口普查局11月零售銷售正式發布，2026年12月16日](https://www.census.gov/retail/marts/www/marts_current.pdf)、[官方發布日曆](https://www.census.gov/economic-indicators/calendar-listview-2026.html)、[AP完整報導，12月16日22:25更新（台北時間）](https://apnews.com/article/retail-sales-economy-inflation-0af8eb936993c334f83d380ce24efb1c)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
 
+### D09｜義大利11月CPI終值下修，HICP維持前月增幅
+
+義大利11月全國消費者物價指數（NIC）月減0.4%、年增5.4%，分別較初值-0.3%及5.5%下修0.1個百分點，年增率亦低於10月的5.5%；本次未取得可信的終值市場預期。歐盟調和消費者物價指數（HICP）月減0.3%、年增5.6%，與初值及前月年增率相同。Istat指出，休閒與運輸服務價格增幅放緩，部分抵銷能源價格加速上漲。NIC與HICP衡量範圍不同，不宜混作同一通膨指標；官方英文摘要與PDF表3的核心通膨本期／前期數字互相矛盾，核心分項暫留待查核，不據此判斷核心通膨方向或推定利率政策反應。
+
+來源：[Istat當期官方發布](https://www.istat.it/en/press-release/consumer-prices-november-2026/)、[官方PDF第1至3頁](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)、[Radiocor完整報導](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/italy-nov-cpi-down-04-mthmth-up-54-yryr-nRC_16122026_1035_273211324.html?lang=en)，媒體發布時間為12月16日17:35:11（台北時間；原頁10:35:11義大利時間），本次於12月17日06:13補查。
+
 ### 第一級資料待查核清單
 
-以下項目已到財經日曆所列發布時點，但尚未完成官方當期全文、修正值與完整媒體解讀的交叉驗收，故只保留檢查點，不刊登未驗收結果。時間均為2026年12月16日台北時間；PMI時點目前僅有財經日曆交叉資料，仍待官方發布日曆覆核。
+以下項目已到財經日曆所列發布時點；尚未完成驗收的結果只保留檢查點，D09已驗收部分另列於上方，不刊登有矛盾或未驗收的分項。時間均為2026年12月16日台北時間；PMI時點目前僅有財經日曆交叉資料，仍待官方發布日曆覆核。
 
 | 檢查點 | 當期資料 | 財經日曆時點 | 狀態與缺口 |
 |---|---|---|---|
@@ -38,7 +44,7 @@
 | D06 | 歐元區12月PMI初值 | 17:00 | 待查核：當期官方全文、前值及預期比較未完成 |
 | D07 | 英國12月PMI初值 | 17:30 | 待查核：當期官方全文、前值及預期比較未完成 |
 | D08 | 美國12月PMI初值 | 22:45 | 待查核：當期官方全文及分項未驗收 |
-| D09 | 義大利11月CPI終值 | 17:00 | 待查核：官方當期PDF與完整媒體解讀未完成驗收 |
+| D09 | 義大利11月CPI終值 | 17:00 | NIC及HICP已驗收；核心通膨因官方摘要與表3矛盾，分項待查核 |
 
 公開核對入口：[S&P Global PMI發布日曆](https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates)、[S&P Global本期PMI預告](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis)、[Istat官方發布日曆](https://www.istat.it/wp-content/uploads/2026/01/Calendario-2026_-EN.pdf)、[Istat當期CPI發布](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
 
@@ -98,6 +104,10 @@ G20邁阿密峰會發布《多拉爾宣言》，惟巴西明確表示不予背�
 
 來源：[AP：12月16日美股收盤](https://apnews.com/article/06c2cab741b294aee574c10ebe5e6073)，發布及更新時間為12月17日05:20:30（台北時間；頁面結構化時間）。
 
+費城半導體指數同日收盤上漲6%（沿用Reuters原文精度）；指數收盤點位及點數變動仍待取得一致的可核實來源。
+
+補充來源：[Reuters收盤全文，MarketScreener轉載](https://www.marketscreener.com/news/us-stocks-jump-powered-by-tech-shares-ce7850dcdd8ff421)，12月17日05:25更新（台北時間；原頁12月16日16:25美東時間）。
+
 ### F01｜升息預期支撐美元，紐約尾盤升至21個月高點
 
 Fed偏鷹利率展望及市場對2027年進一步緊縮的預期支撐美元，英歐數據偏弱亦擴大相對政策差異。12月16日紐約尾盤，美元指數上漲0.75%，報106.62，創2025年3月以來高點；此為報導正文的紐約尾盤報價，與文末另列的台北05:30即時報價不同。
@@ -118,4 +128,7 @@ Fed偏鷹利率展望及市場對2027年進一步緊縮的預期支撐美元，�
 
 - 清晨補查截止：2026年12月17日06:09（台北時間）。已直接開啟鉅亨網頭條、美股及外匯分類，外匯採用同交易日紐約尾盤完整報導；美股分類當時可讀稿為盤中或前一交易日，改採AP當日收盤全文。已核對來源頁面結構化發布／更新時間，未將盤中資料稱為收盤。
 - 清晨來源搜尋稽核：鉅亨網採用F01一篇；AP採用S01一篇；Reuters及其轉載管道補查美股與美債，美債目前可完整驗收稿仍未達尾盤時間門檻，未採用其盤中報價。費半的不同公開來源數值不一致，尚未取得可消解差異的合格來源，故留待補。
-- 行情口徑與資料限制：美股採12月16日紐約正常交易時段收盤；美元採同日紐約尾盤，並非集中交易所結算價。S01尚缺費半，B01尚缺可驗收的10年期美債尾盤價格、變動及原因；D03–D09保留待查核，不以搜尋摘要填補。數據獨立於六則重大新聞。
+- 行情口徑與資料限制：美股採12月16日紐約正常交易時段收盤；美元採同日紐約尾盤，並非集中交易所結算價。S01尚缺費半收盤點位及點數變動，B01尚缺可驗收的10年期美債尾盤價格、變動及原因；D03–D08及D09核心分項保留待查核，不以搜尋摘要填補。數據獨立於六則重大新聞。
+
+- 06:13補查：Reuters收盤全文可讀，已確認費半收盤漲幅6%，惟公開歷史行情頁未完整顯示可驗收點位，Yahoo回傳429，仍未填點位。Istat官網、PDF及Radiocor全文完成核對，新增D09已一致確認的NIC與HICP；核心通膨因官方摘要與表格相反，未刊數字。S&P Global當期評論全文回傳403，D03–D08維持待查核。
+- 隔夜增量核對：已讀取[鉅亨網12月17日05:25:52晶片出口監督報導](https://news.cnyes.com/news/id/6696046)，文中信函日期為12月10日及14日，未據此將既有要求誤寫為隔夜新生效的出口禁令；N01原稿保留。其他隔夜政策新增事件仍須續查，未宣稱全面查核完成。
