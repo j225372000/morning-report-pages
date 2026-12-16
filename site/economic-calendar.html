@@ -1,19 +1,28 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172940">
-<title>國際財經日曆｜國際金融早報</title>
-<link rel="stylesheet" href="<!-- PREFIX --><!-- STYLESHEET -->">
 <style>
 .calendar-toolbar {display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:1rem 0}
 .calendar-toolbar label {margin:0;min-width:10rem;flex:1}
 .calendar-toolbar select,.calendar-toolbar button {display:block;width:100%;min-height:2.55rem;padding:.45rem .65rem;border:1px solid #8595a9;border-radius:.4rem;font:inherit;background:white;color:inherit}
 .calendar-toolbar button {width:auto;background:#172940;color:white;cursor:pointer}
 .calendar-toolbar button:disabled {opacity:.6;cursor:wait}
-.calendar-day {margin:1.5rem 0 .7rem;font-size:1.1rem;color:#234f8f}
-.calendar-event {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #dce3ec}
+.data-tabs {display:flex;gap:.35rem;border-bottom:2px solid #172940;margin-bottom:1rem}
+.data-tabs button {font:inherit;font-size:clamp(.9rem,3.8vw,1rem);font-weight:700;cursor:pointer;padding:.65rem clamp(.25rem,2vw,1.25rem);color:#284264;background:#e5edf7;border:0;border-radius:.55rem .55rem 0 0;min-height:44px}
+.data-tabs button:hover {background:#d4e3f7}
+.data-tabs [aria-selected=true] {background:#172940;color:#fff}
+.data-tabs button:focus-visible {outline:3px solid #4883cc;outline-offset:2px}
+.calendar-group {border:1px solid #ccd9e9;border-radius:.65rem;margin-top:1.35rem;overflow:hidden}
+.calendar-day {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:0;padding:.75rem 1rem;font-size:1rem;color:#1d395f;background:#e1ebf8}
+.calendar-group:nth-child(even) .calendar-day {background:#e0efed;color:#204c50}
+.calendar-group.today {border-color:#285489}
+.calendar-group.today .calendar-day {background:#234b79;color:white}
+.calendar-count {margin-left:auto;font-size:.84rem;font-weight:500}
+.calendar-day small {border:1px solid currentColor;border-radius:.35rem;padding:.12rem .28rem}
+@media(max-width:35rem){
+ .data-tabs button {flex:1}
+ #calendar-panel {padding:.7rem}
+ .calendar-day {font-size:.9rem;padding:.65rem .5rem}
+ .calendar-count {font-size:.76rem}
+}
+.calendar-event {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.75rem;padding:.85rem clamp(.55rem,2vw,1rem);overflow-wrap:anywhere;border-top:1px solid #dce3ec}
 .calendar-event h3 {font-size:1.05rem;margin:.25rem 0}
 .calendar-meta {font-size:.85rem;color:#526178;margin:0}
 .calendar-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
@@ -25,15 +34,13 @@
 .calendar-event a {color:#234f8f}
 @media(max-width:55rem){.calendar-event {grid-template-columns:1fr}.calendar-values {max-width:28rem}}
 </style>
-</head>
-<body class="brief-site">
-<div class="brief-layout">
-<header class="brief-sidebar"><!-- TABS --></header>
-<main class="brief-main">
-<header class="brief-heading"><h1>國際財經日曆</h1></header>
-<nav class="issue-nav" aria-label="經濟數據功能"><a href="../">返回早報經濟數據</a><strong aria-current="page">財經日曆（測試版）</strong></nav>
-<section class="brief-reader">
-<p class="calendar-note">資料來源：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>。第三方即時查詢，未經官方逐筆查核；市場預期非官方統計。時間採台北時間，暫定時間另行標示。</p>
+<!-- PANELS -->
+<div class="data-tabs" role="tablist" aria-label="經濟數據">
+  <button type="button" role="tab" id="brief-tab" aria-controls="brief-panel">早報經濟數據</button>
+  <button type="button" role="tab" id="calendar-tab" aria-controls="calendar-panel">國際財經日曆</button>
+</div>
+<section id="calendar-panel" class="brief-reader" role="tabpanel" aria-labelledby="calendar-tab" <!-- CALHIDDEN -->>
+<p class="calendar-note"><b>測試版</b>　資料來源：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>。第三方即時查詢，未經官方逐筆查核；市場預期非官方統計。時間採台北時間，暫定時間另行標示。</p>
 <div class="calendar-toolbar">
 <label>日期範圍<select id="range"><option value="7">含今日7天</option><option value="1">今日</option><option value="14">前後7天含今日</option></select></label>
 <label>國家／經濟體<select id="country"><option value="all">美、歐、英、日</option><option value="US">美國</option><option value="EU">歐元區</option><option value="GB">英國</option><option value="JP">日本</option></select></label>
@@ -45,9 +52,8 @@
 <div id="events"></div>
 <noscript>請啟用 JavaScript 才能查詢財經日曆。</noscript>
 </section>
-</main>
-</div>
 <script>
+document.addEventListener("DOMContentLoaded",()=>{
 "use strict";
 const endpoint = "https://biquote.io/api/calendar?importance=high&countries=US,EU,GB,JP";
 const countries = {US:"美國",EU:"歐元區",GB:"英國",JP:"日本"};
@@ -78,10 +84,26 @@ function render(){
  $("events").replaceChildren();
  $("status").textContent=(loading?"更新中｜":"")+(error?error+"｜":"")+(updated?"最近成功更新："+dayKey(updated)+" "+timeFmt.format(updated)+":"+String(updated.getSeconds()).padStart(2,"0")+"｜":"")+rows.length+" 筆符合篩選條件";
  if(!rows.length){$("events").append(node("p",error?"目前無可顯示資料，請重新整理。":loading?"讀取中…":"此範圍內沒有取得符合條件的事件。"));return}
- let last="";
+ const totals=new Map();
+ for(const e of rows){
+   const key=dayKey(new Date(e.time));
+   totals.set(key,(totals.get(key)||0)+1);
+ }
+ let last="",group;
  for(const e of rows){
    const d=new Date(e.time),day=dayKey(d);
-   if(day!==last){$("events").append(node("h2",day,"calendar-day"));last=day}
+   if(day!==last){
+     group=node("div",undefined,"calendar-group"+(day===today?" today":""));
+     const heading=node("h2",undefined,"calendar-day");
+     const stamp=node("time",day);
+     stamp.dateTime=day;
+     heading.append(stamp,node("span","星期"+"日一二三四五六"[new Date(day+"T00:00:00Z").getUTCDay()]));
+     if(day===today)heading.append(node("small","今日"));
+     heading.append(node("span",totals.get(day)+" 筆","calendar-count"));
+     group.append(heading);
+     $("events").append(group);
+     last=day;
+   }
    const item=node("section",undefined,"calendar-event"),left=node("div"),right=node("div",undefined,"calendar-values");
    const mode=e.timeMode==="exact"?timeFmt.format(d):e.timeMode==="date"?"時間未定":"暫定時間（"+timeFmt.format(d)+"）";
    left.append(node("p",countries[e.countryCode]+"｜"+mode+"｜"+(hasValue(e.actual)?"已公布":"尚無公布值"),"calendar-meta"),node("h3",names[e.name]??e.name));
@@ -91,7 +113,7 @@ function render(){
    if(hasValue(e.revisedPrevious))left.append(node("p","修正後前值："+valueText(e.revisedPrevious,e),"calendar-meta"));
    if(e.sourceUrl){try{const u=new URL(e.sourceUrl);if(u.protocol==="https:"){const a=node("a","參考來源（API 提供）","calendar-meta");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";left.append(a)}}catch{}}
    for(const [label,key] of [["實際值","actual"],["預期值","forecast"],["前值","previous"]]){const v=node("div");v.append(node("span",label),node("strong",valueText(e[key],e)));right.append(v)}
-   item.append(left,right);$("events").append(item)
+   item.append(left,right);group.append(item)
  }
 }
 async function refresh(){
@@ -113,8 +135,42 @@ async function refresh(){
 }
 for(const id of ["range","country","state"])$(id).addEventListener("change",render);
 $("refresh").addEventListener("click",refresh);
-refresh();setInterval(()=>{if(document.visibilityState==="visible")refresh()},60000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+const tabs=Array.from(document.querySelectorAll('.data-tabs [role=tab]'));
+const calendar=$("calendar-panel");
+const defaultView="<!-- DEFAULT -->";
+function activate(view,save){
+ const showCalendar=view==="calendar";
+ for(const tab of tabs){
+   const selected=tab.id===view+"-tab";
+   tab.setAttribute("aria-selected",String(selected));
+   tab.tabIndex=selected?0:-1;
+   $(tab.getAttribute("aria-controls")).hidden=!selected;
+ }
+ if(save){
+   const url=new URL(location.href);
+   if(view===defaultView)url.searchParams.delete("view");
+   else url.searchParams.set("view",view);
+   history.replaceState(null,"",url);
+ }
+ if(showCalendar && (!updated || error || Date.now()-updated>=60000))refresh();
+}
+tabs.forEach((tab,i)=>{
+ const select=()=>activate(i?"calendar":"brief",true);
+ tab.addEventListener("click",select);
+ tab.addEventListener("keydown",event=>{
+   const target={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[event.key];
+   if(typeof target!=="number")return;
+   event.preventDefault();
+   tabs[target].focus();
+   tabs[target].click();
+ });
+});
+const requested=new URL(location.href).searchParams.get("view");
+activate(["brief","calendar"].includes(requested)?requested:defaultView,false);
+function refreshVisible(){
+ if(!calendar.hidden && document.visibilityState==="visible")refresh();
+}
+setInterval(refreshVisible,60000);
+document.addEventListener("visibilitychange",refreshVisible);
+});
 </script>
-</body>
-</html>

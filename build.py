@@ -182,8 +182,6 @@ for economic in (False, True):
             f'{sibling}'
             f'{content}</article>'
         )
-    if economic:
-        articles.insert(0, '<nav class="issue-nav" aria-label="經濟數據功能"><a href="calendar/">國際財經日曆（測試版）</a></nav>')
     slots = {
         "COUNT": f"共 {len(reports)} 期",
         "ARCHIVE": archive,
@@ -194,14 +192,24 @@ for economic in (False, True):
     }
     destination = output / "economic-data" if economic else output
     destination.mkdir(parents=True, exist_ok=True)
-    (destination / "index.html").write_text(render_page(template, slots), encoding="utf-8")
-
-calendar_dir = output / "economic-data" / "calendar"
-calendar_dir.mkdir(parents=True, exist_ok=True)
-(calendar_dir / "index.html").write_text(render_page(
-    (root / "site/economic-calendar.html").read_text(encoding="utf-8"),
-    {"PREFIX": "../../", "TABS": render_tabs("../../", "DATA")},
-), encoding="utf-8")
+    if economic:
+        # The two entry URLs share the same tab panels and archive logic.
+        panel = (root / "site/economic-calendar.html").read_text(encoding="utf-8")
+        css, separator, panel = panel.partition("<!-- PANELS -->")
+        if not separator:
+            raise ValueError("Missing economic data tab panels")
+        economic_template = template.replace("</head>", css + "</head>").replace(
+            '<div class="brief-columns">', panel + '<div class="brief-columns" role="tabpanel" id="brief-panel" aria-labelledby="brief-tab" <!-- BRIEFHIDDEN -->>'
+        )
+        for entry, selected, base in ((destination, "brief", "../"),
+                                      (destination / "calendar", "calendar", "../../")):
+            entry.mkdir(parents=True, exist_ok=True)
+            data_slots = dict(slots, PREFIX=base, TABS=render_tabs(base, "DATA"),
+                              DEFAULT=selected, BRIEFHIDDEN="hidden" if selected == "calendar" else "",
+                              CALHIDDEN="hidden" if selected == "brief" else "")
+            (entry / "index.html").write_text(render_page(economic_template, data_slots), encoding="utf-8")
+    else:
+        (destination / "index.html").write_text(render_page(template, slots), encoding="utf-8")
 
 (output / stylesheet_name).write_bytes(stylesheet)
 (output / "styles.css").write_bytes(stylesheet)
