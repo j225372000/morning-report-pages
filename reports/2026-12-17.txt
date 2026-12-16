@@ -7,6 +7,37 @@
 
 來源：[英國國家統計局CPI發布](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026)、[英國國家統計局PPI發布](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/producerpriceinflation/november2026)、[Reuters：UK inflation sticks at 3.6%](https://www.reuters.com/world/uk/uk-inflation-unexpectedly-holds-36-november-2026-12-16/)
 
+### D02｜美國11月零售銷售持平，油價回落掩蓋其他支出增長
+
+發布：2026年12月16日21:30（台北時間；美東08:30）。資料採季節、假日及交易日調整，未扣除價格變動。
+
+| 項目 | 實際值 | 預期值 | 前值／修正值 |
+|---|---|---|---|
+| 零售及餐飲銷售月增率 | 0.0% | 0.0%（Radiocor財經日曆） | 10月由0.2%上修至0.3% |
+| 零售及餐飲銷售年增率 | 6.2% | 未取得可信預期值 | 10月6.9%（本次發布修正後） |
+| 排除加油站銷售月增率 | 0.5% | 未取得可信預期值 | 10月0.1% |
+| 加油站銷售月增率 | -5.3% | 未取得可信預期值 | 10月1.9% |
+
+美國11月零售及餐飲銷售額為7,487億美元，月增率持平，符合財經日曆預期；10月月增率則由0.2%上修至0.3%。總額未成長主要受到加油站銷售月減5.3%拖累，排除加油站後仍增加0.5%，且電子產品、服飾等消費維持增長，顯示油價下降壓低名目銷售額，未代表支出全面轉弱。惟資料未扣除價格變動，亦未涵蓋大部分服務消費，解讀家庭實質需求仍須配合其他指標。AP指出消費仍支撐經濟，但高通膨及借貸成本持續構成壓力；本次未取得可單獨歸因於該數據的即時市場反應。
+
+來源：[美國人口普查局11月零售銷售正式發布，2026年12月16日](https://www.census.gov/retail/marts/www/marts_current.pdf)、[官方發布日曆](https://www.census.gov/economic-indicators/calendar-listview-2026.html)、[AP完整報導，12月16日22:25更新（台北時間）](https://apnews.com/article/retail-sales-economy-inflation-0af8eb936993c334f83d380ce24efb1c)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
+
+### 第一級資料待查核清單
+
+以下項目已到財經日曆所列發布時點，但尚未完成官方當期全文、修正值與完整媒體解讀的交叉驗收，故只保留檢查點，不刊登未驗收結果。時間均為2026年12月16日台北時間；PMI時點目前僅有財經日曆交叉資料，仍待官方發布日曆覆核。
+
+| 檢查點 | 當期資料 | 財經日曆時點 | 狀態與缺口 |
+|---|---|---|---|
+| D03 | 印度12月PMI初值 | 13:00 | 待查核：當期官方全文及分項未驗收 |
+| D04 | 法國12月PMI初值 | 16:15 | 待查核：當期官方全文及分項未驗收 |
+| D05 | 德國12月PMI初值 | 16:30 | 待查核：當期官方全文及分項未驗收 |
+| D06 | 歐元區12月PMI初值 | 17:00 | 待查核：當期官方全文、前值及預期比較未完成 |
+| D07 | 英國12月PMI初值 | 17:30 | 待查核：當期官方全文、前值及預期比較未完成 |
+| D08 | 美國12月PMI初值 | 22:45 | 待查核：當期官方全文及分項未驗收 |
+| D09 | 義大利11月CPI終值 | 17:00 | 待查核：官方當期PDF與完整媒體解讀未完成驗收 |
+
+公開核對入口：[S&P Global PMI發布日曆](https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates)、[S&P Global本期PMI預告](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis)、[Istat官方發布日曆](https://www.istat.it/wp-content/uploads/2026/01/Calendario-2026_-EN.pdf)、[Istat當期CPI發布](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
+
 ## 壹、國際重大新聞
 
 ### N01｜美中同意推動晶片合作，但出口範圍與貿易休兵仍未明朗
@@ -64,3 +95,5 @@ G20邁阿密峰會發布《多拉爾宣言》，惟巴西明確表示不予背�
 - 20:30換稿：瑞典央行利率決議具官方文件、明確生效日、利率路徑及即時匯市反應，政策與市場重要性明顯高於原N06的匿名戰場目標消息，故沿用N06編號替換；N01至N05無實質更正或更高優先級事件，均予保留。
 - 去重與範圍：N01處理雙邊晶片出口合作，N02處理AI治理架構，N04處理G20宣言的共識與能源／貿易原則，三者政策問題不同；未納入東南亞國內政策、單純盤勢或無實質新進展的政治發言。
 - 行情口徑與資料限制：本版為晚間重大新聞正式稿，不含未收盤的美股、美元指數或美國10年期公債資料。D01已依官方公布值及完整媒體報導更新；D01不占N01至N06名額。
+
+- 23:30補查：於2026年12月16日23:34（台北時間）完成本次資料核對；N01–N06及六段潤飾對照沿用同日已驗收稿，D01原結果保留，新增D02美國零售銷售。PMI與義大利CPI的待查核項目列於數據章節，未以搜尋摘要填入結果。
