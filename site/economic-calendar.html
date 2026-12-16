@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172940">
+<title>國際財經日曆｜國際金融早報</title>
+<link rel="stylesheet" href="<!-- PREFIX --><!-- STYLESHEET -->">
+<style>
+.calendar-toolbar {display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin:1rem 0}
+.calendar-toolbar label {margin:0;min-width:8rem;flex:1}
+.calendar-toolbar select,.calendar-toolbar button {display:block;width:100%;min-height:2.55rem;padding:.45rem .65rem;border:1px solid #8595a9;border-radius:.4rem;font:inherit;background:white;color:inherit}
+.calendar-toolbar button {width:auto;background:#172940;color:white;cursor:pointer}
+.calendar-toolbar button:disabled {opacity:.6;cursor:wait}
+.calendar-day {margin:1.5rem 0 .7rem;font-size:1.1rem;color:#234f8f}
+.calendar-event {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #dce3ec}
+.calendar-event h3 {font-size:1.05rem;margin:.25rem 0}
+.calendar-meta {font-size:.85rem;color:#526178;margin:0}
+.calendar-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.calendar-values div {min-width:0}
+.calendar-values span {display:block;font-size:.8rem;color:#526178}
+.calendar-values strong {font-size:1.15rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calendar-note {font-size:.88rem;color:#526178}
+.calendar-status {padding:.7rem;background:#edf3fb;border-radius:.4rem;overflow-wrap:anywhere}
+.calendar-event a {color:#234f8f}
+@media(max-width:55rem){.calendar-event {grid-template-columns:1fr}.calendar-values {max-width:28rem}}
+</style>
+</head>
+<body class="brief-site">
+<div class="brief-layout">
+<header class="brief-sidebar"><!-- TABS --></header>
+<main class="brief-main">
+<header class="brief-heading"><h1>國際財經日曆</h1></header>
+<nav class="issue-nav" aria-label="經濟數據功能"><a href="../">返回早報經濟數據</a><strong aria-current="page">財經日曆（測試版）</strong></nav>
+<section class="brief-reader">
+<p class="calendar-note">資料來源：<a href="https://biquote.io/" target="_blank" rel="noopener noreferrer">biquote</a>。第三方即時查詢，未經官方逐筆查核；市場預期非官方統計。時間採台北時間，暫定時間另行標示。</p>
+<div class="calendar-toolbar">
+<label>日期範圍<select id="range"><option value="7">未來一週（含今日）</option><option value="1">今日</option><option value="14">前7日至未來7日</option></select></label>
+<label>國家／經濟體<select id="country"><option value="all">美、歐、英、日</option><option value="US">美國</option><option value="EU">歐元區</option><option value="GB">英國</option><option value="JP">日本</option></select></label>
+<label>公布狀態<select id="state"><option value="all">全部</option><option value="released">已公布</option><option value="pending">尚無公布值</option></select></label>
+<button id="refresh" type="button">重新整理</button>
+</div>
+<p id="status" class="calendar-status" role="status" aria-live="polite">正在讀取資料…</p>
+<p class="calendar-note">僅顯示 API 標示為重大（high）的事件。— 表示來源未提供；非零。資料僅於本頁開啟時查詢，每60秒更新一次。</p>
+<div id="events"></div>
+<noscript>請啟用 JavaScript 才能查詢財經日曆。</noscript>
+</section>
+</main>
+</div>
+<script>
+"use strict";
+const endpoint = "https://biquote.io/api/calendar?importance=high&countries=US,EU,GB,JP";
+const countries = {US:"美國",EU:"歐元區",GB:"英國",JP:"日本"};
+const names = {"PPI m/m":"PPI 月增率","CPI y/y":"CPI 年增率","CPI m/m":"CPI 月增率","Core CPI y/y":"核心 CPI 年增率","Core CPI m/m":"核心 CPI 月增率","Retail Sales m/m":"零售銷售月增率","Core Retail Sales m/m":"核心零售銷售月增率","Inflation Rate y/y":"通膨年增率","S&P Global Manufacturing PMI Flash":"S&P Global 製造業 PMI 初值","S&P Global Services PMI Flash":"S&P Global 服務業 PMI 初值","BoE Interest Rate Decision":"英格蘭銀行利率決策","ECB Deposit Facility Rate":"歐洲央行存款機制利率","ECB Interest Rate Decision":"歐洲央行利率決策","ECB Monetary Policy Press Conference":"歐洲央行貨幣政策記者會","BoJ Interest Rate Decision":"日本銀行利率決策","BoJ Press Conference":"日本銀行記者會","ADP Nonfarm Employment Change":"ADP 就業人數變動","CB Consumer Confidence":"消費者信心指數","Philadelphia Fed Manufacturing Index":"費城 Fed 製造業指數","EIA Crude Oil Stocks Change":"EIA 原油庫存變動"};
+const $ = id => document.getElementById(id);
+const dateFmt = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"});
+const timeFmt = new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+function dayKey(value){const p=Object.fromEntries(dateFmt.formatToParts(value).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day}
+function shiftDay(key,days){const d=new Date(key+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
+function hasValue(value){return typeof value==="number"&&Number.isFinite(value)}
+function valueText(value,event){
+ if(!hasValue(value))return "—";
+ const digits=Number.isInteger(event.digits)?Math.min(8,Math.max(0,event.digits)):2;
+ return value.toLocaleString("zh-TW",{maximumFractionDigits:digits})+(event.unit==="percent"?"%":"");
+}
+function unitText(event){
+ const multipliers={none:"",thousands:"千",millions:"百萬",billions:"十億",trillions:"兆"};
+ const units={none:"",percent:"",barrel:"桶",persons:"人",person:"人",index:"指數"};
+ return (multipliers[event.multiplier]??event.multiplier??"")+(units[event.unit]??event.unit??"");
+}
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+let events=[],loading=false,updated=null,error="";
+function render(){
+ const today=dayKey(new Date()),range=$("range").value,from=shiftDay(today,range==="14"?-7:0),to=shiftDay(today,range==="14"?7:range==="7"?6:0);
+ const rows=events.filter(e=>{
+   const day=dayKey(new Date(e.time));
+   return day>=from&&day<=to&&($("country").value==="all"||e.countryCode===$("country").value)&&($("state").value==="all"||($("state").value==="released"?hasValue(e.actual):!hasValue(e.actual)));
+ }).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ $("events").replaceChildren();
+ $("status").textContent=(loading?"更新中｜":"")+(error?error+"｜":"")+(updated?"最近成功更新："+dayKey(updated)+" "+timeFmt.format(updated)+"｜":"")+rows.length+" 筆符合篩選條件";
+ if(!rows.length){$("events").append(node("p",error?"目前無可顯示資料，請重新整理。":loading?"讀取中…":"此範圍內沒有取得符合條件的事件。"));return}
+ let last="";
+ for(const e of rows){
+   const d=new Date(e.time),day=dayKey(d);
+   if(day!==last){$("events").append(node("h2",day,"calendar-day"));last=day}
+   const item=node("section",undefined,"calendar-event"),left=node("div"),right=node("div",undefined,"calendar-values");
+   const mode=e.timeMode==="exact"?timeFmt.format(d):e.timeMode==="date"?"時間未定":"暫定時間（"+timeFmt.format(d)+"）";
+   left.append(node("p",countries[e.countryCode]+"｜"+mode+"｜"+(hasValue(e.actual)?"已公布":"尚無公布值"),"calendar-meta"),node("h3",names[e.name]??e.name));
+   const unit=unitText(e);
+   if(unit)left.append(node("p","單位："+unit+"（依 API 原始單位）","calendar-meta"));
+   if(typeof e.period==="string"&&/^\d{4}-\d{2}-\d{2}/.test(e.period))left.append(node("p","統計期間："+e.period.slice(0,10),"calendar-meta"));
+   if(hasValue(e.revisedPrevious))left.append(node("p","前值修正欄位（revisedPrevious）："+valueText(e.revisedPrevious,e),"calendar-meta"));
+   if(e.sourceUrl){try{const u=new URL(e.sourceUrl);if(u.protocol==="https:"){const a=node("a","官方來源（API 提供）","calendar-meta");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";left.append(a)}}catch{}}
+   for(const [label,key] of [["實際值","actual"],["預期值","forecast"],["前值","previous"]]){const v=node("div");v.append(node("span",label),node("strong",valueText(e[key],e)));right.append(v)}
+   item.append(left,right);$("events").append(item)
+ }
+}
+async function refresh(){
+ if(loading)return;loading=true;$("refresh").disabled=true;render();
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+   const response=await fetch(endpoint,{cache:"no-store",signal:controller.signal,credentials:"omit"});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   const raw=await response.json();
+   if(!Array.isArray(raw)||raw.some(e=>!e||typeof e.id!=="string"||typeof e.name!=="string"||!Number.isFinite(Date.parse(e.time))))throw Error("資料格式不符");
+   events=[...new Map(raw.filter(e=>e.importance==="high"&&Object.hasOwn(countries,e.countryCode)).map(e=>[e.id,e])).values()];
+   updated=new Date();error="";
+ }catch(e){error="讀取失敗："+(e.name==="AbortError"?"逾時":e.message)+(updated?"（保留上次資料，可能已過時）":"");}
+ finally{clearTimeout(timeout);loading=false;$("refresh").disabled=false;render()}
+}
+for(const id of ["range","country","state"])$(id).addEventListener("change",render);
+$("refresh").addEventListener("click",refresh);
+refresh();setInterval(()=>{if(document.visibilityState==="visible")refresh()},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh()});
+</script>
+</body>
+</html>
