@@ -2,7 +2,7 @@
 
 ## 隔夜更新與待補項目
 
-本版沿用同日已刊出的N01–N06六則正式正文，新增12月16日美股三大指數收盤及美元紐約尾盤資料。新增義大利CPI終值已驗收部分及費半收盤漲幅。費半收盤點位、美國10年期公債尾盤、D03–D08及D09核心通膨分項仍待驗收；隔夜重大事件增量檢查仍待補齊，故本版為清晨更新中。
+本版沿用同日已刊出的N01–N06六則正式正文，補齊12月16日四大美股指數收盤、美元紐約尾盤及美國10年期公債尾盤資料，並新增D03–D08初值PMI與D10紐西蘭GDP。D09核心通膨因官方英文摘要與表格互相矛盾，仍留待查核；隔夜重大事件增量檢查仍保留缺口，故本版維持清晨更新中。
 
 ## 第一級經濟數據與央行事件
 
@@ -26,27 +26,38 @@
 
 來源：[美國人口普查局11月零售銷售正式發布，2026年12月16日](https://www.census.gov/retail/marts/www/marts_current.pdf)、[官方發布日曆](https://www.census.gov/economic-indicators/calendar-listview-2026.html)、[AP完整報導，12月16日22:25更新（台北時間）](https://apnews.com/article/retail-sales-economy-inflation-0af8eb936993c334f83d380ce24efb1c)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
 
+### D03–D08｜12月初值PMI：歐英美同步降溫，印度加速擴張
+
+發布時點均為2026年12月16日（台北時間）；PMI高於50代表活動較前月擴張，低於50代表收縮。
+
+| 編號 | 經濟體與指標 | 實際值 | 市場預期 | 前值 |
+|---|---|---:|---:|---:|
+| D03 | 印度綜合PMI初值 | 58.2 | 56.5（Reuters調查） | 56.6 |
+| D04 | 法國綜合PMI初值 | 46.0 | 未取得可信數值預期 | 47.1 |
+| D05 | 德國綜合PMI初值 | 53.1 | 55.4（Reuters調查） | 55.9 |
+| D06 | 歐元區綜合PMI初值 | 51.3 | 52.0（Reuters調查） | 51.9 |
+| D07 | 英國綜合PMI初值 | 50.5 | 低於Reuters調查所有預測；未取得可核對的單一中位數 | 53.4 |
+| D08 | 美國綜合PMI初值 | 51.3 | 未取得可信數值預期 | 53.7 |
+
+印度企業活動升至七個月高點，新訂單與出口需求改善，但信心低於11月。法國活動收縮加深、服務業走弱；德國、歐元區及英國仍在擴張區間，但動能均明顯放緩。美國製造業PMI由53.8降至52.2，製造業產出指數由53.1降至49.2，為2025年5月以來首次收縮；服務業PMI亦由53.8降至51.7。整體結果顯示主要成熟經濟體年末成長動能轉弱，但不同經濟體的價格壓力與政策路徑仍須分別判讀，不以PMI單一批次推定央行決策。
+
+來源：[Business Standard：印度12月初值PMI（引述S&P Global）](https://www.business-standard.com/economy/news/india-s-flash-composite-pmi-rises-to-58-2-in-december-as-orders-pick-up-126121600274_1.html)、[Reuters：印度調查與預期](https://hk.marketscreener.com/news/india-business-growth-hits-7-month-high-but-confidence-dips-pmi-shows-ce7850dfdf89f721)、[Reuters：法國12月初值PMI](https://live.euronext.com/en/financial-news/french-private-sector-contracts-fastest-pace-may-pmi-shows)、[Reuters：德國12月初值PMI](https://live.euronext.com/en/financial-news/german-business-activity-growth-slows-december-pmi-shows)、[Reuters：歐元區12月初值PMI](https://live.euronext.com/en/financial-news/euro-zone-growth-slows-six-month-low-december-new-orders-confidence-improve-pmi)、[Reuters：英國12月初值PMI](https://live.euronext.com/en/financial-news/uk-private-sector-growth-slows-crawl-december-pmi-shows)、[Reuters：美國12月初值PMI](https://www.reuters.com/business/us-business-activity-slows-sharply-factory-output-contracts-survey-shows-2026-12-16/)、[S&P Global當期發布預告與方法說明](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis)
+
 ### D09｜義大利11月CPI終值下修，HICP維持前月增幅
 
 義大利11月全國消費者物價指數（NIC）月減0.4%、年增5.4%，分別較初值-0.3%及5.5%下修0.1個百分點，年增率亦低於10月的5.5%；本次未取得可信的終值市場預期。歐盟調和消費者物價指數（HICP）月減0.3%、年增5.6%，與初值及前月年增率相同。Istat指出，休閒與運輸服務價格增幅放緩，部分抵銷能源價格加速上漲。NIC與HICP衡量範圍不同，不宜混作同一通膨指標；官方英文摘要與PDF表3的核心通膨本期／前期數字互相矛盾，核心分項暫留待查核，不據此判斷核心通膨方向或推定利率政策反應。
 
 來源：[Istat當期官方發布](https://www.istat.it/en/press-release/consumer-prices-november-2026/)、[官方PDF第1至3頁](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)、[Radiocor完整報導](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/italy-nov-cpi-down-04-mthmth-up-54-yryr-nRC_16122026_1035_273211324.html?lang=en)，媒體發布時間為12月16日17:35:11（台北時間；原頁10:35:11義大利時間），本次於12月17日06:13補查。
 
+### D10｜紐西蘭第3季GDP低於預期，服務業支撐不均衡復甦
+
+紐西蘭第3季實質GDP季增0.3%，低於Reuters調查預期的0.5%及紐西蘭央行預測的0.6%；第2季季增率由0.2%下修為持平。GDP年增1.7%，亦低於2.1%的市場預期。16個產業中有9個成長，主要由商業服務帶動，營建業則是最大拖累。數據顯示經濟正逐步穩定，但復甦仍不均衡；本項於12月17日05:45（台北時間）官方發布後補查，未以該數據單獨推定紐西蘭央行下一步政策。
+
+來源：[紐西蘭統計局發布日曆](https://www.stats.govt.nz/release-calendar/)、[Reuters完整報導](https://www.reuters.com/world/asia-pacific/new-zealand-economy-grows-q3-misses-forecasts-2026-12-16/)，Reuters頁面時間為12月17日05:52:36（台北時間）。
+
 ### 第一級資料待查核清單
 
-以下項目已到財經日曆所列發布時點；尚未完成驗收的結果只保留檢查點，D09已驗收部分另列於上方，不刊登有矛盾或未驗收的分項。時間均為2026年12月16日台北時間；PMI時點目前僅有財經日曆交叉資料，仍待官方發布日曆覆核。
-
-| 檢查點 | 當期資料 | 財經日曆時點 | 狀態與缺口 |
-|---|---|---|---|
-| D03 | 印度12月PMI初值 | 13:00 | 待查核：當期官方全文及分項未驗收 |
-| D04 | 法國12月PMI初值 | 16:15 | 待查核：當期官方全文及分項未驗收 |
-| D05 | 德國12月PMI初值 | 16:30 | 待查核：當期官方全文及分項未驗收 |
-| D06 | 歐元區12月PMI初值 | 17:00 | 待查核：當期官方全文、前值及預期比較未完成 |
-| D07 | 英國12月PMI初值 | 17:30 | 待查核：當期官方全文、前值及預期比較未完成 |
-| D08 | 美國12月PMI初值 | 22:45 | 待查核：當期官方全文及分項未驗收 |
-| D09 | 義大利11月CPI終值 | 17:00 | NIC及HICP已驗收；核心通膨因官方摘要與表3矛盾，分項待查核 |
-
-公開核對入口：[S&P Global PMI發布日曆](https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates)、[S&P Global本期PMI預告](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/12/resilient-growth-and-stubborn-inflation-five-things-to-watch-in-the-december-pmis)、[Istat官方發布日曆](https://www.istat.it/wp-content/uploads/2026/01/Calendario-2026_-EN.pdf)、[Istat當期CPI發布](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)、[Radiocor財經日曆](https://www.borsaitaliana.it/borsa/notizie/radiocor/economy/dettaglio/economic-calendar-for-wednesday-december-16-nRC_15122026_1945_729113052.html?lang=en)
+D03–D08與D10已完成本次全文核對。D09的NIC及HICP已驗收；核心通膨仍因Istat英文摘要與官方PDF表3互相矛盾而留待查核，不刊登相互衝突的數字，也不據此推定利率政策反應。公開核對入口：[Istat當期CPI發布](https://www.istat.it/wp-content/uploads/2026/12/Consumer-prices_FD_November2026.pdf)。
 
 ## 壹、國際重大新聞
 
@@ -104,15 +115,21 @@ G20邁阿密峰會發布《多拉爾宣言》，惟巴西明確表示不予背�
 
 來源：[AP：12月16日美股收盤](https://apnews.com/article/06c2cab741b294aee574c10ebe5e6073)，發布及更新時間為12月17日05:20:30（台北時間；頁面結構化時間）。
 
-費城半導體指數同日收盤上漲6%（沿用Reuters原文精度）；指數收盤點位及點數變動仍待取得一致的可核實來源。
+費城半導體指數同日收在9,369.93點，上漲5.99%。Nasdaq官方頁另列點數變動526.85點，但該數值與同頁前收8,840.19點的差額不一致；本稿保留已一致確認的收盤點位與百分比，點數變動不採用、不自行重算。
 
-補充來源：[Reuters收盤全文，MarketScreener轉載](https://www.marketscreener.com/news/us-stocks-jump-powered-by-tech-shares-ce7850dcdd8ff421)，12月17日05:25更新（台北時間；原頁12月16日16:25美東時間）。
+補充來源：[Nasdaq官方PHLX半導體指數頁](https://indexes.nasdaq.com/Index/Overview/sox)、[Reuters收盤全文，MarketScreener轉載](https://www.marketscreener.com/news/us-stocks-jump-powered-by-tech-shares-ce7850dcdd8ff421)；後者於12月17日05:25更新（台北時間）並確認費半約上漲6%。
 
 ### F01｜升息預期支撐美元，紐約尾盤升至21個月高點
 
 Fed偏鷹利率展望及市場對2027年進一步緊縮的預期支撐美元，英歐數據偏弱亦擴大相對政策差異。12月16日紐約尾盤，美元指數上漲0.75%，報106.62，創2025年3月以來高點；此為報導正文的紐約尾盤報價，與文末另列的台北05:30即時報價不同。
 
 來源：[鉅亨網：美元升至21個月高點](https://news.cnyes.com/news/id/6696047)，發布及更新時間為12月17日05:29:59（台北時間；頁面結構化時間）。
+
+### B01｜美國10年期公債殖利率隨數據與風險資產回升
+
+12月16日美國10年期公債殖利率上升5.6個基點，報4.894%。WSJ將當日殖利率上升置於一系列美國經濟數據與風險資產回升的背景下；同日零售銷售持平但排除汽油後仍成長，工業生產與PMI則顯示部分活動降溫。此處採WSJ正文的尾盤殖利率及變動，不與盤中Reuters報價或美國財政部定息公債殖利率混用，也不將單一數據誤寫為唯一驅動因素。
+
+來源：[WSJ：U.S. Treasury Yields Rise Following Flurry of Economic Data](https://www.wsj.com/finance/commodities-futures/u-s-treasury-yields-little-changed-as-inflation-risks-tech-concerns-prevail-378b41de)，頁面更新時間為12月17日05:26（台北時間）。
 
 ## 來源搜尋稽核
 
@@ -128,7 +145,9 @@ Fed偏鷹利率展望及市場對2027年進一步緊縮的預期支撐美元，�
 
 - 清晨補查截止：2026年12月17日06:09（台北時間）。已直接開啟鉅亨網頭條、美股及外匯分類，外匯採用同交易日紐約尾盤完整報導；美股分類當時可讀稿為盤中或前一交易日，改採AP當日收盤全文。已核對來源頁面結構化發布／更新時間，未將盤中資料稱為收盤。
 - 清晨來源搜尋稽核：鉅亨網採用F01一篇；AP採用S01一篇；Reuters及其轉載管道補查美股與美債，美債目前可完整驗收稿仍未達尾盤時間門檻，未採用其盤中報價。費半的不同公開來源數值不一致，尚未取得可消解差異的合格來源，故留待補。
-- 行情口徑與資料限制：美股採12月16日紐約正常交易時段收盤；美元採同日紐約尾盤，並非集中交易所結算價。S01尚缺費半收盤點位及點數變動，B01尚缺可驗收的10年期美債尾盤價格、變動及原因；D03–D08及D09核心分項保留待查核，不以搜尋摘要填補。數據獨立於六則重大新聞。
+- 行情口徑與資料限制：美股採12月16日紐約正常交易時段收盤；美元採同日紐約尾盤，並非集中交易所結算價。D09核心分項因官方來源互相矛盾而保留待查核；四大美股指數、美元與美國10年期公債均已補入同交易日收盤／尾盤口徑，D03–D08及D10已完成全文核對。數據獨立於六則重大新聞。
 
 - 06:13補查：Reuters收盤全文可讀，已確認費半收盤漲幅6%，惟公開歷史行情頁未完整顯示可驗收點位，Yahoo回傳429，仍未填點位。Istat官網、PDF及Radiocor全文完成核對，新增D09已一致確認的NIC與HICP；核心通膨因官方摘要與表格相反，未刊數字。S&P Global當期評論全文回傳403，D03–D08維持待查核。
 - 隔夜增量核對：已讀取[鉅亨網12月17日05:25:52晶片出口監督報導](https://news.cnyes.com/news/id/6696046)，文中信函日期為12月10日及14日，未據此將既有要求誤寫為隔夜新生效的出口禁令；N01原稿保留。其他隔夜政策新增事件仍須續查，未宣稱全面查核完成。
+
+- 06:19防漏補查：回讀main提交6e4c4451fff2b9007d66c80b8035362befcca157後續查缺口。費半採Nasdaq官方12月16日指數頁；美國10年期公債採WSJ尾盤正文；D03–D08採Reuters可讀全文並以S&P Global當期方法說明交叉核對；D10採Stats NZ發布日曆及Reuters全文。另核對EU於12月17日05:50前後公布的ECB人事任命與紐西蘭GDP，前者屬治理人事、不另取代既有N01–N06；後者因屬第一級數據，列入D10。FOMC官方日曆顯示本出刊日台北凌晨無會後聲明、Implementation Note、SEP或主席會後記者會，因此公開稿不建立FOMC區塊。
