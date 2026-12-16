@@ -9,6 +9,7 @@ on:
         description: 出刊日期 YYYY-MM-DD（留白查今天與明天）
         type: string
   schedule:
+    - cron: '57 2 16 12 *'
     - cron: '43,53 12,15 * * *'
     - cron: '8,23,43 22,23 * * *'
 
