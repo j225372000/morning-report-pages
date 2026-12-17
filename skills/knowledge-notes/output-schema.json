@@ -1,0 +1,1111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge note canonical data contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "note_id",
+    "revision",
+    "skill_commit",
+    "mode",
+    "title",
+    "created_at",
+    "updated_at",
+    "language",
+    "tags",
+    "abstract",
+    "sources",
+    "sections",
+    "qa",
+    "distribution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "note_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "skill_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "mode": {
+      "enum": [
+        "finance",
+        "fed",
+        "english",
+        "general"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "language": {
+      "const": "zh-TW"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "abstract": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      },
+      "minItems": 1
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "issues",
+        "checks"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "partial",
+            "fail"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_integrity",
+            "facts_and_quotes",
+            "mode_coverage",
+            "analysis_attribution",
+            "language_and_structure",
+            "rights_and_privacy"
+          ],
+          "properties": {
+            "source_integrity": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            },
+            "facts_and_quotes": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            },
+            "mode_coverage": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            },
+            "analysis_attribution": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            },
+            "language_and_structure": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            },
+            "rights_and_privacy": {
+              "enum": [
+                "pass",
+                "partial",
+                "fail"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_web",
+        "notion",
+        "reason"
+      ],
+      "properties": {
+        "public_web": {
+          "enum": [
+            "eligible",
+            "blocked",
+            "unreviewed"
+          ]
+        },
+        "notion": {
+          "enum": [
+            "eligible",
+            "blocked",
+            "unreviewed"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "finance"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sections": {
+            "minItems": 12,
+            "maxItems": 12,
+            "prefixItems": [
+              {
+                "properties": {
+                  "id": {
+                    "const": "summary"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_knowledge"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "financial_terms"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_facts"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "reasoning"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "market_implications"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "policy_implications"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "professional_application"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_takeaways"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "further_research"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "core_idea"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "research_insights"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "fed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sections": {
+            "minItems": 6,
+            "maxItems": 6,
+            "prefixItems": [
+              {
+                "properties": {
+                  "id": {
+                    "const": "meeting_overview"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "policy_stance"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "forward_guidance"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "market_logic"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "takeaways_watchlist"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_data"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "english"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sections": {
+            "minItems": 5,
+            "maxItems": 5,
+            "prefixItems": [
+              {
+                "properties": {
+                  "id": {
+                    "const": "summary"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "vocabulary"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "phrases"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_takeaway"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "transcript"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "general"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sections": {
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "properties": {
+                  "id": {
+                    "const": "summary"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "key_insights"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "id": {
+                    "const": "reflection"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qa": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "qa": {
+            "properties": {
+              "issues": {
+                "maxItems": 0
+              },
+              "checks": {
+                "properties": {
+                  "source_integrity": {
+                    "const": "pass"
+                  },
+                  "facts_and_quotes": {
+                    "const": "pass"
+                  },
+                  "mode_coverage": {
+                    "const": "pass"
+                  },
+                  "analysis_attribution": {
+                    "const": "pass"
+                  },
+                  "language_and_structure": {
+                    "const": "pass"
+                  },
+                  "rights_and_privacy": {
+                    "const": "pass"
+                  }
+                }
+              }
+            }
+          },
+          "sections": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "complete",
+                    "not_applicable"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "qa": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "partial",
+                  "fail"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "qa": {
+            "properties": {
+              "issues": {
+                "minItems": 1
+              }
+            }
+          },
+          "distribution": {
+            "properties": {
+              "public_web": {
+                "enum": [
+                  "blocked",
+                  "unreviewed"
+                ]
+              },
+              "notion": {
+                "enum": [
+                  "blocked",
+                  "unreviewed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "author",
+        "url",
+        "published_date",
+        "accessed_date",
+        "language",
+        "coverage",
+        "rights",
+        "locator"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "type": {
+          "enum": [
+            "youtube",
+            "transcript",
+            "web",
+            "pdf",
+            "user_material",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "published_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accessed_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "metadata_only",
+            "unavailable"
+          ]
+        },
+        "rights": {
+          "enum": [
+            "summary_only",
+            "authorized_reproduction",
+            "public_domain",
+            "unknown"
+          ]
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "status",
+        "reason",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "not_applicable",
+            "insufficient_evidence"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              },
+              "blocks": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "blocks": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "const": "paragraph"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "level",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "const": "heading"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "ordered",
+            "items"
+          ],
+          "properties": {
+            "type": {
+              "const": "list"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "ordered": {
+              "type": "boolean"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "type": {
+              "const": "table"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 1
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "text",
+            "translation",
+            "attribution",
+            "locator"
+          ],
+          "properties": {
+            "type": {
+              "const": "quote"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "translation": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "attribution": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "locator": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "steps"
+          ],
+          "properties": {
+            "type": {
+              "const": "sequence"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "origin",
+            "source_ids",
+            "label",
+            "url"
+          ],
+          "properties": {
+            "type": {
+              "const": "link"
+            },
+            "origin": {
+              "enum": [
+                "source_fact",
+                "speaker_view",
+                "ai_analysis",
+                "learning_example",
+                "editorial"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+              },
+              "uniqueItems": true
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

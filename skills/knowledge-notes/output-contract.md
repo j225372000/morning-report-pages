@@ -1,0 +1,25 @@
+# 共用筆記資料契約 v1.0.0
+
+本文件適用 knowledge-notes，不適用既有早報及 FOMC 發布。內容分析不限格式；正式機器交付才須序列化為 UTF-8 JSON，符合 `output-schema.json` (JSON Schema Draft 2020-12)。不是要求使用者閱讀 JSON，也不要求 Markdown。網站 HTML、Notion 原生區塊從同一份 JSON 轉換。
+
+## 欄位及識別
+- note_id：初次產稿建立穩定識別碼（建議日期＋不重複短識別碼）；重新交付沿用，不按標題變更。revision 從 1 開始；正文或來源的實質修正才遞增，不因轉換格式或補送遞增。created_at 保留、updated_at 隨修訂更新，使用 ISO 8601 含時區。skill_commit 為本次實際讀取的 Git 提交 SHA，不使用假值。
+- mode 是四種模式之一；abstract 供索引及快速閱讀，由同一主稿產生；tags 供分類。所有 section ID 按模式固定順序出現，便於渲染及檢查。完整區塊須有 blocks；不適用或證據不足用 status 與 reason 表達，不刪除區塊、不捏造內容。
+- source_ids 對應 sources.id；不同來源各自記錄取得狀態、網址（若有）、日期、語言及權利狀態。url 缺失用 null；不得捏造連結。quote 記錄實際發言者、原文、譯文與可得定位。表格保持列欄對齊，sequence 保留因果順序；heading 為 section 內相對層級。
+- origin 區分來源事實、講者觀點、AI 分析、自製學習例句及編輯說明。block 的文字為純文字；不要求 Markdown，亦不得將可執行 HTML、腳本當呈現指令。渲染器應轉義文字，表格、條列及引言以原生元素呈現。
+
+## 模式區塊對照
+- finance (12): summary → key_knowledge → financial_terms → key_facts → reasoning → market_implications → policy_implications → professional_application → key_takeaways → further_research → core_idea → research_insights
+- fed (6): meeting_overview → policy_stance → forward_guidance → market_logic → takeaways_watchlist → key_data
+- english (5): summary → vocabulary → phrases → key_takeaway → transcript
+- general (3): summary → key_insights → reflection
+
+## 驗證守門
+1. JSON Schema：必要欄位、型別、列舉、版本、區塊數／順序、狀態、QA 一致性、來源網址格式；驗證器須啟用 date/date-time/uri format 檢查。
+2. 額外語意檢查（JSON Schema 無法完整表達）：source ID 唯一、所有 source_ids 存在、事實／講者觀點／原話至少有一個實際取得內容的來源（complete 或 partial）；表格每列欄數等於 columns；updated_at 不早於 created_at；實際取得的來源至少一份；不足證據的必要區塊不得標 pass。逐項核對原文、數據、日期及推論；schema 通過不是事實查核通過。
+3. 權利與隱私：distribution 是逐目的地的內容適格評估，不是發布授權或交付成功狀態。eligible 仍須經使用者授權、目的地驗收及權限確認；blocked / unreviewed 不得送出。非 pass 主稿不得標 eligible；兩端非同時 eligible 時須記載原因。完整逐字稿重製與公開發布須有適當授權；不要將私人資料或金鑰放入公開 repo。不得僅依 LLM 自填 rights 值判定已獲權利。
+4. 交付版本與去重：正式主稿一份；建議未來公開可發布稿件以 knowledge-notes/<note_id>/v<revision>.json 保存，Notion 依 note_id 查找對應頁並記錄 revision；此路徑為規劃，尚未啟用。回讀確認相同 note_id、revision、來源及正文；補送只重試失敗目的地。交付狀態、網址及錯誤另記，不回寫主稿內容。私密 Notion 稿件不得為了統一儲存而寫入公開 GitHub。
+5. fixtures/ 下為合成測試資料，禁止發布或寫入 Notion。發布流程、實際 Notion 欄位、正式儲存路徑與渲染器尚待實作與驗收。
+
+## 目前狀態
+本階段定義資料契約及驗證規則，並提供合成 fixture；尚未接入現有 build.py、GitHub Actions、Notion 或自動發稿。生產驗證器與端對端測試仍須完成。

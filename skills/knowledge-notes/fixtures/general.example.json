@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "test-general-001",
+  "revision": 1,
+  "skill_commit": "b4e248f462be8455ab7efde63bdf10df04e226cc",
+  "mode": "general",
+  "title": "測試筆記：知識整理",
+  "created_at": "2026-12-17T00:00:00+08:00",
+  "updated_at": "2026-12-17T00:00:00+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "測試"
+  ],
+  "abstract": "合成測試資料，僅用於驗證資料契約，不是真實研究成果。",
+  "sources": [
+    {
+      "id": "s1",
+      "type": "user_material",
+      "title": "合成測試素材",
+      "author": null,
+      "url": null,
+      "published_date": null,
+      "accessed_date": "2026-12-17",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "authorized_reproduction",
+      "locator": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "合成測試文字。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "關鍵知識",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "table",
+          "origin": "source_fact",
+          "source_ids": [
+            "s1"
+          ],
+          "columns": [
+            "觀點",
+            "說明"
+          ],
+          "rows": [
+            [
+              "整理",
+              "測試內容"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "延伸反思",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "合成測試文字。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "blocked",
+    "notion": "blocked",
+    "reason": "合成測試資料，不可發布。"
+  }
+}
