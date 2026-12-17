@@ -82,5 +82,35 @@ class NotesTests(unittest.TestCase):
                 read_json(p)
 
 
+
+class NotionAdapterTests(unittest.TestCase):
+    def test_payload_and_guard(self):
+        from scripts.knowledge_notes_notion import prepare
+        n = read_json(ROOT / "skills/knowledge-notes/fixtures/general.example.json")
+        with self.assertRaises(ValueError):
+            prepare(n)
+        n["note_id"] = "synthetic-adapter-in-memory"
+        n["distribution"] = {"public_web": "blocked", "notion": "eligible", "reason": "Private test only"}
+        b = n["sections"][0]["blocks"]
+        b[0]["text"] = "Literal <script> & **text**"
+        common = {"origin":"editorial","source_ids":[]}
+        b.extend([
+            {**common,"type":"heading","level":1,"text":"Heading"},
+            {**common,"type":"list","ordered":False,"items":["A","B"]},
+            {**common,"type":"sequence","steps":["first","second"]},
+            {**common,"type":"quote","source_ids":["s1"],"text":"original","translation":"譯文","attribution":"author","locator":"page 1"},
+            {**common,"type":"link","label":"source","url":"https://example.org"}
+        ])
+        result = prepare(n)
+        self.assertEqual(result["properties"]["筆記識別碼"], n["note_id"])
+        self.assertEqual(result["properties"]["版本"], 1)
+        self.assertEqual(result["properties"]["分析模式"], "一般知識")
+        self.assertNotIn("網站網址", result["properties"])
+        for expected in ["<table header-row=", "Heading", "first", "second", "original", "譯文", "page 1", "https://example.org", r"\<script\>"]:
+            self.assertIn(expected, result["content"])
+        with self.assertRaises(ValueError):
+            prepare(n, "https://example.org")
+
+
 if __name__ == "__main__":
     unittest.main()

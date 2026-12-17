@@ -2,10 +2,10 @@ name: 發布每日早報
 on:
   push:
     branches: [main]
-    paths: ['reports/**', 'fomc-reports/**', 'site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml', 'knowledge-notes/**', 'skills/knowledge-notes/**', 'scripts/knowledge_notes.py', 'tests/test_knowledge_notes.py']
+    paths: ['reports/**', 'fomc-reports/**', 'site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml', 'knowledge-notes/**', 'skills/knowledge-notes/**', 'scripts/knowledge_notes.py', 'scripts/knowledge_notes_notion.py', 'tests/test_knowledge_notes.py']
   pull_request:
     branches: [main]
-    paths: ['site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml', 'knowledge-notes/**', 'skills/knowledge-notes/**', 'scripts/knowledge_notes.py', 'tests/test_knowledge_notes.py']
+    paths: ['site/**', 'build.py', 'requirements.txt', '.github/workflows/pages.yml', 'knowledge-notes/**', 'skills/knowledge-notes/**', 'scripts/knowledge_notes.py', 'scripts/knowledge_notes_notion.py', 'tests/test_knowledge_notes.py']
   workflow_dispatch:
 
 concurrency:
