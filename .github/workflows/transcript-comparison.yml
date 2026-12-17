@@ -1,0 +1,50 @@
+name: Open source transcript comparison (isolated)
+on:
+  push:
+    branches: [test-ytdlp-captions-20261217]
+    paths: ['.github/workflows/transcript-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python transcript engine
+        continue-on-error: true
+        run: |
+          python -m pip install youtube-transcript-api
+          python - <<'PY'
+          import json
+          from youtube_transcript_api import YouTubeTranscriptApi
+          try:
+              api=YouTubeTranscriptApi()
+              t=api.list("j4sU9ruzsSY").find_transcript(["zh-Hant","zh-TW","zh","zh-Hans","en"])
+              rows=list(t.fetch())
+              print(json.dumps({"engine":"youtube-transcript-api","status":"success" if rows else "empty","language":t.language_code,"segments":len(rows),"characters":sum(len(r.text) for r in rows),"end_seconds":max((r.start+r.duration for r in rows),default=0)}))
+          except Exception as e:
+              print(json.dumps({"engine":"youtube-transcript-api","status":"failed","error_type":type(e).__name__}))
+          PY
+      - name: JavaScript transcript engine
+        continue-on-error: true
+        run: |
+          npm install --no-audit --no-fund youtubei.js
+          node --input-type=module <<'JS'
+          import { Innertube } from 'youtubei.js';
+          try {
+            const yt = await Innertube.create({generate_session_locally:true});
+            const info = await yt.getInfo("j4sU9ruzsSY");
+            const transcript = await info.getTranscript();
+            const rows = transcript.transcript?.content?.body?.initial_segments || [];
+            const texts = rows.map(s=>s.snippet?.toString() || "");
+            console.log(JSON.stringify({engine:"YouTube.js",status:rows.length && texts.some(Boolean)?"success":"empty",segments:rows.length,characters:texts.reduce((a,b)=>a+b.length,0),end_ms:Math.max(0,...rows.map(s=>Number(s.end_ms)||0))}));
+          } catch(e) {
+            console.log(JSON.stringify({engine:"YouTube.js",status:"failed",error_type:e.name,message:String(e.message).slice(0,240)}));
+          }
+          JS
