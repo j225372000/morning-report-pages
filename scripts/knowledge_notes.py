@@ -2,7 +2,7 @@
 from datetime import datetime
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, quote
 import argparse
 import json
 import re
@@ -184,6 +184,67 @@ def render_note(n):
     return body + "</ul><p class=\"status\">筆記識別碼：" + e(n["note_id"]) + "｜Skill：" + e(n["skill_commit"]) + "</p>"
 
 
+
+def archive_entry(n):
+    # Include only approved, latest public-note content in the client search index.
+    values = [n["title"], n["abstract"], MODES[n["mode"]], *n["tags"]]
+    for s in n["sections"]:
+        values.append(s["title"])
+        if s["reason"]:
+            values.append(s["reason"])
+        for b in s["blocks"]:
+            for key in ("text", "translation", "attribution", "locator", "label", "url"):
+                if b.get(key):
+                    values.append(b[key])
+            for key in ("items", "steps", "columns"):
+                values.extend(b.get(key, []))
+            for row in b.get("rows", []):
+                values.extend(row)
+    for s in n["sources"]:
+        values.extend(s[k] for k in ("title", "author", "url", "locator") if s[k])
+    attrs = {"data-note-id": n["note_id"], "data-mode": n["mode"],
+             "data-tags": json.dumps(n["tags"], ensure_ascii=False),
+             "data-search": "\n".join(values),
+             "data-created": str(timestamp(n["created_at"]).timestamp()),
+             "data-updated": str(timestamp(n["updated_at"]).timestamp())}
+    attributes = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
+    tags = "".join('<a class="notes-tag" href="?tag=' + e(quote(t, safe="")) + '">' + text(t) + "</a>" for t in n["tags"])
+    return (
+        '<li class="notes-card" ' + attributes + '>'
+        '<div class="notes-meta"><span class="notes-mode">' + e(MODES[n["mode"]]) +
+        '</span><time datetime="' + e(n["created_at"]) + '">' + e(n["created_at"][:10]) +
+        '</time><span>v' + e(n["revision"]) + '</span></div>'
+        '<h2><a href="' + e(n["note_id"]) + '/">' + text(n["title"]) + '</a></h2>'
+        '<p class="notes-abstract">' + text(n["abstract"]) + '</p>'
+        '<div class="notes-tags">' + tags + '</div></li>'
+    )
+
+
+def render_archive(notes):
+    modes = '<option value="">全部分類</option>' + "".join(
+        '<option value="' + e(k) + '">' + e(v) + '</option>' for k, v in MODES.items())
+    tags = '<option value="">全部標籤</option>' + "".join(
+        '<option value="' + e(t) + '">' + text(t) + '</option>'
+        for t in sorted({tag for n in notes for tag in n["tags"]}))
+    entries = "".join(archive_entry(n) for n in notes)
+    return (
+        '<p class="notes-intro">累積研究成果，從全文、分類與標籤快速查找。</p>'
+        '<form id="notes-filters" class="notes-filters" hidden>'
+        '<div class="notes-search"><label for="notes-query">全文搜尋</label>'
+        '<input id="notes-query" type="search" placeholder="標題、內文、專有名詞…" autocomplete="off"></div>'
+        '<div><label for="notes-mode">分析分類</label><select id="notes-mode">' + modes + '</select></div>'
+        '<div><label for="notes-tag">標籤</label><select id="notes-tag">' + tags + '</select></div>'
+        '<div><label for="notes-sort">排序</label><select id="notes-sort">'
+        '<option value="updated-desc">最近更新</option><option value="created-desc">建立日期：新到舊</option>'
+        '<option value="created-asc">建立日期：舊到新</option></select></div>'
+        '<button type="reset" class="notes-reset">清除篩選</button></form>'
+        '<p id="notes-count" role="status" aria-live="polite" class="notes-count">共 ' + str(len(notes)) + ' 篇筆記</p>'
+        '<ol id="notes-list" class="notes-list">' + entries + '</ol>'
+        '<p id="notes-empty"' + (' hidden' if notes else '') + '>目前沒有符合條件的筆記。</p>'
+        '<noscript><p>未啟用 JavaScript，仍可閱讀全部筆記；搜尋與篩選需啟用 JavaScript。</p></noscript>'
+    )
+
+
 def build_notes(root, output, render_page, render_tabs):
     notes, rejected = load_notes(root / "knowledge-notes")
     for failure in rejected:
@@ -192,17 +253,17 @@ def build_notes(root, output, render_page, render_tabs):
     template = (root / "site/fomc.html").read_text(encoding="utf-8")
     destination = output / "knowledge-notes"
     destination.mkdir(parents=True, exist_ok=True)
-    entries = []
     for n in notes:
         note_dir = destination / n["note_id"]
         note_dir.mkdir(exist_ok=True)
         (note_dir / "index.html").write_text(render_page(template, {
             "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n)
         }), encoding="utf-8")
-        entries.append('<li><a href="' + e(n["note_id"]) + '/"><time>' + e(n["updated_at"][:10]) + "</time><span>" + e(n["title"]) + "</span></a><p>" + e(MODES[n["mode"]]) + "｜" + text(n["abstract"]) + "</p></li>")
-    archive = '<ol class="feature-list">' + "".join(entries) + "</ol>" if entries else "<p>尚無已發布的知識筆記。</p>"
-    (destination / "index.html").write_text(render_page(template, {
-        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": archive
+    archive_template = (root / "site/knowledge-notes.html").read_text(encoding="utf-8")
+    for asset in ("notes.css", "notes.js"):
+        (destination / asset).write_bytes((root / "site" / asset).read_bytes())
+    (destination / "index.html").write_text(render_page(archive_template, {
+        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": render_archive(notes)
     }), encoding="utf-8")
 
 
