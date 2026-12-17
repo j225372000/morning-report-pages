@@ -1,0 +1,74 @@
+name: Public caption API diagnostics (isolated)
+on:
+  push:
+    branches: [test-ytdlp-captions-20261217]
+    paths: ['.github/workflows/public-caption-api-test.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test documented public endpoints
+        run: |
+          python - <<'PY'
+          import json, re, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
+          video="j4sU9ruzsSY"
+          MAX=8*1024*1024
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"CaptionAvailabilityDiagnostic/1.0","Accept":"application/json,text/vtt,application/ttml+xml"})
+              with opener.open(req,timeout=20) as r:
+                  data=r.read(MAX+1)
+                  if len(data)>MAX: raise ValueError("response_too_large")
+                  return data.decode("utf-8-sig")
+          def select(rows,lang_key):
+              langs=["zh-Hant","zh-TW","zh","zh-Hans","en","en-US"]
+              return next((r for lang in langs for r in rows if r.get(lang_key)==lang),None)
+          def measure(body):
+              if body.lstrip().startswith("WEBVTT"):
+                  cues=re.findall(r"(?m)^(\d{2}:\d{2}(?::\d{2})?\.\d{3})\s+-->\s+(\d{2}:\d{2}(?::\d{2})?\.\d{3})[^\n]*\n([^\n]+)",body)
+                  return {"format":"vtt","segments":len(cues),"characters":sum(len(re.sub(r"<[^>]*>","",x[2]).strip()) for x in cues),"first_timestamp":cues[0][0] if cues else None,"last_timestamp":cues[-1][1] if cues else None}
+              root=ET.fromstring(body)
+              if root.tag.split("}")[-1]!="tt": raise ValueError("not_ttml")
+              cues=[x for x in root.iter() if x.tag.split("}")[-1]=="p"]
+              return {"format":"ttml","segments":len(cues),"characters":sum(len("".join(x.itertext()).strip()) for x in cues),"first_timestamp":cues[0].get("begin") if cues else None,"last_timestamp":cues[-1].get("end") if cues else None}
+          for name,base in [("Invidious","https://invidious.tiekoetter.com"),("Piped","https://pipedapi.kavin.rocks")]:
+              report={"engine":name,"video_id":video,"status":"failed","stage":"list","host":urllib.parse.urlsplit(base).hostname}
+              try:
+                  if name=="Invidious":
+                      endpoint=base+"/api/v1/captions/"+video
+                      rows=json.loads(get(endpoint)).get("captions",[])
+                      row=select(rows,"languageCode")
+                      if row:
+                          url=endpoint+"?"+urllib.parse.urlencode({"label":row["label"]})
+                          report["language"]=row["languageCode"]
+                  else:
+                      rows=json.loads(get(base+"/streams/"+video)).get("subtitles",[])
+                      row=select(rows,"code")
+                      if row:
+                          url=row["url"]
+                          parsed=urllib.parse.urlsplit(url)
+                          if parsed.scheme!="https" or not parsed.hostname or not (parsed.hostname.endswith(".kavin.rocks") or parsed.hostname=="kavin.rocks") or parsed.username or parsed.password:
+                              raise ValueError("unapproved_caption_host")
+                          report["language"]=row["code"]
+                  report["tracks"]=len(rows)
+                  if not row:
+                      report["status"]="no_preferred_caption"
+                  else:
+                      report["stage"]="fetch_caption"
+                      report.update(measure(get(url)))
+                      report["status"]="success" if report["segments"] and report["characters"] else "empty"
+              except urllib.error.HTTPError as e:
+                  report.update(http_status=e.code,status="http_error")
+              except Exception as e:
+                  report.update(error_type=type(e).__name__)
+              print(json.dumps(report,ensure_ascii=False),flush=True)
+          PY
