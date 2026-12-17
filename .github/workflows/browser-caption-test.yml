@@ -1,0 +1,98 @@
+name: Browser and YTT caption test (isolated)
+on:
+  push:
+    branches: [test-ytdlp-captions-20261217]
+    paths: ['.github/workflows/browser-caption-test.yml']
+permissions:
+  contents: read
+jobs:
+  captions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Anonymous browser test
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import json, re
+          from playwright.sync_api import sync_playwright
+          ids=["j4sU9ruzsSY","jNQXAC9IVRw"]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for vid in ids:
+                  page=browser.new_page(locale="en-US")
+                  report={"engine":"Playwright","video_id":vid,"status":"failed"}
+                  try:
+                      page.goto("https://www.youtube.com/watch?v="+vid,wait_until="domcontentloaded",timeout=30000)
+                      page.wait_for_timeout(2000)
+                      for name in ["Reject all","Accept all"]:
+                          button=page.get_by_role("button",name=name,exact=True).first
+                          if button.is_visible():
+                              button.click(timeout=3000)
+                              break
+                      page.wait_for_timeout(1500)
+                      body=page.locator("body").inner_text(timeout=10000)
+                      if re.search(r"sign in to confirm|not a bot|unusual traffic",body,re.I):
+                          report["status"]="access_challenge"
+                      else:
+                          expand=page.locator("#description-inline-expander #expand").first
+                          if expand.is_visible():
+                              expand.click(timeout=5000)
+                          button=page.get_by_role("button",name="Show transcript",exact=False).first
+                          try:
+                              button.wait_for(state="visible",timeout=12000)
+                          except Exception:
+                              pass
+                          if not button.is_visible():
+                              report["status"]="transcript_button_unavailable"
+                          else:
+                              button.click(timeout=5000)
+                              rows=page.locator("ytd-transcript-segment-renderer")
+                              rows.first.wait_for(state="visible",timeout=15000)
+                              texts=rows.locator(".segment-text").all_text_contents()
+                              stamps=rows.locator(".segment-timestamp").all_text_contents()
+                              report.update(status="success" if texts and any(t.strip() for t in texts) else "empty",
+                                            segments=len(texts),characters=sum(len(t) for t in texts),
+                                            first_timestamp=stamps[0].strip() if stamps else None,
+                                            last_timestamp=stamps[-1].strip() if stamps else None)
+                  except Exception as e:
+                      report["error_type"]=type(e).__name__
+                  finally:
+                      print(json.dumps(report),flush=True)
+                      page.close()
+              browser.close()
+          PY
+      - name: YTT captions-only test
+        if: always()
+        run: |
+          python -m pip install yttranscript-mcp
+          python - <<'PY'
+          import json, subprocess, re, tempfile
+          for vid in ["j4sU9ruzsSY","jNQXAC9IVRw"]:
+              result={"engine":"YTT","video_id":vid,"status":"failed"}
+              try:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      p=subprocess.run(["ytt","transcript",vid,"--no-whisper","-f","json"],capture_output=True,text=True,cwd=tmp,timeout=60)
+                      result["exit_code"]=p.returncode
+                      if p.returncode==0:
+                          try:
+                              obj=json.loads(p.stdout)
+                              rows=obj if isinstance(obj,list) else next((obj[k] for k in ("segments","snippets","transcript","content") if isinstance(obj.get(k),list)),[])
+                              texts=[r.get("text","") for r in rows if isinstance(r,dict)]
+                              result.update(status="success" if texts and any(texts) else "unverified_json_shape",
+                                            segments=len(rows),characters=sum(len(t) for t in texts))
+                          except Exception:
+                              result["status"]="unverified_output"
+                      else:
+                          s=(p.stderr+" "+p.stdout).lower()
+                          result["reason"]="access_challenge" if re.search(r"bot|blocked|sign in|429|403",s) else "no_verified_captions"
+              except subprocess.TimeoutExpired:
+                  result["status"]="timeout"
+              except Exception as e:
+                  result["error_type"]=type(e).__name__
+              print(json.dumps(result),flush=True)
+          PY
