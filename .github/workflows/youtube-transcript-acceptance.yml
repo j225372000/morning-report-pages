@@ -10,15 +10,6 @@ jobs:
   captions:
     runs-on: ubuntu-latest
     timeout-minutes: 7
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - {name: Chinese finance, video: j4sU9ruzsSY, languages: 'zh-Hant,zh-TW,zh,zh-Hans', min_duration: 1}
-          - {name: English, video: iG9CE55wbtY, languages: en, min_duration: 1}
-          - {name: Long English, video: rfscVS0vtbw, languages: en, min_duration: 3600}
-    name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,22 +19,27 @@ jobs:
         with:
           node-version: '22'
       - run: python -m pip install 'yt-dlp==2026.12.12'
-      - name: Retrieve and validate existing subtitles
+      - name: Check Chinese finance, English and long English
         env:
-          VIDEO: ${{ matrix.video }}
-          LANGUAGES: ${{ matrix.languages }}
-          MIN_DURATION: ${{ matrix.min_duration }}
           PRIVATE_REPO: ${{ github.event.repository.private }}
         run: |
-          args=()
-          if [ "$PRIVATE_REPO" = true ]; then
-            args+=(--private-output "$RUNNER_TEMP/transcript.json")
-          fi
-          python tools/youtube-transcript/extract.py "$VIDEO" --languages "$LANGUAGES" --min-duration "$MIN_DURATION" "${args[@]}"
+          result=0
+          check() {
+            local args=()
+            if [ "$PRIVATE_REPO" = true ]; then
+              args+=(--private-output "$RUNNER_TEMP/transcripts/$1.json")
+            fi
+            python tools/youtube-transcript/extract.py "$1" --languages "$2" --min-duration "$3" "${args[@]}" || result=1
+          }
+          mkdir -p "$RUNNER_TEMP/transcripts"
+          check j4sU9ruzsSY zh-Hant,zh-TW,zh,zh-Hans 1
+          check iG9CE55wbtY en 1
+          check rfscVS0vtbw en 3600
+          exit "$result"
       - uses: actions/upload-artifact@v4
-        if: success() && github.event.repository.private
+        if: always() && github.event.repository.private
         with:
-          name: transcript-${{ matrix.video }}
-          path: ${{ runner.temp }}/transcript.json
+          name: verified-transcripts
+          path: ${{ runner.temp }}/transcripts/
           retention-days: 1
-          if-no-files-found: error
+          if-no-files-found: ignore
