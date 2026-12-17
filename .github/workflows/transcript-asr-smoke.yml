@@ -1,0 +1,38 @@
+name: Transcript ASR smoke test
+on:
+  push:
+    branches: [test-youtube-transcript-contract]
+    paths:
+      - tools/youtube-transcript/transcribe.py
+      - .github/workflows/transcript-asr-smoke.yml
+permissions:
+  contents: read
+jobs:
+  synthetic-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng
+          python -m pip install 'faster-whisper==1.2.1'
+      - name: Generate and recognize synthetic speech
+        run: |
+          espeak-ng -v en-us -s 140 -w "$RUNNER_TEMP/speech.wav" 'The weather forecast says rain tomorrow. Bring an umbrella when you go to the market.'
+          python tools/youtube-transcript/transcribe.py "$RUNNER_TEMP/speech.wav" --output "$RUNNER_TEMP/transcript.json"
+          python - "$RUNNER_TEMP/transcript.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text())
+          text = " ".join(row["text"] for row in report["segments"]).lower()
+          assert report["language"] == "en", "Incorrect detected language"
+          assert "umbrella" in text and "market" in text, "Expected speech missing"
+          assert report["coverage"]["end_fraction"] >= 0.75, "Insufficient timeline coverage"
+          print("Synthetic speech verified")
+          PY
