@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 jobs:
-  synthetic-audio:
+  audio:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -36,3 +36,23 @@ jobs:
           assert report["coverage"]["end_fraction"] >= 0.75, "Insufficient timeline coverage"
           print("Synthetic speech verified")
           PY
+
+      - name: Transcribe the matched public podcast episode
+        env:
+          EPISODE_AUDIO: https://feeds.soundcloud.com/stream/2435290512-l9j0totnyhgh-2026-11-10-m-ai.mp3
+        run: |
+          curl --fail --silent --show-error --location --max-time 90 --output "$RUNNER_TEMP/episode.mp3" "$EPISODE_AUDIO"
+          python tools/youtube-transcript/transcribe.py "$RUNNER_TEMP/episode.mp3" --output "$RUNNER_TEMP/episode.json"
+          python - "$RUNNER_TEMP/episode.json" <<'PYCODE'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text())
+          assert report["language"] == "zh", "Expected Chinese speech"
+          assert abs(report["duration_ms"] - 1883000) < 5000, "Unexpected episode duration"
+          assert report["coverage"]["end_fraction"] >= 0.9, "Speech ends too early"
+          assert report["coverage"]["captioned_ms"] >= report["duration_ms"] * 0.6
+          assert all(row["text"].strip() for row in report["segments"])
+          print("Podcast language, duration, timed segments and coverage verified")
+          PYCODE
