@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 
+import numpy as np
 from faster_whisper import WhisperModel
 
 from extract import timeline
@@ -16,7 +18,16 @@ def main():
     args = parser.parse_args()
 
     model = WhisperModel("base", device="cpu", compute_type="int8", cpu_threads=2)
-    segments, info = model.transcribe(str(args.audio), vad_filter=True)
+    pcm = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", str(args.audio),
+         "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1"],
+        check=True,
+        stdout=subprocess.PIPE,
+    ).stdout
+    if not pcm:
+        raise SystemExit("No audio samples decoded")
+    audio = np.frombuffer(pcm, dtype="<f4")
+    segments, info = model.transcribe(audio, vad_filter=True)
     rows = []
     for segment in segments:
         text = segment.text.strip()
