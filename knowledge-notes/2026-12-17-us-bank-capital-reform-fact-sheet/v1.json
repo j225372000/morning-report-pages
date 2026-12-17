@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-17-us-bank-capital-reform-fact-sheet",
+  "revision": 1,
+  "skill_commit": "6c57ece27c77711647a87d1e2a48253e8dd925c7",
+  "mode": "finance",
+  "title": "美國銀行監理資本架構改革：Basel III 最終規範草案與 AOCI",
+  "created_at": "2026-12-17T15:20:04+08:00",
+  "updated_at": "2026-12-17T15:20:04+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "銀行監理",
+    "Basel III",
+    "AOCI",
+    "金融穩定"
+  ],
+  "abstract": "美國銀行監理機關擬透過風險基礎資本規範及全球系統性重要銀行（G-SIB）額外資本規範兩項改革，提高資本要求的風險敏感度、簡化計算方式並維持金融體系穩健。資產達1,000億美元以上銀行須將特定有價證券未實現損益反映於監理資本。各項改革（含壓力測試改革）累計預估使最大且國際業務最活躍銀行、其他大型銀行及較小型銀行的CET1資本要求分別下降4.1%、5.2%及7.9%。文件所載生效日為2028年1月1日，部分措施另設過渡期間。",
+  "sources": [
+    {
+      "id": "fed-fact-sheet",
+      "type": "pdf",
+      "title": "Fact Sheet on Draft Final Rules to Modernize the Regulatory Capital Framework",
+      "author": null,
+      "url": "https://www.federalreserve.gov/aboutthefed/boardmeetings/files/fact-sheet-20261210.pdf",
+      "published_date": null,
+      "accessed_date": "2026-12-17",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "第1至2頁，表1；使用者提供完整PDF，與Fed官網索引兩頁內容核對相符。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "美國銀行監理機關擬透過風險基礎資本規範及全球系統性重要銀行（G-SIB）額外資本規範兩項改革，提高資本要求的風險敏感度、簡化計算方式並維持金融體系穩健。資產達1,000億美元以上銀行須將特定有價證券未實現損益反映於監理資本。各項改革（含壓力測試改革）累計預估使最大且國際業務最活躍銀行、其他大型銀行及較小型銀行的CET1資本要求分別下降4.1%、5.2%及7.9%。文件所載生效日為2028年1月1日，部分措施另設過渡期間。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "原文件標題為 Draft Final Rules；本筆記以兩頁事實說明為限，未確認完整法定發布程序或條文。"
+        }
+      ]
+    },
+    {
+      "id": "key_knowledge",
+      "title": "二、核心知識整理",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "table",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "columns": [
+            "改革面向",
+            "主要變動",
+            "政策目的"
+          ],
+          "rows": [
+            [
+              "風險基礎資本",
+              "重新校準信用、市場及作業風險資本要求",
+              "提高風險敏感度"
+            ],
+            [
+              "Basel III",
+              "落實最終改革措施",
+              "改善資本監理架構"
+            ],
+            [
+              "資本計算",
+              "最大型國際業務銀行由兩套簡化為一套；最大型及具重大交易業務銀行適用修正市場風險規範",
+              "降低複雜度及反映風險"
+            ],
+            [
+              "房貸業務",
+              "調整低風險房貸及房貸服務資產資本要求",
+              "降低不利於房貸的誘因"
+            ],
+            [
+              "AOCI",
+              "資產達1,000億美元以上銀行之特定證券未實現損益納入監理資本；新適用者設過渡期",
+              "反映相關風險"
+            ],
+            [
+              "G-SIB",
+              "改善系統性風險衡量方式",
+              "校準額外資本緩衝"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "相較2026年3月提案，風險基礎資本規範回應意見、提高房貸服務資產的風險敏感度；G-SIB規範則與3月提案大致相同。"
+        }
+      ]
+    },
+    {
+      "id": "financial_terms",
+      "title": "三、專業名詞解析",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "columns": [
+            "英文",
+            "中文",
+            "說明及研究意義"
+          ],
+          "rows": [
+            [
+              "CET1",
+              "普通股權益第一類資本",
+              "核心損失吸收資本"
+            ],
+            [
+              "AOCI",
+              "累積其他綜合損益",
+              "涉及部分證券評價損益的資本認列"
+            ],
+            [
+              "G-SIB Surcharge",
+              "全球系統性重要銀行額外資本要求",
+              "因應銀行系統性風險"
+            ],
+            [
+              "Risk Sensitivity",
+              "風險敏感度",
+              "資本要求反映風險差異的程度"
+            ],
+            [
+              "Standardized Approach",
+              "標準法",
+              "依監理機關規定計算風險資本"
+            ],
+            [
+              "Mortgage Servicing Assets",
+              "房貸服務資產",
+              "與房貸管理服務未來收益相關的資產"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_facts",
+      "title": "四、重要數據與事實",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "金融危機後大型銀行資本水準增加至危機前兩倍以上，增額逾1兆美元。下表為原文件第2頁表1之累計資本要求變動；破折號表示原表未列數值。"
+        },
+        {
+          "type": "table",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "columns": [
+            "改革措施",
+            "最大且國際業務最活躍銀行",
+            "其他大型銀行",
+            "較小型銀行"
+          ],
+          "rows": [
+            [
+              "Basel III",
+              "+0.4%",
+              "—",
+              "—"
+            ],
+            [
+              "G-SIB額外資本規範",
+              "-3.9%",
+              "—",
+              "—"
+            ],
+            [
+              "修正標準法",
+              "—",
+              "-6.7%",
+              "-7.9%"
+            ],
+            [
+              "AOCI要求",
+              "—",
+              "+3.2%",
+              "—"
+            ],
+            [
+              "壓力測試改革",
+              "-0.6%",
+              "-1.7%",
+              "—"
+            ],
+            [
+              "合計",
+              "-4.1%",
+              "-5.2%",
+              "-7.9%"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "數字是資本要求相對變動幅度，並非CET1比率下降的百分點。其他大型銀行的AOCI要求抵銷部分標準法降幅；合計亦包含壓力測試改革，並非單純兩項規範的效果。"
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "title": "五、論證邏輯",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "sequence",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "steps": [
+            "金融危機後銀行資本及韌性提升",
+            "監理經驗累積，發現制度改善空間",
+            "重新校準不同類型風險的資本要求",
+            "依銀行規模及業務性質差異化適用",
+            "提高風險敏感度並維持金融穩定"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market_implications",
+      "title": "六、對金融市場的影響",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "以下為延伸分析，非原文件的量化預測。"
+        },
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "columns": [
+            "市場",
+            "潛在影響",
+            "觀察指標"
+          ],
+          "rows": [
+            [
+              "債券市場",
+              "銀行可能調整持債策略",
+              "存續期間、證券持有結構"
+            ],
+            [
+              "利率市場",
+              "可能增加利率避險需求",
+              "利率交換契約"
+            ],
+            [
+              "股票市場",
+              "資本運用彈性可能增加",
+              "ROE、股利政策"
+            ],
+            [
+              "房貸市場",
+              "資本負擔降低可能改善授信誘因",
+              "房貸供給及利率"
+            ],
+            [
+              "銀行",
+              "重新評估資本及資產配置",
+              "CET1、AOCI、RWA"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "原文件未直接預測匯率、大宗商品及其他市場價格；資本要求降低不等於銀行必然增加放款。"
+        }
+      ]
+    },
+    {
+      "id": "policy_implications",
+      "title": "七、政策與央行意涵",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "sequence",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "steps": [
+            "市場利率上升",
+            "特定債券價格下跌",
+            "未實現評價損失增加",
+            "CET1資本承受下降壓力",
+            "銀行可能調整資產配置及避險策略"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "上述傳導以其他條件不變、相關證券適用AOCI資本認列規範為前提。需進一步確認適用證券分類、過渡期及計算方式。"
+        }
+      ]
+    },
+    {
+      "id": "professional_application",
+      "title": "八、工作應用",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "建立新舊監理制度比較表，從公開銀行資產負債表檢驗規範改變是否影響持債及利率風險管理。追蹤資本緩衝、證券組合、避險部位與授信。不得把可能的行為改變視為已發生。"
+        }
+      ]
+    },
+    {
+      "id": "key_takeaways",
+      "title": "九、重要結論",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "list",
+          "origin": "source_fact",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "ordered": false,
+          "items": [
+            "改革提高風險敏感度並簡化制度。",
+            "不同規模銀行受到不同影響。",
+            "資產達1,000億美元以上銀行須將特定證券未實現損益反映於監理資本。",
+            "文件所載生效日為2028年1月1日。"
+          ]
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "ordered": false,
+          "items": [
+            "改革並非全面降低資本要求。",
+            "AOCI規範可能改變利率風險管理誘因；資本要求下降不必然增加放款。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "further_research",
+      "title": "十、延伸研究",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "優先取得2026年3月提案、12月最終規範草案、AOCI適用條文及銀行公開意見書，確認新舊規範差異、適用對象、過渡安排與銀行行為。"
+        }
+      ]
+    },
+    {
+      "id": "core_idea",
+      "title": "十一、一句話核心觀念",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "重新校準風險與資本要求的關係，而非單純放寬銀行監理。"
+        }
+      ]
+    },
+    {
+      "id": "research_insights",
+      "title": "十二、研究價值評估",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "本文件最值得保留的三項資訊：資本改革的差異化適用、AOCI納入監理資本的門檻、不同銀行群組資本要求的累計變動。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "fed-fact-sheet"
+          ],
+          "text": "最具研究價值的假說是特定證券未實現損益納入資本後，銀行是否改變債券投資、利率避險與資本緩衝策略。文件尚未提供實際銀行行為的證據，也未詳列完整新舊條文，應另行驗證。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": null
+  }
+}
