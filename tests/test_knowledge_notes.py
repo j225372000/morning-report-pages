@@ -74,6 +74,32 @@ class NotesTests(unittest.TestCase):
             (folder / "v2.json").write_text("{}", encoding="utf-8")
             self.assertEqual(load_notes(root)[0], [])
 
+
+    def test_archive_search_markup(self):
+        from scripts.knowledge_notes import render_archive
+        from html.parser import HTMLParser
+        n = self.candidate()
+        n["tags"] = ["AOCI", "<tag>"]
+        n["sections"][0]["blocks"][0]["text"] = '內文獨有字詞 " <script>'
+        class Parser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.cards = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if "data-note-id" in attrs:
+                    self.cards.append(attrs)
+        html = render_archive([n])
+        p = Parser()
+        p.feed(html)
+        self.assertEqual(len(p.cards), 1)
+        self.assertIn('內文獨有字詞 " <script>', p.cards[0]["data-search"])
+        self.assertNotIn("<script>", html)
+        self.assertEqual(json.loads(p.cards[0]["data-tags"]), n["tags"])
+        self.assertIn("?tag=%3Ctag%3E", html)
+        self.assertIn('id="notes-empty" hidden', html)
+        self.assertNotIn('id="notes-empty" hidden', render_archive([]))
+
     def test_duplicate_json_keys(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp) / "duplicate.json"
