@@ -9,6 +9,7 @@ import re
 import sys
 
 from markdown_it import MarkdownIt
+from scripts.knowledge_notes import build_notes
 
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1])
@@ -29,9 +30,10 @@ def render_tabs(prefix, current):
         "NEWSURL": prefix or "./",
         "DATAURL": prefix + "economic-data/",
         "FOMCURL": prefix + "fomc/",
+        "NOTESURL": prefix + "knowledge-notes/",
         **{
             f"{section}CURRENT": ' aria-current="page"' if section == current else ""
-            for section in ("NEWS", "DATA", "FOMC")
+            for section in ("NEWS", "DATA", "FOMC", "NOTES")
         },
     })
 
@@ -267,3 +269,5 @@ for day, versions in features.items():
         ),
     })
     (feature_dir / "index.html").write_text(feature_page, encoding="utf-8")
+
+build_notes(root, output, render_page, render_tabs)

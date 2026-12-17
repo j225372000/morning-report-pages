@@ -1,0 +1,232 @@
+"""Validate canonical notes and build only public, approved note pages."""
+from datetime import datetime
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+import argparse
+import json
+import re
+import sys
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = ROOT / "skills/knowledge-notes/output-schema.json"
+MODES = {"finance": "財經分析", "fed": "聯準會分析", "english": "英文學習", "general": "一般知識筆記"}
+ORIGINS = {"source_fact": "來源事實", "speaker_view": "講者觀點", "ai_analysis": "延伸分析",
+           "learning_example": "自製例句", "editorial": "編輯說明"}
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object,
+                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError("Invalid JSON constant: " + value)))
+
+
+def safe_url(value):
+    if not isinstance(value, str) or any(c.isspace() or ord(c) < 32 for c in value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return parsed.scheme in ("http", "https") and bool(parsed.hostname) and not parsed.username and not parsed.password and "\\" not in value
+    except ValueError:
+        return False
+
+
+def timestamp(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def validate(note, public=False):
+    schema = read_json(SCHEMA)
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = sorted(validator.iter_errors(note), key=lambda e: tuple(map(str, e.absolute_path)))
+    if errors:
+        return [".".join(map(str, e.absolute_path)) + ": " + e.message for e in errors]
+    issues = []
+    sources = {s["id"]: s for s in note["sources"]}
+    if len(sources) != len(note["sources"]):
+        issues.append("duplicate source ID")
+    actual = {s["id"] for s in note["sources"] if s["coverage"] in ("complete", "partial")}
+    if not actual:
+        issues.append("no source content acquired")
+    for s in note["sources"]:
+        if s["url"] is not None and not safe_url(s["url"]):
+            issues.append("unsafe source URL: " + s["id"])
+    if timestamp(note["updated_at"]) < timestamp(note["created_at"]):
+        issues.append("updated_at precedes created_at")
+    for section in note["sections"]:
+        for b in section["blocks"]:
+            ids = set(b["source_ids"])
+            if ids - sources.keys():
+                issues.append("unknown source ID in " + section["id"])
+            if (b["origin"] in ("source_fact", "speaker_view") or b["type"] == "quote") and not ids & actual:
+                issues.append("missing acquired evidence in " + section["id"])
+            if b["type"] == "table" and any(len(row) != len(b["columns"]) for row in b["rows"]):
+                issues.append("table column count mismatch in " + section["id"])
+            if b["type"] == "link" and not safe_url(b["url"]):
+                issues.append("unsafe block URL in " + section["id"])
+    d = note["distribution"]
+    if any(d[k] != "eligible" for k in ("public_web", "notion")) and not d["reason"]:
+        issues.append("missing distribution reason")
+    if public:
+        if note["qa"]["status"] != "pass" or d["public_web"] != "eligible":
+            issues.append("not eligible for public web")
+        if note["note_id"].startswith("test-"):
+            issues.append("test note is never publishable")
+    return issues
+
+
+def load_notes(data_dir, strict=False):
+    """Reject an entire note ID when any revision is invalid; other IDs continue."""
+    accepted, rejected = {}, []
+    if not data_dir.exists():
+        return [], []
+    for folder in sorted(data_dir.iterdir()):
+        if not folder.is_dir():
+            continue
+        revisions, failures = [], []
+        for path in sorted(folder.glob("*.json")):
+            try:
+                note = read_json(path)
+                errors = validate(note, public=True)
+                if errors:
+                    raise ValueError("; ".join(errors))
+                if folder.name != note["note_id"] or path.name != f'v{note["revision"]}.json':
+                    raise ValueError("note ID/revision does not match path")
+                revisions.append(note)
+            except (ValueError, OSError, UnicodeError) as exc:
+                failures.append(f"{folder.name}/{path.name}: {exc}")
+        if revisions:
+            revisions.sort(key=lambda x: x["revision"])
+            if [r["revision"] for r in revisions] != list(range(1, len(revisions) + 1)):
+                failures.append(f"{folder.name}: non-contiguous revision sequence")
+            if any(r["created_at"] != revisions[0]["created_at"] or r["mode"] != revisions[0]["mode"] for r in revisions):
+                failures.append(f"{folder.name}: inconsistent identity metadata")
+            if any(timestamp(b["updated_at"]) < timestamp(a["updated_at"]) for a, b in zip(revisions, revisions[1:])):
+                failures.append(f"{folder.name}: non-monotonic revision dates")
+        if failures:
+            rejected.extend(failures)
+        elif revisions:
+            accepted[folder.name] = revisions[-1]
+    if strict and rejected:
+        raise ValueError("\n".join(rejected))
+    return sorted(accepted.values(), key=lambda n: (timestamp(n["updated_at"]), n["note_id"]), reverse=True), rejected
+
+
+def e(value):
+    return escape(str(value), quote=True)
+
+
+def text(value):
+    return e(value).replace("\n", "<br>")
+
+
+def render_block(b):
+    kind = b["type"]
+    if kind == "paragraph":
+        body = "<p>" + text(b["text"]) + "</p>"
+    elif kind == "heading":
+        level = b["level"] + 2
+        body = f"<h{level}>" + text(b["text"]) + f"</h{level}>"
+    elif kind in ("list", "sequence"):
+        tag = "ol" if kind == "sequence" or b["ordered"] else "ul"
+        values = b["steps"] if kind == "sequence" else b["items"]
+        body = f"<{tag}>" + "".join("<li>" + text(v) + "</li>" for v in values) + f"</{tag}>"
+    elif kind == "table":
+        body = '<div class="table-scroll" tabindex="0" role="region" aria-label="資料表"><table><thead><tr>' + "".join("<th scope=\"col\">" + text(c) + "</th>" for c in b["columns"]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join("<td>" + text(c) + "</td>" for c in row) + "</tr>" for row in b["rows"]) + "</tbody></table></div>"
+    elif kind == "quote":
+        body = "<blockquote><p>" + text(b["text"]) + "</p>"
+        if b["translation"]:
+            body += "<p>" + text(b["translation"]) + "</p>"
+        body += "<footer>" + text(b["attribution"]) + ("｜" + text(b["locator"]) if b["locator"] else "") + "</footer></blockquote>"
+    elif kind == "link":
+        if not safe_url(b["url"]):
+            raise ValueError("Unsafe link")
+        body = '<p><a href="' + e(b["url"]) + '">' + text(b["label"]) + "</a></p>"
+    else:
+        raise ValueError("Unsupported block type")
+    refs = " ".join('<a href="#source-' + e(s) + '">' + e(s) + "</a>" for s in b["source_ids"])
+    return '<div class="note-block">' + body + '<small class="status">' + ORIGINS[b["origin"]] + ("｜" + refs if refs else "") + "</small></div>"
+
+
+def render_note(n):
+    body = '<p><a href="../">返回知識筆記</a></p><p class="status">' + e(MODES[n["mode"]]) + "｜版本 " + e(n["revision"]) + "｜" + e(n["updated_at"]) + "</p>"
+    body += "<h2>摘要</h2><p>" + text(n["abstract"]) + "</p>"
+    if n["tags"]:
+        body += "<p>標籤：" + "、".join(map(e, n["tags"])) + "</p>"
+    for s in n["sections"]:
+        body += '<section id="section-' + e(s["id"]) + '"><h2>' + text(s["title"]) + "</h2>"
+        if s["status"] == "complete":
+            body += "".join(render_block(b) for b in s["blocks"])
+        else:
+            body += "<p>" + text(s["reason"]) + "</p>"
+        body += "</section>"
+    body += "<h2>資料來源</h2><ul>"
+    for s in n["sources"]:
+        title = text(s["title"])
+        if s["url"] and safe_url(s["url"]):
+            title = '<a href="' + e(s["url"]) + '">' + title + "</a>"
+        body += '<li id="source-' + e(s["id"]) + '">' + e(s["id"]) + "｜" + title
+        for key in ("author", "published_date", "locator"):
+            if s[key]:
+                body += "｜" + text(s[key])
+        body += "｜取得日期：" + e(s["accessed_date"]) + "</li>"
+    return body + "</ul><p class=\"status\">筆記識別碼：" + e(n["note_id"]) + "｜Skill：" + e(n["skill_commit"]) + "</p>"
+
+
+def build_notes(root, output, render_page, render_tabs):
+    notes, rejected = load_notes(root / "knowledge-notes")
+    for failure in rejected:
+        # Avoid GitHub workflow command injection and leaking raw note contents into logs.
+        print("Knowledge note rejected: " + failure.split(": ", 1)[0].replace("\n", " "), file=sys.stderr)
+    template = (root / "site/fomc.html").read_text(encoding="utf-8")
+    destination = output / "knowledge-notes"
+    destination.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for n in notes:
+        note_dir = destination / n["note_id"]
+        note_dir.mkdir(exist_ok=True)
+        (note_dir / "index.html").write_text(render_page(template, {
+            "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n)
+        }), encoding="utf-8")
+        entries.append('<li><a href="' + e(n["note_id"]) + '/"><time>' + e(n["updated_at"][:10]) + "</time><span>" + e(n["title"]) + "</span></a><p>" + e(MODES[n["mode"]]) + "｜" + text(n["abstract"]) + "</p></li>")
+    archive = '<ol class="feature-list">' + "".join(entries) + "</ol>" if entries else "<p>尚無已發布的知識筆記。</p>"
+    (destination / "index.html").write_text(render_page(template, {
+        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": archive
+    }), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", type=Path, nargs="?")
+    parser.add_argument("--public", action="store_true")
+    parser.add_argument("--archive", action="store_true")
+    args = parser.parse_args()
+    if args.archive:
+        notes, errors = load_notes(args.path or ROOT / "knowledge-notes", strict=False)
+    else:
+        if not args.path:
+            parser.error("provide a note JSON path or --archive")
+        try:
+            errors = validate(read_json(args.path), public=args.public)
+        except (ValueError, OSError, UnicodeError) as exc:
+            errors = [str(exc)]
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    print("Knowledge note validation passed")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
