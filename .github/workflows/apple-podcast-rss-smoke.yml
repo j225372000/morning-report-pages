@@ -1,0 +1,65 @@
+name: Apple Podcasts RSS to ASR smoke test
+on:
+  push:
+    branches: [test-apple-podcast-rss-20261218]
+    paths:
+      - tools/youtube-transcript/resolve_apple_podcast.py
+      - .github/workflows/apple-podcast-rss-smoke.yml
+permissions:
+  contents: read
+jobs:
+  test-apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPLE_URL: https://podcasts.apple.com/tw/podcast/id1547950387?i=1000808127968
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve exact episode from Apple share URL
+        run: |
+          python tools/youtube-transcript/resolve_apple_podcast.py "$APPLE_URL" --output "$RUNNER_TEMP/episode-source.json"
+          python - "$RUNNER_TEMP/episode-source.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          assert report["show_id"] == "1547950387"
+          assert report["episode_id"] == "1000808127968"
+          assert "EP529" in report["title"] and "意念的力量" in report["title"]
+          assert 32 * 60 <= report["duration_seconds"] <= 38 * 60
+          print("Exact Apple episode and RSS enclosure verified")
+          PY
+      - name: Download only the matched public RSS audio
+        run: |
+          audio_url=$(python -c 'import json,os; print(json.load(open(os.path.join(os.environ["RUNNER_TEMP"],"episode-source.json")))["audio_url"])')
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 180 --max-filesize 210000000 --output "$RUNNER_TEMP/episode.mp3" "$audio_url"
+          test -s "$RUNNER_TEMP/episode.mp3"
+          echo "Public RSS audio downloaded"
+      - name: Install open-source transcription tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'faster-whisper==1.2.1'
+      - name: Transcribe audio privately and verify coverage
+        run: |
+          python tools/youtube-transcript/transcribe.py "$RUNNER_TEMP/episode.mp3" --output "$RUNNER_TEMP/episode.json"
+          python - "$RUNNER_TEMP/episode-source.json" "$RUNNER_TEMP/episode.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          src = json.loads(Path(sys.argv[1]).read_text())
+          report = json.loads(Path(sys.argv[2]).read_text())
+          assert report["language"] == "zh", "Expected Chinese speech"
+          assert abs(report["duration_ms"]/1000 - src["duration_seconds"]) <= 120, "Audio duration mismatch"
+          assert report["coverage"]["end_fraction"] >= 0.9, "Speech ends too early"
+          assert report["coverage"]["captioned_ms"] >= report["duration_ms"] * 0.6
+          assert all(r["text"].strip() for r in report["segments"])
+          print("Verified actual Chinese ASR duration and timestamp coverage; text not published.")
+          PY
+      - name: Remove private working files
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/episode-source.json" "$RUNNER_TEMP/episode.mp3" "$RUNNER_TEMP/episode.json"
