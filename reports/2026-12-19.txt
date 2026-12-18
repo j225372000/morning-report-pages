@@ -1,6 +1,18 @@
-# 2026-12-19 國際金融早報｜晚間正式稿
+# 2026-12-19 國際金融早報｜清晨更新中
 
 採稿區間：2026-12-18 11:00–20:37（Asia/Taipei）
+清晨補查區間：2026-12-18 20:37至2026-12-19 06:05（Asia/Taipei）。
+待補：美元指數尾盤、費半收盤點位與漲跌。
+
+## 隔夜檢查
+
+法國政府於12月18日通過最後四項不信任投票考驗，2027年預算各部分因而全數獲准。這項發展減少預算程序的不確定性，但不能直接視為景氣或財政風險已解除；N03所列法國央行預測仍按原發布口徑保留。Reuters於臺北時間12月19日04:23刊出相關報導。
+
+來源：[Reuters](https://www.reuters.com/world/europe/french-government-passes-budget-after-surviving-all-no-confidence-votes-2026-12-18/)
+
+E4-R4會後共同聲明已可讀取，八國呼籲停止攻擊民用基礎設施與商船，維護荷莫茲海峽及曼德海峽通航，並呼籲就黑海穀物出口立即停火。此為N06的會後補充，尚不能等同航道已恢復暢通。義大利外交部頁面標示12月18日，未列發布時分。
+
+來源：[義大利外交部共同聲明全文](https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/dichiarazione-congiunta-e4-r4-berlino-18-dicembre-2026/)
 
 ## 第一級經濟數據與央行事件
 
@@ -22,11 +34,11 @@
 
 來源：[密西根大學官方結果](https://www.sca.isr.umich.edu/)｜[Reuters](https://www.reuters.com/business/us-consumer-sentiment-improves-december-2026-12-18/)
 
-### D04｜加拿大10月零售銷售：待查核
+### D04｜加拿大10月零售銷售月減1.0%，降幅小於預期
 
-官方日曆確認本批次於臺北時間12月18日21:30發布。截至23:28已取得媒體報導，惟本次未能讀取官方當期完整發布正文，實際值、前值及修正值仍待官方驗收，暫不刊載結果數字。
+加拿大統計局於臺北時間12月18日21:30公布，10月經季節調整、名目零售銷售月減1.0%至744億加元，降幅小於Reuters所列市場預期的1.5%；9個分項中有7個下滑，汽車及零件銷售減少2.5%，排除汽車及燃料的核心零售銷售減少0.7%。9月原公布月增0.8%；本批次表列9月修正後銷售額為751.05億加元，9月修正後月增率未取得，不自行回推。汽車以外消費亦有回落，不能僅憑總額優於預期便判定需求全面改善；尚未確認可單獨歸因於本批數據的市場反應。
 
-來源：[加拿大統計局官方發布日曆](https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm)｜[加拿大統計局當期資料目錄](https://www150.statcan.gc.ca/n1/en/type/data?archived=2&latest_redirect=1)
+來源：[加拿大統計局當期全文](https://www150.statcan.gc.ca/n1/daily-quotidien/261218/dq261218a-eng.htm)｜[當期修正值表](https://www150.statcan.gc.ca/n1/daily-quotidien/261218/t002a-eng.htm)｜[9月原發布](https://www150.statcan.gc.ca/n1/daily-quotidien/261120/dq261120a-eng.htm)｜[Reuters](https://www.reuters.com/world/americas/canadian-retail-sales-fall-by-less-than-expected-october-2026-12-18/)
 
 ## 國際重大新聞
 
@@ -66,6 +78,28 @@
 
 來源：[德國外交部](https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/aegypten-node/2814530-2814530)｜[義大利外交部](https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/12/tajani-oggi-a-berlino-per-discutere-di-iran-stretto-di-hormuz-e-mar-nero-nella-riunione-e4-r4/)｜[AP](https://apnews.com/article/3b9c8cabeea340f2e2840462fc15b3e0)
 
+## 國際金融市場
+
+### S01｜美股連三日走高，費半收盤點位待補
+
+紐約12月18日收盤，道瓊上漲600.84點（1.23%）至49,574.63點，S&P 500上漲104.73點（1.46%）至7,301.33點，Nasdaq上漲468.00點（1.92%）至24,888.18點。跌深承接及年底稅損賣壓減緩支撐大盤；美光的需求警訊則限制晶片類股漲勢。費半收盤點位與漲跌尚未完成一致性核對，暫不列數。
+
+來源：[Reuters美股收盤全文](https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/)｜[AP收盤交叉核對](https://apnews.com/article/stocks-markets-rates-oil-nvidia-a75a8821396d828af35003cb0aafb3b7)
+
+### F01｜美元指數：待補
+
+尚缺同一紐約交易日、同一完整主新聞支持的尾盤水準、當日漲跌及直接驅動；已找到的盤中報價與不同時點數字暫不代作收盤。
+
+### B01｜美債10年期殖利率尾盤降至4.98%
+
+紐約12月18日尾盤，美國10年期公債殖利率為4.98%，低於前一交易日尾盤的4.99%，依同篇前後尾盤值計算下降1個基點。AP指出，油價當日變動較前兩日溫和，有助抑制殖利率上行；此為尾盤報價，並非官方日終定盤。
+
+來源：[AP美股與債市收盤全文](https://apnews.com/article/stocks-markets-rates-oil-nvidia-a75a8821396d828af35003cb0aafb3b7)
+
+### 行情口徑與資料限制
+
+市場交易日均為紐約2026年12月18日。AP完整收盤報導更新於12月18日21:17 UTC（臺北12月19日05:17），提供三大美股收盤及美債尾盤的交叉核對；Reuters收盤正文可完整讀取，但頁面更新時分未能核實，因此不把搜尋所列最初發稿時間當作收盤報價時點。美元尾盤與費半收盤點位未達驗收條件，保留待補；不混用不同來源或時點回算變動。
+
 ## 來源搜尋稽核
 
 - 搜尋與資料截止：2026-12-18 11:00–20:37（Asia/Taipei）。
@@ -75,3 +109,15 @@
 - 資料限制：N06截至截止時間尚無具約束力的會後共同措施，因此正文僅載已確認的參與國、議程與供應鏈背景；未以預定討論內容冒充會議成果。
 
 - 23:28補查：新增D03密西根大學消費者信心終值；D04加拿大零售銷售保留待查核。六則重大新聞仍沿用20:37採稿版本，未換稿。
+
+### 清晨來源搜尋稽核
+
+| 查核範圍 | 本次結果 |
+| --- | --- |
+| 鉅亨網美股、外匯及頭條分類 | 已重開檢查；未取得可完成當期費半與美元尾盤核對的完整報導，不挪用前一交易日數字。 |
+| Reuters美股、外匯、債市及隔夜事件 | 採用美股收盤與法國預算全文；外匯可讀版本欠缺當日漲跌，債市可見版本偏盤中，未拿來補造尾盤。 |
+| AP盤後 | 採用同一紐約交易日收盤全文核對三大股指及美債；頁面更新時間已確認為臺北05:17。 |
+| 官方數據及事件 | 重開加拿大統計局當期全文、表格與前次發布、密西根大學結果及義大利外交部聲明；D04由晚間待查核改為正式結果，其餘已驗收D項保留。 |
+| 六則新聞與潤飾 | N01–N06原編號、標題、正文及來源均沿用同日已刊版本；隔夜發展另列。 |
+
+資料截止為臺北06:05。加拿大9月修正後月增率未取得；費半所見報價彼此不一致，美元尚缺合格尾盤全文，均未據推算或摘要填數。晚間23:28所列D04待查核為當時狀態，以本次D04正式結果為準。
