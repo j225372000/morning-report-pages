@@ -11,7 +11,7 @@
 ## 模式區塊對照
 - finance (12): summary → key_knowledge → financial_terms → key_facts → reasoning → market_implications → policy_implications → professional_application → key_takeaways → further_research → core_idea → research_insights
 - fed (6): meeting_overview → policy_stance → forward_guidance → market_logic → takeaways_watchlist → key_data
-- english (5): summary → vocabulary → phrases → key_takeaway → transcript
+- english (5): summary → vocabulary → phrases → key_takeaway → transcript（保留區塊 ID，依 SKILL.md 用原創分段摘要／有限引文及定位，不收錄完整逐字稿）
 - general (3): summary → key_insights → reflection
 
 ## 驗證守門
@@ -19,7 +19,8 @@
 2. 額外語意檢查（JSON Schema 無法完整表達）：source ID 唯一、所有 source_ids 存在、事實／講者觀點／原話至少有一個實際取得內容的來源（complete 或 partial）；表格每列欄數等於 columns；updated_at 不早於 created_at；實際取得的來源至少一份；不足證據的必要區塊不得標 pass。逐項核對原文、數據、日期及推論；schema 通過不是事實查核通過。
 3. 權利與隱私：distribution 是逐目的地的內容適格評估，不是發布授權或交付成功狀態。eligible 仍須經使用者授權、目的地驗收及權限確認；blocked / unreviewed 不得送出。非 pass 主稿不得標 eligible；兩端非同時 eligible 時須記載原因。完整逐字稿重製與公開發布須有適當授權；不要將私人資料或金鑰放入公開 repo。不得僅依 LLM 自填 rights 值判定已獲權利。
 4. 交付版本與去重：正式主稿一份；公開可發布稿件以 knowledge-notes/<note_id>/v<revision>.json 保存，Notion 依 note_id 查找對應頁並記錄 revision；依 references/delivery.md 條件式啟用。回讀確認相同 note_id、revision、來源及正文；補送只重試失敗目的地。交付狀態、網址及錯誤另記，不回寫主稿內容。私密 Notion 稿件不得為了統一儲存而寫入公開 GitHub。
-5. fixtures/ 下為合成測試資料，禁止發布或寫入 Notion。正式儲存路徑、網站渲染器及 Notion 欄位已定義，依 references/delivery.md 執行；首筆實際成果仍待雙端驗收。
+5. 語音檔獨立交付物：僅直接上傳語音檔的完整帶時間戳 ASR 逐字稿另存於私人 ChatGPT 檔案庫；不納入本 JSON 契約、網站及 Notion，未校訂及部分辨識均須標示。Podcast、YouTube、PDF、文章等只交付知識筆記。
+6. fixtures/ 下為合成測試資料，禁止發布或寫入 Notion。正式儲存路徑、網站渲染器及 Notion 欄位已定義，依 references/delivery.md 執行；首筆實際成果仍待雙端驗收。
 
 ## 目前狀態
 正式驗證器與 GitHub Pages 建置已接入現有 build.py 及 GitHub Actions 並完成部署。Notion 私人資料庫已建立；連接工具與轉換器依交付規則使用，首筆正式筆記寫入、公開頁面及回讀仍須實際驗收。

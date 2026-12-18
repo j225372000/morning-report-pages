@@ -4,7 +4,9 @@
 
 ## 共同前置守門
 - 使用者於 2026-12-17 已明確確認長期偏好：透過「知識筆記」外掛提交、且已核實公開性的研究素材（YouTube、公開網頁、公開 PDF 等），預設授權將通過 QA 的原創分析筆記交付 GitHub Pages 與私人 Notion，無須逐次詢問。上傳 PDF 須核對可公開取得的來源及相符內容；僅有附件、檔名或公開性不明時不得推定可公開。使用者明示只分析、草稿、不發布、僅網頁或僅 Notion 時優先。其他對話、非公開素材或機敏資料不適用預設授權，需另行確認適格性與授權。僅 Notion 時絕不寫公開 repo。
-- 一般上傳的語音檔（即使檔案內容聲稱公開）不屬於前述預設雙端授權；預設僅對話分析。使用者明確授權指定目的地後，才依資料權利、隱私、QA 及實際驗證器判斷；GitHub 尚須核對可公開取得的相符音訊來源與公開發布資格。機敏錄音不得交付；原始音訊、完整 ASR、密文、附件暫存傳輸 URL 皆不得寫入 Git、網站或 Notion。\n- 先由同一版本主稿完成內容 QA，再將 JSON 放在本機暫存（不得先寫公開 GitHub 來驗證）。使用當次 Skill 同一提交版本的 output-schema.json、scripts/knowledge_notes.py 與 requirements.txt 執行 `python -m scripts.knowledge_notes <暫存檔>`；GitHub 端另加 `--public`。確認實際結束碼 0；環境無法執行時回報受阻，不假稱驗證通過、不寫入任何正式目的地。
+- 一般上傳的語音檔（即使檔案內容聲稱公開）不屬於前述預設雙端授權；原創筆記預設僅對話分析。使用者明確授權指定目的地後，才依資料權利、隱私、QA 及實際驗證器判斷；GitHub 尚須核對可公開取得的相符音訊來源與公開發布資格。機敏錄音不得交付；原始音訊、完整 ASR、密文、附件暫存傳輸 URL 皆不得寫入 Git、網站或 Notion。
+- 只有直接上傳語音檔的逐字稿可依 `references/audio-upload.md` 作為獨立私人檔案保存至使用者 ChatGPT 檔案庫；不併入正式主稿、不存入 Notion 或 GitHub，也不發布其私人下載連結。Podcast、YouTube 及其他來源的完整逐字稿不另存。此私人檔案保存與正式筆記發布分開驗證、分開回報。
+- 先由同一版本主稿完成內容 QA，再將 JSON 放在本機暫存（不得先寫公開 GitHub 來驗證）。使用當次 Skill 同一提交版本的 output-schema.json、scripts/knowledge_notes.py 與 requirements.txt 執行 `python -m scripts.knowledge_notes <暫存檔>`；GitHub 端另加 `--public`。確認實際結束碼 0；環境無法執行時回報受阻，不假稱驗證通過、不寫入任何正式目的地。
 - eligible 只代表適格，仍須檢查使用者授權、隱私、資料權利。非 pass、blocked、unreviewed、測試資料不交付。來源不完整或僅為標題不可假裝正式通過。勿公開未獲權利的第三方全文、使用者私有檔案或內部內容。不得將僅適合 Notion 的主稿存入公開 repo。
 
 ## GitHub Pages
