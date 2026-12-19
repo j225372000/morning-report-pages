@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-19-apple-1000807535544",
+  "revision": 1,
+  "skill_commit": "f43a94f261cd4cfe896cb10a04eaf561a19914cf",
+  "mode": "general",
+  "title": "共時性：讓巧合成為反思的線索，而非因果的證明",
+  "created_at": "2026-12-19T11:47:00+08:00",
+  "updated_at": "2026-12-19T11:47:00+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "心理學",
+    "共時性",
+    "確認偏誤",
+    "自我覺察",
+    "決策思維"
+  ],
+  "abstract": "劉軒與 CC 透過榮格的共時性概念及生活經驗，討論人如何在偶然事件中發現個人意義、重新看待失落與阻礙。與其判定巧合是否源於宇宙安排，更實用的方式是保持開放、辨識確認偏誤，將意外事件轉化為反思與行動的線索，但不以其取代客觀證據。",
+  "sources": [
+    {
+      "id": "podcast",
+      "type": "other",
+      "title": "EP528｜【超越心理學】共時性：只是巧合，還是宇宙給你的暗示？ ft. CC",
+      "author": "劉軒的How to人生學（劉軒、CC）",
+      "url": "https://podcasts.apple.com/tw/podcast/id1547950387?i=1000807535544",
+      "published_date": "2026-12-15",
+      "accessed_date": "2026-12-19",
+      "language": "zh",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "公開 RSS 音訊；私人 GitHub Actions 取得非官方校訂 ASR，長度 49 分 23 秒、2,076 段，時間覆蓋率 98.44%；已核對單集身分、加密封包 SHA-256 與節目官方段落。時間覆蓋率不等於文字辨識正確率。以下為原創摘要，不含逐字稿；段落定位依官方簡介及 ASR 時間。"
+    },
+    {
+      "id": "apa",
+      "type": "web",
+      "title": "APA Dictionary of Psychology：Confirmation bias",
+      "author": "American Psychological Association",
+      "url": "https://dictionary.apa.org/confirmation-bias",
+      "published_date": "2018-04-19",
+      "accessed_date": "2026-12-19",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "確認偏誤詞條；供延伸查核，並非節目引用的來源。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "本集以榮格的共時性（synchronicity）為主軸，探討外在事件看似欠缺直接因果關係，卻與個人當下的內在狀態相互呼應。劉軒分享奶奶離世時音響突然失聲，以及參加友人喪禮後從兩隻鴿子的互動獲得安慰；CC 則以成立全球能療網的經驗，說明看似離題的訪談與籌設過程中的阻礙，如何在重新詮釋後變成行動契機。兩人認為，人可以保留理性觀點，同時有意識地選擇能支持自己、促進覺察的解讀；也提醒聽眾避免只尋找符合原先期待的訊號。節目最後提供觀察日常事物、閱讀隨機書頁的反思練習。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [],
+          "text": "分析模式：一般知識。素材核心是心理學、個人經驗與生活練習，而非財經、Fed 或英文教學。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "須注意：講者對宇宙安排、靈性訊號等看法屬個人信念與敘事詮釋；本集的故事不能證明外在事件受到超自然力量安排。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、關鍵知識點與核心論述",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "list",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "ordered": false,
+          "items": [
+            "共時性是內在狀態與外在事件的意義交會（02:33–07:10、10:00–12:55）。一般巧合只表示事件偶然同時或相近發生；共時性則強調事件對當事人的特殊意義。節目轉述榮格與金龜甲蟲的故事，說明一次意外巧合可能使人鬆動原本僵化的理解框架。",
+            "意義可以由當事人選擇，並不需要先證明因果（13:11–23:15）。劉軒回憶接獲奶奶離世消息前音響突然停止，以及友人喪禮後看到兩隻鴿子相依。兩件生活經驗的重點，是他選擇將其理解為告別與陪伴，因而獲得情感支持；他也承認可採取一般理性的解釋。",
+            "對意外的開放性可能創造行動機會（23:23–28:13）。CC 原有籌設全球能療網的構想，在一次原訂談書的訪談中意外獲得支持，因而推動計畫。兩人同在現場卻看見不同可能性，反映各人的既有目標與注意焦點會影響事件的意義。",
+            "避免確認偏誤，分辨鬆綁控制與放棄判斷（28:14–34:30）。講者提醒，不應反覆尋找只會支持原先意願的訊號；若一切細節都必須照自己計畫進行，可能錯過其他可行路徑。CC 也分享籌設過程遇到名稱審查阻礙，促使她尋求醫療從業人員合作；這是其個人經驗，不是一般法規結論。",
+            "遇到低潮時可嘗試反思，而非一律逃離（34:31–47:00）。劉軒分享好友陪伴他回顧困境與內在包袱，CC 則以電梯中人來人往比喻無法控制全部外部事件，但仍可決定如何觀察、回應。兩人建議先留出覺察空間，再選擇對自己有幫助的解讀，繼續行動。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "apa"
+          ],
+          "text": "外部查核：美國心理學會（APA）心理學辭典指出，確認偏誤是偏向蒐集支持既有預期的證據，忽視或不尋找反面證據的傾向。這也解釋為何只記住符合期待的巧合，容易強化自認已被驗證的信念。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "apa"
+          ],
+          "text": "AI 延伸分析：有意義不等於有因果關係。人可以從偶然事件獲得心理支持或新假設，但如果要判定客觀因果、預測未來或決定重大行動，仍需獨立且可反駁的證據。"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、啟發思維與延伸思考",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "啟發一：不要把無法控制的事件與無法選擇的反應混為一談。真正可以練習的，是看見自己的感受和預設，再決定如何解讀事件，並採取下一步。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "apa"
+          ],
+          "text": "啟發二：對可能性保持開放，不表示放棄批判思考。當一個巧合讓人得到啟發，可以將它視為提醒自己提出新問題，而不是認定自己已找到答案。"
+        },
+        {
+          "type": "sequence",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "apa"
+          ],
+          "steps": [
+            "先釐清眼前真正困擾自己的問題。",
+            "留意一個日常偶然事件或書中段落所引發的感受。",
+            "區分可確認的事實、個人意義及其他可能解釋；刻意尋找不支持原先想法的線索。",
+            "把有價值的啟發轉成一個小而可驗證的下一步，並依回饋修正。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "生活應用：事情不如預期時，可把阻礙當作反思的契機，檢視哪些限制是真實且不可改變、哪些只是自己堅持的作法。這不意味每項苦難都有預定目的，也不必強迫自己正向詮釋。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "apa"
+          ],
+          "text": "工作應用（以財金分析為例）：若同時觀察到兩項資料出現異常變動，先把共現視為應進一步查證的線索，而不是直接建立因果敘事。提出可能的傳導機制，核對時間順序、替代解釋、原始資料及反面證據，再決定是否納入正式分析。開放性有助發現問題，驗證程序則防止誤判。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "apa"
+          ],
+          "text": "結語：有意義的巧合可以成為自我理解的起點；可靠的判斷仍須容許反證。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": null
+  }
+}
