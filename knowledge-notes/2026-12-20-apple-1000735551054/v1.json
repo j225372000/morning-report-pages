@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-20-apple-1000735551054",
+  "revision": 1,
+  "skill_commit": "7c2048080b873cb0561852a396659e8cc3fbc1ec",
+  "mode": "general",
+  "title": "放下的科學：寬恕不是忘記，而是重新取回情緒的自主權",
+  "created_at": "2026-12-20T05:29:39.515Z",
+  "updated_at": "2026-12-20T05:29:39.515Z",
+  "language": "zh-TW",
+  "tags": [
+    "心理學",
+    "寬恕",
+    "情緒調節",
+    "REACH",
+    "自我成長"
+  ],
+  "abstract": "寬恕不是認同傷害、強迫和解或否定自己的情緒，而是逐步改變過往事件對現在生活的影響。透過 REACH 模型理解如何處理怨懟，並將這種練習與公平、界線及自我負責區分開來。",
+  "sources": [
+    {
+      "id": "apple",
+      "type": "other",
+      "title": "The Science of Letting Go — The Science of Happiness",
+      "author": "PRX、Greater Good Science Center",
+      "url": "https://podcasts.apple.com/th/podcast/the-science-of-letting-go/id1340505607?i=1000735551054",
+      "published_date": "2025-11-06",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "metadata_only",
+      "rights": "summary_only",
+      "locator": "單集官方連結；18 分鐘，單集 ID 1000735551054"
+    },
+    {
+      "id": "official-transcript",
+      "type": "transcript",
+      "title": "The Science of Letting Go",
+      "author": "Greater Good Science Center；主持人 Dacher Keltner",
+      "url": "https://greatergood.berkeley.edu/podcasts/item/the_science_of_letting_go",
+      "published_date": "2025-11-06",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "製作方官方公開逐字稿（節目長度 18:06，從開場至結尾），由 Apple 單集說明所連結；未重新進行 ASR 或逐句音訊比對"
+    },
+    {
+      "id": "reach-study",
+      "type": "web",
+      "title": "International REACH forgiveness intervention: a multisite randomised controlled trial",
+      "author": "Man Yee Ho、Everett L. Worthington 等",
+      "url": "https://bmjpublichealth.bmj.com/content/2/1/e000072",
+      "published_date": "2024-03-13",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "原始研究，摘要、方法、結果及研究限制"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "text": "本集以寬恕為主軸，心理學家 Everett Worthington 從伴侶衝突及個人經驗出發，說明未處理的傷害如何在關係中累積，並提出 REACH 五步驟，協助人們面對傷痛、調整情緒及維持寬恕的決定。神經科學家 Emiliana Simon-Thomas 則討論同理、重新評估情境及注意力分配與情緒調節的關聯。節目特別區分寬恕與和解，強調憤怒與傷心本身有其功能，真正需要處理的是當過去的怨懟不斷延伸至其他生活情境。寬恕是一段可以循序漸進的歷程，而非要求受傷者立刻釋懷或忽視不公平。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "apple",
+            "official-transcript"
+          ],
+          "text": "分析模式：一般知識。依 Apple Podcast 所附的同一單集官方完整逐字稿分析；無須重複語音轉錄。原始全文不予重製。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、關鍵知識與核心論述",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "list",
+          "origin": "speaker_view",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "ordered": false,
+          "items": [
+            "情緒上的寬恕與行為上的寬恕並非同一件事：前者改變內心的怨懟，後者涉及對待對方的選擇。不需要把寬恕等同恢復關係。",
+            "人對威脅的防衛反應有其功能，但未處理的舊怨可能讓新的互動也被過往經驗影響。",
+            "自我寬恕可能更困難；除了面對自己的過錯，還涉及重新看待自己與責任。",
+            "來賓指出，同理、情境再評估與注意力的重新分配是理解寬恕的切入點；這是節目對神經機制的解釋，不代表每個人均會產生相同效果。"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "speaker_view",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "level": 1,
+          "text": "REACH：將抽象的寬恕轉化為五個步驟"
+        },
+        {
+          "type": "table",
+          "origin": "speaker_view",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "columns": [
+            "步驟",
+            "核心目的"
+          ],
+          "rows": [
+            [
+              "R — Recall",
+              "承認並回顧受傷的經驗，不假裝沒有發生。"
+            ],
+            [
+              "E — Empathize",
+              "嘗試理解對方；同理困難時，可從較溫和的慈悲或憐憫開始。"
+            ],
+            [
+              "A — Altruistic gift",
+              "將寬恕理解為自願的善意，而不是對方應得的回報。"
+            ],
+            [
+              "C — Commit",
+              "以自己的方式確認已作出的寬恕決定。"
+            ],
+            [
+              "H — Hold",
+              "舊情緒回來時，記得既有的決定，不必將情緒反覆視為失敗。"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "reach-study"
+          ],
+          "text": "外部研究核對（非節目原話）：2024 年發表的跨地區隨機試驗納入 4,598 名成人；與延後兩週取得手冊的組別相比，立即取得 REACH 自學手冊的組別在兩週後的不寬恕程度較低（標準化平均差 −0.53），憂鬱及焦慮症狀分數亦較低（分別 −0.22、−0.21）。研究採等候名單設計，能較明確支持短期效果，無法據此認定長期效果或驗證節目提及的所有腦部機制。"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、啟發與延伸思考",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "text": "核心啟發：放下不是替傷害找理由，而是決定不讓不可改變的往事主導接下來的選擇。也不必以原諒的速度評價自己的成長。"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "official-transcript"
+          ],
+          "ordered": false,
+          "items": [
+            "職場：當遭遇不公平評價，先辨識有價值的回饋、應維護的權益及無法控制的他人看法，再選擇下一步。放下內耗不等於放棄申訴或改善制度。",
+            "人際關係：理解對方與重建信任應分開考量；持續性傷害首先需要安全、清楚界線與適當支持。",
+            "自我反思：把「我做錯了什麼」與「我是什麼樣的人」分開。承認責任、修正行動，並避免把單一失誤等同整體自我價值。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "official-transcript",
+            "reach-study"
+          ],
+          "text": "適用界線：寬恕是自主選擇，不是道德義務；研究提供可嘗試的方向，不能取代必要的專業心理支持。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": "來源為製作方公開完整逐字稿與公開原始研究；只交付原創摘要、分析及引用連結，不重製全文或私人資訊。"
+  }
+}
