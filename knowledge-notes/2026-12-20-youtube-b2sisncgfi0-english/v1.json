@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-20-youtube-b2sisncgfi0-english",
+  "revision": 1,
+  "skill_commit": "5c4dd9d98d6bd3224bec36a9af44fa25684cd103",
+  "mode": "english",
+  "title": "TED 英文學習｜How to Rewire Your Brain — and Find Your Flow",
+  "created_at": "2026-12-20T14:10:26.232Z",
+  "updated_at": "2026-12-20T14:10:26.232Z",
+  "language": "zh-TW",
+  "tags": [
+    "英文學習",
+    "TED",
+    "心流",
+    "英文單字",
+    "片語",
+    "聽力"
+  ],
+  "abstract": "從 Heather Berlin 的 TED 演講學習 10 個核心單字、5 個實用片語、2 句金句，搭配自製雙語例句及分段聽力複習，練習描述不確定性、心理彈性、專注與創造力。",
+  "sources": [
+    {
+      "id": "youtube",
+      "type": "youtube",
+      "title": "How to Rewire Your Brain — and Find Your Flow | Heather Berlin | TED",
+      "author": "Heather Berlin；TED",
+      "url": "https://www.youtube.com/watch?v=B2SIsncgFi0",
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "YouTube 原始英文轉錄稿；影片 13:33，字幕由 0:04 至 13:29；錄製於 2026-04-16"
+    },
+    {
+      "id": "ted",
+      "type": "web",
+      "title": "How to rewire your brain — and find your flow",
+      "author": "Heather Berlin；TED2026",
+      "url": "https://www.ted.com/talks/heather_berlin_how_to_rewire_your_brain_and_find_your_flow",
+      "published_date": null,
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "metadata_only",
+      "rights": "summary_only",
+      "locator": "TED 官方演講資訊，核對講者及演講場合"
+    },
+    {
+      "id": "podcast",
+      "type": "other",
+      "title": "How to rewire your brain — and find your flow | Heather Berlin",
+      "author": "TED Talks Daily",
+      "url": "https://podcasts.apple.com/tw/podcast/ted-talks-daily/id160904630?i=1000800803502",
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "metadata_only",
+      "rights": "summary_only",
+      "locator": "先前提供的影片版 Podcast；本稿以 YouTube 完整演講為分析範圍，不包含 Podcast 獨有片段"
+    },
+    {
+      "id": "caption-index",
+      "type": "transcript",
+      "title": "How to Rewire Your Brain — and Find Your Flow | Heather Berlin | TED transcript — Read the Bit",
+      "author": "TED；Read the Bit 字幕索引",
+      "url": "https://readthebit.com/v/B2SIsncgFi0/how-to-rewire-your-brain-and-find-your-flow-heather-berlin-ted",
+      "published_date": null,
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "完整英文字幕索引，按影片時間核對本次詞彙、片語及短引文；以 TED 原始影片為主要來源。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、影片核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "神經科學家 Heather Berlin 以害怕死亡及飛行的經驗說明，人們往往因為未知而追求掌控，卻可能在過度自我監控時變得焦慮、僵化。她以大腦的煞車與油門比喻約束和衝動的平衡，強調理想狀態不是一味克制，而是能依情境調整。演講提出四種練習：嘗試低風險的不完美、在安全情境中接受不適、投入讓人忘記時間的活動，以及留出不受刺激的思考空間。心流的關鍵在於信任已熟練的能力，而非放棄控制。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube",
+            "ted",
+            "podcast"
+          ],
+          "text": "本片適合練習心理狀態、工作表現與創意思考的詞彙，以及描述取捨與調整的固定搭配；以 TED 官方 YouTube 影片為學習範圍，不包含 Podcast 額外片段。"
+        }
+      ]
+    },
+    {
+      "id": "vocabulary",
+      "title": "二、10 個核心重點單字",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "單字取自影片原始英文字幕；表內英文例句與中文譯文為自製學習材料，並非講者原話。影片位置為段落起點的約略時間。"
+        },
+        {
+          "type": "table",
+          "origin": "learning_example",
+          "source_ids": [
+            "youtube",
+            "caption-index"
+          ],
+          "columns": [
+            "單字（詞性）",
+            "中文解釋",
+            "影片語境／位置",
+            "自製例句",
+            "例句中譯"
+          ],
+          "rows": [
+            [
+              "uncertainty (n.)",
+              "不確定性",
+              "0:34｜未知引發掌控需求",
+              "We cannot eliminate uncertainty, but we can plan for it.",
+              "我們無法消除不確定性，但能事先因應。"
+            ],
+            [
+              "paradox (n.)",
+              "矛盾、看似矛盾卻有道理的現象",
+              "1:00｜越追求控制，可能越焦慮",
+              "The paradox of productivity is that rest can make you more effective.",
+              "生產力的矛盾在於，休息反而能提升效率。"
+            ],
+            [
+              "rigid (adj.)",
+              "僵化的；不具彈性的",
+              "1:00｜過度控制使人僵化",
+              "A rigid approach may limit our options.",
+              "僵化的做法可能限制我們的選擇。"
+            ],
+            [
+              "impulsive (adj.)",
+              "衝動的",
+              "1:39｜描述較難抑制的行為",
+              "Avoid impulsive decisions under pressure.",
+              "在壓力下應避免衝動決策。"
+            ],
+            [
+              "flexibility (n.)",
+              "彈性、靈活性",
+              "2:49｜自我約束的核心目標",
+              "The plan allows for some flexibility.",
+              "這項計畫保留了一些彈性。"
+            ],
+            [
+              "tolerate (v.)",
+              "容忍、承受",
+              "4:55｜練習接受不完美",
+              "I am learning to tolerate small mistakes.",
+              "我正在學習容許小錯誤。"
+            ],
+            [
+              "discomfort (n.)",
+              "不適、不自在",
+              "6:29｜在安全情境中接受不適",
+              "Speaking in public can cause discomfort at first.",
+              "一開始公開演講可能令人不自在。"
+            ],
+            [
+              "subside (v.)",
+              "逐漸消退、減弱",
+              "7:01｜描述焦慮逐漸緩和（原文為 subsides）",
+              "The initial tension began to subside.",
+              "最初的緊張感開始消退。"
+            ],
+            [
+              "improvise (v.)",
+              "即興發揮、臨機應變",
+              "9:12｜饒舌歌手即興表演",
+              "When the slides stopped working, I had to improvise.",
+              "投影片無法播放時，我必須臨機應變。"
+            ],
+            [
+              "breakthrough (n.)",
+              "突破、重大進展",
+              "10:43｜靈感在休息時出現（原文複數）",
+              "A short break led to a breakthrough in the project.",
+              "短暫休息促成了專案上的突破。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrases",
+      "title": "三、5 個實用片語與慣用語",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "以下固定搭配可用於日常對話、工作及會議；例句為自製，時間為約略段落位置。"
+        },
+        {
+          "type": "table",
+          "origin": "learning_example",
+          "source_ids": [
+            "youtube",
+            "caption-index"
+          ],
+          "columns": [
+            "片語",
+            "中文解釋",
+            "影片語境／位置",
+            "自製生活例句",
+            "例句中譯"
+          ],
+          "rows": [
+            [
+              "hold back",
+              "克制、抑制；也可指有所保留",
+              "2:17｜平衡自我克制與放手",
+              "Don't hold back your ideas during the discussion.",
+              "討論時別把自己的想法藏起來。"
+            ],
+            [
+              "shift gears",
+              "轉換步調或做法；字面為換檔",
+              "2:49｜調整應對方式",
+              "Let's shift gears and focus on the main issue.",
+              "我們換個方向，專注於主要問題吧。"
+            ],
+            [
+              "out of my hands",
+              "非我能掌控；也可換用 your / our",
+              "3:20｜接受無法控制的結果",
+              "I've submitted the application; the final decision is out of my hands.",
+              "我已提交申請；最後決定不在我掌控之中。"
+            ],
+            [
+              "lose track of time",
+              "忘記時間流逝",
+              "8:11｜辨認有助進入心流的活動",
+              "I lose track of time when I'm working on a project I enjoy.",
+              "投入喜歡的專案時，我常忘了時間。"
+            ],
+            [
+              "connect the dots",
+              "把零散線索串聯起來，理解全貌",
+              "10:43｜休息促進想法連結",
+              "The new data helped us connect the dots.",
+              "新資料幫助我們把線索串聯起來。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_takeaway",
+      "title": "四、關鍵思維與金句",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "quote",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube",
+            "caption-index"
+          ],
+          "text": "It's mastery without micromanagement.",
+          "translation": "這是精熟後，不必事事控制也能發揮的境界。",
+          "attribution": "Heather Berlin",
+          "locator": "約 10:20"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "mastery 表示精熟；micromanagement 指過度介入、鉅細靡遺地管理。without 用來呈現表面上看似衝突、實際可以共存的兩個概念。"
+        },
+        {
+          "type": "quote",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube",
+            "caption-index"
+          ],
+          "text": "Letting go isn't giving up.",
+          "translation": "放手並不等於放棄。",
+          "attribution": "Heather Berlin",
+          "locator": "約 11:45"
+        },
+        {
+          "type": "paragraph",
+          "origin": "learning_example",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "兩個動名詞片語在此對比兩種不同態度。可自製句型練習：Taking a break isn't wasting time.（休息不等於浪費時間。）"
+        }
+      ]
+    },
+    {
+      "id": "transcript",
+      "title": "五、分段聽力複習與原始字幕定位",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "以下是原創分段摘要及聽力練習任務，不是逐字稿；完整英文字幕請在原始 YouTube 影片中開啟「顯示轉錄稿」。"
+        },
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube",
+            "caption-index"
+          ],
+          "columns": [
+            "影片時間（約）",
+            "段落主旨",
+            "英文聽力練習"
+          ],
+          "rows": [
+            [
+              "0:04–2:16",
+              "恐懼未知與大腦的控制機制",
+              "聽辨 uncertainty、paradox、rigid，注意講者如何用個人故事引入問題。"
+            ],
+            [
+              "2:17–4:54",
+              "平衡克制與放手",
+              "聽辨 flexibility、shift gears；練習用自己的英文描述什麼時候該調整策略。"
+            ],
+            [
+              "4:55–8:10",
+              "微小嘗試與接受不適",
+              "聽辨 tolerate、discomfort、subside；注意從例子引入概念的表達方式。"
+            ],
+            [
+              "8:11–10:13",
+              "心流與熟練後的自然表現",
+              "聽辨 lose track of time、improvise；試著用英文描述自己進入心流的經驗。"
+            ],
+            [
+              "10:14–13:29",
+              "休息、創造力與接受",
+              "聽辨 breakthrough、connect the dots；練習用一句英文總結演講收尾。"
+            ]
+          ]
+        },
+        {
+          "type": "link",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube"
+          ],
+          "label": "觀看 TED 官方原始影片及英文轉錄稿",
+          "url": "https://www.youtube.com/watch?v=B2SIsncgFi0"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "建議：第一次不看字幕，抓住各段主旨；第二次使用英文字幕，把上述單字及片語放回語境；第三次選 30–60 秒練習跟讀，再用自己的英文重述。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": "公開 TED 影片及官方來源；只提供原創重點與延伸分析，不重製影片、字幕或逐字稿。"
+  }
+}
