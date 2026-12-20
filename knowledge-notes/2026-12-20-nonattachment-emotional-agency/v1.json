@@ -1,0 +1,395 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-20-nonattachment-emotional-agency",
+  "revision": 1,
+  "skill_commit": "cb17bb91357714675a472747f8e148f6697c7b10",
+  "mode": "general",
+  "title": "定心哲學｜放下執著，找回選擇的自由",
+  "created_at": "2026-12-20T16:10:07+08:00",
+  "updated_at": "2026-12-20T16:10:07+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "情緒管理",
+    "自我成長",
+    "佛學思維",
+    "認知重評",
+    "科學識讀"
+  ],
+  "abstract": "放下執著不是消極放棄，而是承認處境與情緒會改變，不讓一時的感受或他人評價決定自我價值。透過暫停、放慢呼吸與重新理解事件，保留回應及行動的空間；量子力學的觀察者效應不等同於心念可以直接改變外在現實。本筆記僅就提供的四張截圖及補充查核資料整理。",
+  "sources": [
+    {
+      "id": "s1",
+      "type": "user_material",
+      "title": "定心哲學 Instagram 貼文摘錄（四張截圖）",
+      "author": "@lancaster5858",
+      "url": null,
+      "published_date": null,
+      "accessed_date": "2026-12-20",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "完整讀取本次提供的第7、8、10、11頁截圖；原貼文共11頁，其餘頁面、發文日期及原貼文網址未取得。"
+    },
+    {
+      "id": "s2",
+      "type": "web",
+      "title": "APA Dictionary of Psychology：antecedent-focused emotion regulation",
+      "author": "American Psychological Association",
+      "url": "https://dictionary.apa.org/antecedent-focused-emotion-regulation",
+      "published_date": "2018-04-19",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "認知重評定義及例子"
+    },
+    {
+      "id": "s3",
+      "type": "web",
+      "title": "Slow breathing for reducing stress: The effect of extending exhale",
+      "author": "Birdee et al.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36871835/",
+      "published_date": "2023-03-05",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "研究摘要：12週比較延長吐氣與等長吸吐氣"
+    },
+    {
+      "id": "s4",
+      "type": "web",
+      "title": "Observer Effect?",
+      "author": "University of Illinois Physics Van",
+      "url": "https://van.physics.illinois.edu/ask/listing/1228",
+      "published_date": null,
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "Follow-up #3、#5：測量與意識、觀察者效應"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "範圍說明：本文為四張已提供截圖的原創摘錄分析，不代表已檢閱原貼文全部11頁；原貼文網址未取得，以下補充的心理學、呼吸研究及物理學資料供獨立查核。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "貼文以《金剛經》的「應無所住，而生其心」為核心，結合量子力學的類比，探討人如何面對情緒、執著與生活中的不確定性。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "當我們過度執著於某段關係、他人的評價或曾經發生的挫折，容易將暫時的處境視為無法改變的現實，進而限制自己的思考與行動。放下執著並非消極地放棄，而是接受事物具有變動性，重新取得選擇如何回應的能力。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "貼文亦提出暫停、呼吸及調整心念等練習，幫助自己避免受到當下情緒支配。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "text": "不過，這些方法的價值應從心理學及生活哲學理解，而非認為人的意識可以透過量子效應直接改變外在世界。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、關鍵知識與核心論述",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "1. 應無所住，而生其心"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1"
+          ],
+          "ordered": false,
+          "items": [
+            "無所住：不將自己的價值、幸福與安全感完全依附於特定事物或結果。",
+            "生其心：即使不執著於結果，仍然保持積極行動與獨立判斷。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "真正的放下，不是不在乎，而是在乎卻不被束縛。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "2. 區分事件本身與自己的詮釋"
+        },
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "columns": [
+            "客觀事件",
+            "執著式思考",
+            "彈性思考"
+          ],
+          "rows": [
+            [
+              "他人批評",
+              "我被否定了",
+              "這只是一次經驗"
+            ],
+            [
+              "工作挫折",
+              "我不夠好",
+              "評價不等於自我價值"
+            ],
+            [
+              "期待落空",
+              "我一定要證明自己",
+              "我仍有改善的空間"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "s2"
+          ],
+          "text": "心理學中的「認知重評」（Cognitive Reappraisal），便是透過重新理解事件，調整自身的情緒反應。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "但這不代表痛苦都是自己造成的。外在環境確實可能帶來傷害，調整心態也不能取代必要的問題處理。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "3. 注意力影響我們如何理解世界"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "當注意力長期集中於某個挫折，就容易反覆思考與強化負面感受，忽略其他可能性。"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "ordered": false,
+          "items": [
+            "這件事有哪些不同的解讀方式？",
+            "目前有哪些事情是我能控制的？",
+            "我是否還有其他選擇？"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "4. 情緒出現時的三步驟練習"
+        },
+        {
+          "type": "sequence",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1",
+            "s3"
+          ],
+          "steps": [
+            "暫停觀察：不急著回應，先察覺自己正在生氣、焦慮或感到委屈。",
+            "放慢呼吸：嘗試吸氣4秒、吐氣6秒，依舒適程度調整，不必勉強。",
+            "鬆開執念：提醒自己，現在的感受不代表永遠，我可以選擇下一步怎麼做。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "s3"
+          ],
+          "text": "一項12週隨機研究發現，緩慢呼吸可降低受試者的心理壓力，但延長吐氣與吸吐氣等長之間的差異未達統計顯著。不能據此宣稱特定比例一定更有效。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "5. 正確理解量子力學與心念的關係"
+        },
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1",
+            "s4"
+          ],
+          "columns": [
+            "貼文觀點（意譯）",
+            "理性解讀"
+          ],
+          "rows": [
+            [
+              "意識使現實定格",
+              "注意力會影響我們對事件的理解"
+            ],
+            [
+              "改變心念頻率就能重組能量場",
+              "改變思考可能影響判斷、行為及後續結果"
+            ],
+            [
+              "一切皆是能量",
+              "不代表人可以透過心念直接改變物理現實"
+            ],
+            [
+              "不執著就不會受傷",
+              "不執著可能減少部分心理負擔，但不能消除所有傷害"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "source_fact",
+          "source_ids": [
+            "s4"
+          ],
+          "text": "量子力學中的觀察者效應涉及物理系統與測量過程的交互作用，並不是人的意識或意念可以直接創造現實的科學證據。"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、啟發思維與延伸思考",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "核心觀念"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "放下的不是努力，而是對結果的執著。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "我們未必能決定事情如何發生，但可以練習選擇如何回應。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [],
+          "text": "以上兩句為本筆記的延伸提煉，非貼文逐字引述。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "應用於工作與生活"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "當付出了許多心力，但成果未能符合期待時，可以將兩件事分開看待："
+        },
+        {
+          "type": "table",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "columns": [
+            "可以掌握",
+            "無法完全掌握"
+          ],
+          "rows": [
+            [
+              "自己的努力與準備",
+              "他人對自己的評價"
+            ],
+            [
+              "專業能力與持續成長",
+              "他人的期待與偏好"
+            ],
+            [
+              "接受回饋後的改善",
+              "最終結果是否如願"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "你仍然可以追求卓越、重視工作品質，但不必將每一次工作成果都視為對自我價值的判決。真正的內在穩定，不是外界再也無法影響你，而是即使受到影響，仍有能力重新調整自己。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": "使用者明確要求發布整理後內容；僅發布限於所提供四張截圖範圍的原創分析及公開參考資料，未發布原圖、完整原文或私人資訊。原貼文其餘頁面及網址未核實。"
+  }
+}
