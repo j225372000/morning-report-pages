@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-20-youtube-b2sisncgfi0",
+  "revision": 1,
+  "skill_commit": "a3c1c0635277b18438ecdc43c2bbd7a93f42cac6",
+  "mode": "general",
+  "title": "掌控與放手的平衡：重塑大腦、找回心流與創造力",
+  "created_at": "2026-12-20T05:31:48.520Z",
+  "updated_at": "2026-12-20T05:31:48.520Z",
+  "language": "zh-TW",
+  "tags": [
+    "神經科學",
+    "心流",
+    "心理彈性",
+    "創造力",
+    "自我成長"
+  ],
+  "abstract": "過度掌控與自我監控可能阻礙創造力及臨場表現。Heather Berlin 提出在約束與放手之間保有彈性，從微小且安全的嘗試、面對不適、進入心流及保留思考空間四個方向，培養對不確定性的容忍與對既有能力的信任。",
+  "sources": [
+    {
+      "id": "youtube",
+      "type": "youtube",
+      "title": "How to Rewire Your Brain — and Find Your Flow | Heather Berlin | TED",
+      "author": "Heather Berlin；TED",
+      "url": "https://www.youtube.com/watch?v=B2SIsncgFi0",
+      "published_date": "2026-11-17",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "YouTube 原始英文轉錄稿；影片 13:33，字幕由 0:04 至 13:29；錄製於 2026-04-16"
+    },
+    {
+      "id": "ted",
+      "type": "web",
+      "title": "How to rewire your brain — and find your flow",
+      "author": "Heather Berlin；TED2026",
+      "url": "https://www.ted.com/talks/heather_berlin_how_to_rewire_your_brain_and_find_your_flow",
+      "published_date": null,
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "metadata_only",
+      "rights": "summary_only",
+      "locator": "TED 官方演講資訊，核對講者及演講場合"
+    },
+    {
+      "id": "podcast",
+      "type": "other",
+      "title": "How to rewire your brain — and find your flow | Heather Berlin",
+      "author": "TED Talks Daily",
+      "url": "https://podcasts.apple.com/tw/podcast/ted-talks-daily/id160904630?i=1000800803502",
+      "published_date": "2026-11-09",
+      "accessed_date": "2026-12-20",
+      "language": "en",
+      "coverage": "metadata_only",
+      "rights": "summary_only",
+      "locator": "先前提供的影片版 Podcast；本稿以 YouTube 完整演講為分析範圍，不包含 Podcast 獨有片段"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "神經科學家 Heather Berlin 從人們對死亡、未知及失控的恐懼出發，提出一個矛盾：愈想排除所有不確定性，反而可能愈焦慮、僵化，妨礙創造力。她以大腦前額葉的抑制功能與情緒、獎賞相關迴路比喻煞車和油門，指出真正重要的不是追求意志力極大化，而是因應情境調整自我約束。演講提出從低風險的不完美開始、接近可承受的不適、投入能忘記時間的活動，以及為思緒保留空間等練習。心流並非毫無控制，而是訓練後的技能得以較自然地發揮；放手亦非忽略責任，而是在適當時機停止過度干預。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "editorial",
+          "source_ids": [
+            "youtube",
+            "ted",
+            "podcast"
+          ],
+          "text": "分析模式：一般知識。以本次提供的 TED 官方 YouTube 英文完整字幕為基礎，不冒稱已取得 17 分鐘 Podcast 的完整音訊或轉錄。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、關鍵知識與核心論述",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "list",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube"
+          ],
+          "ordered": false,
+          "items": [
+            "恐懼未知容易讓人緊抓結果；講者以個人飛行恐懼經驗說明，接受不可控制的部分與盲目追求掌控是不同的選擇。",
+            "過度抑制與過度衝動都可能造成問題；她的核心主張是有意識地切換，而不是全面放棄控制。",
+            "心流與熟練度有關。講者以音樂家、運動員等例子說明，技能熟練之後，過度逐步監控反而可能干擾表現。",
+            "短暫離開工作可能讓先前接觸的資訊有機會重新組合。講者用大腦預設模式網路與執行功能相關區域的互動解釋創意形成；這是演講中的機制說明，非個人必然結果。"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube"
+          ],
+          "level": 1,
+          "text": "四種從掌控轉向彈性的練習"
+        },
+        {
+          "type": "table",
+          "origin": "speaker_view",
+          "source_ids": [
+            "youtube"
+          ],
+          "columns": [
+            "練習",
+            "目的",
+            "影片位置（約）"
+          ],
+          "rows": [
+            [
+              "微小放手",
+              "從不涉及重要風險的小失誤或變化練習容許不完美。",
+              "4:40"
+            ],
+            [
+              "面對不適",
+              "在確實安全的前提下，區分緊張感與危險。",
+              "6:35"
+            ],
+            [
+              "尋找心流",
+              "觀察哪些活動讓人自然投入、暫時忘記時間。",
+              "8:30"
+            ],
+            [
+              "保留空間",
+              "暫時不接收新刺激，讓思緒有時間遊走。",
+              "10:25"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "解讀界線：煞車與油門只是幫助理解的比喻，不能將複雜的大腦網路簡化成單一腦區的開關；演講並未提供足以量化每項練習效果的研究資料。面對真正的危險、重大財務風險或嚴重心理困擾，仍需要適當保護措施與專業協助。"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、啟發與延伸思考",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "核心啟發：掌控過程，不必強求掌控所有結果。充分準備與自然發揮是前後相接的能力，而非互相排斥的選項。"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "ordered": false,
+          "items": [
+            "工作：規則、對帳、資料正確性及必要覆核仍須嚴謹；但在探索解法、構思初稿或練習表達時，可先保留試錯空間，再集中修正。",
+            "簡報：準備時確認證據和論述順序；正式報告時把注意力集中於聽眾與訊息傳達，避免在每個句子反覆檢查自己表現。",
+            "創造力：若反覆努力仍無新想法，可先寫下尚待解決的問題，安排短暫休息，再回到任務檢視新思路。"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "youtube"
+          ],
+          "text": "與寬恕主題的連結：一者著重於調整對不確定性的掌控，另一者處理已發生的傷害；兩者共同提醒人們，把能採取的行動與無法改變的結果分開。"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": "公開 TED 影片及官方來源；只提供原創重點與延伸分析，不重製影片、字幕或逐字稿。"
+  }
+}
