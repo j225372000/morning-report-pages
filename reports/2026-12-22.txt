@@ -1,4 +1,6 @@
-# 2026-12-22 國際金融早報｜晚間正式稿
+# 2026-12-22 國際金融早報｜清晨更新中
+
+待補項目：隔夜檢查、美股四大指數、美元指數及美國10年期公債。
 
 ## 國際重大新聞
 
@@ -40,7 +42,20 @@ Debtwire估計，2027年全球政府與企業債券發行額將達22兆美元，
 
 ## 第一級經濟數據與央行事件
 
-- **D01｜歐元區12月消費者信心初值：待查核。** 歐盟執委會原定於2026年12月21日16:00（布魯塞爾時間；台北時間23:00）發布。截至2026年12月21日23:27（Asia/Taipei），本次可讀取的官方最新發布頁及歷次新聞稿索引仍未列出12月結果，尚未取得可驗收的官方實際值與修正值；此為查核缺口，不據以判定官方延遲發布。保留已核對的11月前值-16.9及原刊財經日曆預期-16.6，兩者均非12月實際值。官方來源：[發布日曆](https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/calendar/Publication%20dates%202026.pdf)、[最新調查發布頁](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en)、[新聞稿索引](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/press-releases_en)。
+### D01｜歐元區12月消費者信心改善，仍低於長期平均
+
+| 項目 | 已查核內容 |
+|---|---|
+| 官方發布時間 | 2026-12-21 16:00布魯塞爾時間／23:00台北時間 |
+| 歐元區實際值 | -16.1點，較前月改善0.8點 |
+| 預期值 | Barchart報導為-16.6點；不同機構調查口徑可能不同 |
+| 前值及修正 | 原刊11月前值-16.9點；本次官方註明歷史結果因季節調整略有修正，但新聞稿未逐項列示修正後前值 |
+| 歐盟結果 | -15.6點，較前月改善0.9點 |
+| 調查期間及限制 | 2026-12-01至12-18；初值，完整調查結果預定2027-01-07發布 |
+
+歐盟執委會公布，歐元區12月消費者信心初值改善0.8點至-16.1點，優於Barchart報導所列預期-16.6點；歐盟指數亦改善0.9點至-15.6點。兩項指數仍低於長期平均，顯示信心回升尚未消除家庭對景氣的疑慮。本次為12月1日至18日回覆所編製的初值，官方並註明歷史值因季節調整略有修正，未在該新聞稿逐項列示修正值。Barchart指出，數據公布後歐元擴大升幅，惟當日另有美元走弱及利差因素，不能將全部匯率變動歸因於此數據；單次信心改善亦不等於消費支出已轉強。
+
+來源：[歐盟執委會官方新聞稿](https://economy-finance.ec.europa.eu/document/download/e5a73381-87b3-463f-8502-11a8c2f67171_en?filename=Flash_consumer_2026_12_en.pdf)、[官方最新發布頁](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en)、[Barchart／Nasdaq全文](https://www.nasdaq.com/articles/dollar-slips-stock-strength)（頁面顯示2026-12-21 13:42 EST，即台北12-22 02:42；僅用於數據預期與公布後解讀，不作匯市收盤來源）。
 
 ## 來源搜尋稽核
 
@@ -49,4 +64,4 @@ Debtwire估計，2027年全球政府與企業債券發行額將達22兆美元，
 - **官方機構：** 已檢查歐洲央行、英格蘭銀行、歐盟執委會及歐盟官方數據日曆；採用N01、N05、N06及D01。
 - **國外媒體：** 已重開Reuters全文並查核發布時間；採用N02、N03、N04。六則共四個來源機構，同一來源最多三則。
 - **排除：** 純市場盤勢、同一事件重複稿、東南亞國內新聞、付費牆或正文不足、缺乏實質新進展及主時窗外但優先度不足者均未納入。
-- **正文QA：** N01至N06均已核對事件狀態、日期、數字、歸屬、限制、來源全文與單一主線；未確認事實均為0。D01僅刊登官方日程、前值與具歸屬的預期值，本次補查後結果標示待查核，尚未刊登實際值。
+- **清晨數據更新：** 2026-12-22 06:05（Asia/Taipei）重開官方12月發布全文，D01已由待查核更新為正式結果；六則新聞沿用同日已刊正文。
