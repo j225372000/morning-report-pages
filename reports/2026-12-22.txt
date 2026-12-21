@@ -40,7 +40,7 @@ Debtwire估計，2027年全球政府與企業債券發行額將達22兆美元，
 
 ## 第一級經濟數據與央行事件
 
-- **D01｜歐元區12月消費者信心初值：待公布。** 歐盟執委會排定於2026年12月21日16:00（布魯塞爾時間；台北時間23:00）發布。11月前值為-16.9，可信財經日曆預期為-16.6；正式結果須待官方發布後查核，現不以預期值代替實際值。官方日曆：[European Commission－Publication dates 2026](https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/calendar/Publication%20dates%202026.pdf)。
+- **D01｜歐元區12月消費者信心初值：待查核。** 歐盟執委會原定於2026年12月21日16:00（布魯塞爾時間；台北時間23:00）發布。截至2026年12月21日23:27（Asia/Taipei），本次可讀取的官方最新發布頁及歷次新聞稿索引仍未列出12月結果，尚未取得可驗收的官方實際值與修正值；此為查核缺口，不據以判定官方延遲發布。保留已核對的11月前值-16.9及原刊財經日曆預期-16.6，兩者均非12月實際值。官方來源：[發布日曆](https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/calendar/Publication%20dates%202026.pdf)、[最新調查發布頁](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/latest-business-and-consumer-surveys_en)、[新聞稿索引](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/press-releases_en)。
 
 ## 來源搜尋稽核
 
@@ -49,4 +49,4 @@ Debtwire估計，2027年全球政府與企業債券發行額將達22兆美元，
 - **官方機構：** 已檢查歐洲央行、英格蘭銀行、歐盟執委會及歐盟官方數據日曆；採用N01、N05、N06及D01。
 - **國外媒體：** 已重開Reuters全文並查核發布時間；採用N02、N03、N04。六則共四個來源機構，同一來源最多三則。
 - **排除：** 純市場盤勢、同一事件重複稿、東南亞國內新聞、付費牆或正文不足、缺乏實質新進展及主時窗外但優先度不足者均未納入。
-- **正文QA：** N01至N06均已核對事件狀態、日期、數字、歸屬、限制、來源全文與單一主線；未確認事實均為0。D01僅刊登官方日程、前值與具歸屬的預期值，結果仍標待公布。
+- **正文QA：** N01至N06均已核對事件狀態、日期、數字、歸屬、限制、來源全文與單一主線；未確認事實均為0。D01僅刊登官方日程、前值與具歸屬的預期值，本次補查後結果標示待查核，尚未刊登實際值。
