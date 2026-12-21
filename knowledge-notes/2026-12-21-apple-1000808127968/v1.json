@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0.0",
+  "note_id": "2026-12-21-apple-1000808127968",
+  "revision": 1,
+  "skill_commit": "68cc7c1adb30b4f9cdce8500bfb78877a7bb7469",
+  "mode": "general",
+  "title": "意念的力量：從善意、情緒界線到可驗證的行動",
+  "created_at": "2026-12-21T20:48:39+08:00",
+  "updated_at": "2026-12-21T20:48:39+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "心理學",
+    "意念",
+    "安慰劑效應",
+    "情緒界線",
+    "批判性思考"
+  ],
+  "abstract": "善意和專注的意念可以改變自己的注意力、感受與互動方式；透過這些途徑，也可能影響人際關係。但對方毫不知情的遠距祝福能否直接改變其身體或物質，仍是待驗證的假說。真正可實踐的方向，是把祝福轉成行動、同理而不承擔別人的情緒，並以可檢驗的方式看待超越既有知識的主張。",
+  "sources": [
+    {
+      "id": "podcast",
+      "type": "other",
+      "title": "EP529｜【超越心理學】意念的力量：默默替一個人集氣，真的有用嗎？ ft. CC",
+      "author": "劉軒、CC｜劉軒的How to人生學",
+      "url": "https://podcasts.apple.com/tw/podcast/id1547950387?i=1000808127968",
+      "published_date": "2026-12-18",
+      "accessed_date": "2026-12-21",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "公開 RSS 正確單集；34分58秒；私人 ASR 非官方校訂，時間覆蓋率 98.45%，核心論述經上下文及官方節目章節核對；不收錄逐字稿。"
+    },
+    {
+      "id": "placebo",
+      "type": "web",
+      "title": "Placebo Effect",
+      "author": "美國國家補充與整合健康中心（NCCIH）",
+      "url": "https://www.nccih.nih.gov/health/placebo-effect",
+      "published_date": null,
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "官方說明"
+    },
+    {
+      "id": "emotions",
+      "type": "web",
+      "title": "The Social Effects of Emotions",
+      "author": "Gerben A. van Kleef、Stéphane Côté",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34280326/",
+      "published_date": "2022-01-04",
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "partial",
+      "rights": "summary_only",
+      "locator": "Annual Review of Psychology，公開摘要"
+    },
+    {
+      "id": "prayer",
+      "type": "web",
+      "title": "Intercessory Prayer for the Alleviation of Ill Health",
+      "author": "L. Roberts、I. Ahmed、A. Davison",
+      "url": "https://www.cochrane.org/evidence/CD000368_intercessory-prayer-alleviation-ill-health",
+      "published_date": "2009-04-15",
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "Cochrane 系統性回顧公開摘要與結果"
+    },
+    {
+      "id": "quantum",
+      "type": "web",
+      "title": "Quantum Computing — Lecture 4",
+      "author": "University of Cambridge",
+      "url": "https://www.cl.cam.ac.uk/teaching/2526/QuantComp/Quantum_Computing_Lecture_4_2026.pdf",
+      "published_date": null,
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "partial",
+      "rights": "summary_only",
+      "locator": "講義第13頁，no-signalling principle"
+    },
+    {
+      "id": "muscle",
+      "type": "web",
+      "title": "Reliability of Manual Muscle Testing in Applied Kinesiology: A Systematic Review",
+      "author": null,
+      "url": "https://www.sciencedirect.com/science/article/pii/S0161475425000375",
+      "published_date": null,
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "partial",
+      "rights": "summary_only",
+      "locator": "期刊公開摘要；非肌肉骨骼刺激測試信度不足"
+    },
+    {
+      "id": "rice",
+      "type": "web",
+      "title": "Can Emotions Affect Matter? An Empirical Test of Masaru Emoto's Hypothesis That Emotions Change Nature",
+      "author": "Nicolas Gauvrit、Stanislas Francfort",
+      "url": "https://www.researchgate.net/publication/280977786_Can_emotions_affect_matter_An_empirical_test_of_Masaru_Emoto%27s_hypothesis_that_emotions_change_nature",
+      "published_date": null,
+      "accessed_date": "2026-12-21",
+      "language": "en",
+      "coverage": "partial",
+      "rights": "summary_only",
+      "locator": "Skeptic 2015 年第20卷第2期，作者公開摘要；屬單項探索性檢驗，不代表完整科學共識"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、核心摘要",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "本集從未告知對方的祝福是否有效切入。劉軒和 CC 先討論意識、信念與安慰劑效應，再分享肌肉測試、陪伴傷痛中的人，以及自覺受到他人情緒影響的經驗。CC 認為意念可以跨越距離產生作用，也提出在耗神場合前運用意象保護自己。節目後半邀請聽眾參與為期兩個月的三組米罐觀察，以正向意念、負向意念及不施加意念作比較。最後回到日常生活，鼓勵聽眾主動選擇注意力、透過行動檢視自身經驗。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "placebo",
+            "emotions",
+            "prayer"
+          ],
+          "text": "值得保留的是對注意力、同理心與情緒界線的反思；安慰劑與人際情緒影響具有研究基礎，但遠距意念、能量場及米罐變化的因果機制尚未獲充分證實。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、關鍵知識與核心論述",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "1. 信念可以影響自己，不等於能直接改變別人"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "約 01:02–08:35：講者藉由宗教哲學、個人對意念的理解與安慰劑效應，探討主觀信念如何影響感受和身體，再延伸至意念是否能影響他人。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "placebo",
+            "prayer"
+          ],
+          "text": "期待、情境與照護互動可能影響人的感受，但這並不表示想像能治癒疾病，也無法證明未被他人察覺的祝福有遠距作用。Cochrane 對代禱與健康結果的回顧未呈現清楚、一致的效益。可以尊重祝福的精神價值，同時不把它當作治療或控制結果的方法。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "2. 科學概念的類比，不等於科學上的驗證"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "約 08:35–13:33：CC 分享自己看過及試過的肌肉測試，並以量子糾纏及生物電磁現象解釋意念可能遠距作用。這是講者的詮釋，並非節目提出的嚴謹因果證據。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "quantum",
+            "muscle"
+          ],
+          "text": "量子糾纏的相關性不能用來傳遞可控制的超光速訊息，更不能直接推論人的意念能跨距離作用於他人。另有肌肉測試的系統性回顧指出，涉及非肌肉骨骼刺激的測試缺乏可靠性。測試者的施力方式、受試者預期及盲測不足，皆須排除，才能判斷觀察是否真的來自意念。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "3. 同理不是吸收痛苦，而是在理解與自我保護間取得平衡"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "約 13:33–24:18：劉軒分享擁抱一名受傷痛困擾的成員後，連續數日感到疲憊的經驗；CC 則描述在探訪低落朋友或進入耗神會議前，透過意象設定保護自己的界線。兩人也討論如何恢復自身狀態。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "emotions"
+          ],
+          "text": "透過表情、語氣、身體接觸、文字及互動，情緒確實可能影響他人。主觀疲憊值得重視，但不能據此確認存在不可見的能量交換。將保護性意象理解為心理準備、情緒調節及提醒自己設立界線，比將其視為物理屏障更能對應現有證據。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "4. 米罐觀察是探究起點，不是因果證明"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "約 24:18–33:05：兩位講者規劃使用相同容器、同批米和水，依正向意念、負向意念及不施加意念三組比較，在相同環境放置兩個月並每週拍照觀察；本集尚未公布這次實驗結果。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "rice"
+          ],
+          "text": "單一容器代表一組，樣本過少；即使外觀不同，也可能是微生物初始差異、污染、溫濕度、位置、評估主觀性或偶然性。若要真正檢驗，須增加每組樣本、隨機分組、預先定義衡量標準、盲化評估並重複驗證。一項以盲化程序檢驗類似米罐主張的研究未得到預期效果。保持好奇不等於先接受結論。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "5. 把意念由被動期待轉為主動選擇"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "約 33:05–34:58：節目收束至日常注意力管理，思考自己是否有意識地將注意力投向想達成的事，而非任由外界訊息牽引。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "意念最有把握的價值，是讓自己留意什麼、選擇什麼、願意做什麼。其效果可以用行為與回饋檢視，不需要假設具有控制他人的力量。"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、啟發與延伸思考",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "text": "核心觀念（原創整理，非講者逐字引文）：善意不必等到證明它能改變宇宙才有價值；把祝福化為行動，才是自己可掌握的影響力。理解別人的情緒，也不代表必須把它變成自己的情緒。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "可實踐的三個方法"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast",
+            "emotions"
+          ],
+          "ordered": false,
+          "items": [
+            "生活：想替朋友集氣時，先祝福，再問候或提供他實際需要的支持。不要將結果是否順利歸因於自己祝福得夠不夠。",
+            "工作：進入難以應付的會議前，花一分鐘釐清目的、能控制的事項以及不必承擔的情緒；會後記錄可改善的行動，而非反覆揣測他人的感受。",
+            "學習：遇到有趣但超出既有知識的主張，先問可觀察的結果是什麼、其他解釋有哪些、如何設計公平測試，再決定相信到何種程度。"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "反思提問"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "podcast"
+          ],
+          "ordered": false,
+          "items": [
+            "最近我把注意力投入了哪些無法控制的事情？是否能改為一項今天就能完成的小行動？",
+            "我是在陪伴對方，還是把對方的情緒責任攬到自己身上？",
+            "若實驗結果與我的信念相反，我願意怎麼修正原本的觀點？"
+          ]
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": null
+  }
+}
