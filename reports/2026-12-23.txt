@@ -1,0 +1,66 @@
+# 2026-12-23 國際金融早報｜晚間正式稿
+
+## 國際重大新聞
+
+### N01｜美國 MATCH Act 牽動 ASML 中國設備與維修業務
+
+美國國會通過 MATCH Act，要求政府先與荷蘭、日本等盟友進行 150 天協商；若未能對齊對中國的晶片設備出口管制，美方可限制相關產品進入美國。法案仍待總統簽署，現階段不會立即改變 ASML 營運。ASML 表示仍維持 2027 年將浸潤式 DUV 產能提高 30% 的計畫，但警告限制維修中國既有設備，可能增加智慧財產外流與供應鏈中斷風險。中國約占 ASML 銷售兩成，分析師估計其中約一半業務可能受影響；歐盟與荷蘭政府則批評法案侵害自主出口管制權。
+
+來源：[Reuters｜ASML to continue expansion plans despite new US bill on China sales](https://www.reuters.com/world/china/asml-continue-expansion-plans-despite-us-match-act-2026-12-22/)；[AP｜EU, Netherlands regret new US semiconductor chip legislation](https://apnews.com/article/asml-match-act-china-chips-nvidia-semiconductor-ba1fe950c5155986810fb0067e1c94e3)
+
+### N02｜瑞典央行維持升息方向，但把時點延後
+
+瑞典央行 12 月會議紀錄顯示，政策利率維持 2.00% 後，決策者仍預期 2027 年將續升息，但時點較先前規劃延後。總裁泰登指出，高通膨風險已下降，11 月通膨率為 1.9%、接近 2% 目標；不過經濟活動轉強、企業成本上升及瑞典克朗今年走弱，仍可能在後續推高物價壓力。副總裁楊松主張僅小幅調整利率路徑，主要反映升息延後，而非需要明顯減少升息次數；央行預定讓本次決定自 12 月 23 日生效。
+
+來源：[Sveriges Riksbank｜December 2026 monetary policy decision](https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-december-2026/)；[Reuters｜Sweden's Riksbank eyes rate hike some time into 2027](https://www.reuters.com/business/finance/swedens-riksbank-eyes-rate-hike-some-time-into-2027-minutes-show-2026-12-22/)
+
+### N03｜中東油輪再遇襲，油價升至近兩週高點
+
+中東航運再遭攻擊，供給風險壓過沙烏地阿拉伯出口增加帶來的寬鬆預期。倫敦時間 12 月 22 日 12:14，布蘭特原油上漲 1.34% 至每桶 91.82 美元，西德州原油上漲 1.27% 至 82.71 美元，均升至近兩週高點。伊拉克巴斯拉港一艘油輪當日遭不明投射物擊中，英國海事貿易行動辦公室另收到沙國吉贊碼頭週日遇襲的延遲通報；另一方面，沙國 10 月原油出口月增 16.5% 至每日 627 萬桶，為 2 月以來最高，因而限制油價漲幅。
+
+來源：[Reuters｜Oil prices rise as Middle East shipping risks dent supply optimism](https://www.reuters.com/business/energy/oil-holds-steady-middle-east-risks-offset-rising-supply-2026-12-22/)
+
+### N04｜大型交易推升全球併購額至 5.1 兆美元
+
+截至 12 月 21 日，LSEG 統計的 2026 年全球併購金額年增 16% 至 5.1 兆美元，其中逾 50 億美元的大型交易規模創新高，並貢獻全年增額約四分之三。跨境交易年增 27% 至 1.7 兆美元，科技業交易額增 31% 至 1.09 兆美元，軟體交易更增 48% 至 5,620 億美元。投資銀行業者預期企業獲利、可控的融資成本與 AI 轉型需求可延續 2027 年交易動能；不過這是業者展望，科技股修正、利率與監管變化仍可能使大型交易延後或重新定價。
+
+來源：[Reuters｜Megadeals to drive global M&A surge into 2027](https://www.reuters.com/world/megadeals-drive-global-ma-surge-into-2027-bankers-say-2026-12-22/)
+
+### N05｜義大利擴大平台 VAT 追稅，資料對價成爭點
+
+義大利稅務機關把「免費服務換取使用者資料」視為可能構成增值稅交易，調查已由 Meta、X 與 LinkedIn 擴大至 Spotify、TikTok 和 Google。Spotify 收到 2021 至 2023 年約 9,300 萬歐元的正式追稅評估並提起異議；TikTok 面臨 2020 至 2025 年 1,160 萬歐元的初步評估，Google 則被指 2019 年少繳 2.67 億歐元。爭議核心不是單一金額，而是資料能否被視為服務對價；歐盟 VAT 委員會意見不具約束力，相關訴訟仍可能延續多年。
+
+來源：[Reuters｜Italy widens VAT crackdown to Spotify, TikTok and Google](https://www.reuters.com/legal/transactional/italy-widens-vat-crackdown-spotify-tiktok-google-2026-12-22/)
+
+### N06｜ECB 核准拉加德卸任後接掌世界經濟論壇
+
+歐洲央行治理委員會採納倫理委員會意見，允許總裁拉加德在 2027 年 2 月 7 日卸任後出任世界經濟論壇理事會主席，無須適用離職冷卻期，預計最早於 3 月下半月就任。倫理委員會認為該非執行職務與 ECB 職權沒有直接重疊，未構成利益衝突；但在剩餘任期內，拉加德若出席 1 月達沃斯會議，須明確以 ECB 總裁身分參與、迴避未來職務問題，並限於與央行工作直接相關的活動，以避免現職與未來角色混同。
+
+來源：[ECB Ethics Committee｜Opinion ECB/EC/26/26](https://www.ecb.europa.eu/ecb/access_to_documents/document/opinions_ethics_com/shared/pdf/ecb.dr.oec20261214_EC_2626.en.pdf)；[Reuters｜Lagarde gets ECB's approval to join WEF and attend Davos](https://www.reuters.com/business/finance/lagarde-gets-ecbs-approval-join-wef-attend-davos-2026-12-22/)
+
+## 第一級經濟數據與央行事件
+
+### D01｜英國第三季 GDP 終值下修至季增 0.6%
+
+英國國家統計局將 2026 年第三季實質 GDP 季增率由初估 0.7% 下修至 0.6%，第二季增幅維持 0.5%；第三季 GDP 年增 1.8%，人均實質 GDP 季增 0.5%。需求面顯示企業投資季增 2.4%、年增 5.5%，但人均實質可支配所得零成長，家庭儲蓄率下降 0.2 個百分點至 7.9%。修正反映更完整資料納入，顯示整體經濟仍成長，但家庭所得動能弱於總量產出。
+
+來源：[UK Office for National Statistics｜GDP quarterly national accounts, July to September 2026](https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/latest)；[Reuters｜UK economic growth in Q3 revised down to 0.6%](https://www.reuters.com/world/uk/uk-economic-growth-q3-revised-down-06-official-data-shows-2026-12-22/)
+
+### D02｜美國 ADP 每週就業初估
+
+待公布：官方排定 2026 年 12 月 22 日 08:15 美東時間、台北時間 21:15 公布。本版實際截稿時間為台北時間 20:30，尚未填入結果。
+
+來源：[ADP National Employment Report｜Release calendar](https://adpemploymentreport.com/subscribe.aspx)
+
+### D03｜美國 12 月消費者信心指數
+
+待公布：美國經濟評議會排定 2026 年 12 月 22 日 10:00 美東時間、台北時間 23:00 公布。本版實際截稿時間為台北時間 20:30，尚未填入結果；11 月前值為 103.3。
+
+來源：[The Conference Board｜US Consumer Confidence](https://www.conference-board.org/topics/consumer-confidence/)
+
+## 來源搜尋稽核
+
+- 實際搜尋與截稿時間：2026 年 12 月 22 日 20:30（Asia/Taipei）；主要新聞時窗為 11:00–20:30。
+- 已直接檢查 Reuters、AP、瑞典央行、歐洲央行、英國國家統計局、ADP、美國經濟評議會及鉅亨網當日頁面；六則新聞使用四個來源機構，Reuters 主來源共三則。
+- N01–N06 均已核對事件日期、數字、歸屬、區域限制與事件去重；英國 GDP 依第一級數據規則另列，不占六則新聞名額。
+- 行情口徑與資料限制：本版為晚間正式稿，美股收盤、美元指數與美國 10 年期公債殖利率尚未形成同交易日收盤口徑，未以盤中值替代；D02、D03 留待公布後節點查核。
