@@ -187,6 +187,23 @@ class VisualNotesTests(unittest.TestCase):
                 edit(n)
                 self.assertTrue(validate(n, public=True))
 
+    def test_formal_visual_revision_is_the_archive_destination(self):
+        from scripts.knowledge_notes import load_notes, render_archive
+        config=read_json(ROOT / "site/notes-visual-demo.json")
+        notes, errors=load_notes(ROOT / "knowledge-notes")
+        self.assertEqual(errors, [])
+        n=next(n for n in notes if n["note_id"]==config["source_note_id"])
+        self.assertGreater(n["revision"], config["source_revision"])
+        self.assertEqual(validate(n, public=True), [])
+        html=render_note(n)
+        for cls in ("nv-flow", "nv-rings", "nv-hub", "nv-reflection"):
+            self.assertIn(cls, html)
+        self.assertNotIn("原筆記未更動", html)
+        archive=render_archive(notes)
+        self.assertIn('href="'+n["note_id"]+'/"', archive)
+        self.assertIn("圖形化閱讀", archive)
+        self.assertNotIn('href="_visual-preview/"', archive)
+
     def test_demo_is_a_visualization_of_public_source_only(self):
         from scripts.knowledge_notes import make_visual_preview
         config=read_json(ROOT / "site/notes-visual-demo.json")

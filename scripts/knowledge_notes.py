@@ -211,6 +211,9 @@ def render_block(b):
     else:
         raise ValueError("Unsupported block type")
     refs = " ".join('<a href="#source-' + e(s) + '">' + e(s) + "</a>" for s in b["source_ids"])
+    # Purely structural editorial headings are not substantive claims; avoid repeated provenance labels.
+    if kind == "heading" and b["origin"] == "editorial" and not refs:
+        return '<div class="note-block">' + body + '</div>'
     return '<div class="note-block">' + body + '<small class="status">' + ORIGINS[b["origin"]] + ("｜" + refs if refs else "") + "</small></div>"
 
 
@@ -274,11 +277,13 @@ def archive_entry(n):
              "data-updated": str(timestamp(n["updated_at"]).timestamp())}
     attributes = " ".join(f'{k}="{e(v)}"' for k, v in attrs.items())
     tags = "".join('<a class="notes-tag" href="?tag=' + e(quote(t, safe="")) + '">' + text(t) + "</a>" for t in n["tags"])
+    visual = any(b["type"] in ("diagram", "reflection_prompts") for section in n["sections"] for b in section["blocks"])
+    visual_label = '<span class="notes-visual">圖形化閱讀</span>' if visual else ''
     return (
         '<li class="notes-card" ' + attributes + '>'
         '<div class="notes-meta"><span class="notes-mode">' + e(MODES[n["mode"]]) +
         '</span><time datetime="' + e(n["created_at"]) + '">' + e(n["created_at"][:10]) +
-        '</time><span>v' + e(n["revision"]) + '</span></div>'
+        '</time><span>v' + e(n["revision"]) + '</span>' + visual_label + '</div>' 
         '<h2><a href="' + e(n["note_id"]) + '/">' + text(n["title"]) + '</a></h2>'
         '<p class="notes-abstract">' + text(n["abstract"]) + '</p>'
         '<div class="notes-tags">' + tags + '</div></li>'
@@ -357,7 +362,8 @@ def build_notes(root, output, render_page, render_tabs):
             "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n)
         }), encoding="utf-8")
     preview_config = root / "site/notes-visual-demo.json"
-    preview = make_visual_preview(notes, read_json(preview_config)) if preview_config.is_file() else None
+    demo = read_json(preview_config) if preview_config.is_file() else None
+    preview = make_visual_preview(notes, demo) if demo else None
     if preview is not None:
         preview_dir = destination / "_visual-preview"
         preview_dir.mkdir(exist_ok=True)
@@ -365,6 +371,21 @@ def build_notes(root, output, render_page, render_tabs):
             "TITLE": e(preview["title"] + "｜圖形化展示"), "PREFIX": "../../",
             "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(preview, preview=True)
         }), encoding="utf-8")
+    elif demo:
+        # Previously shared demo URLs should still work after the example becomes a formal revision.
+        current = next((n for n in notes if n["note_id"] == demo["source_note_id"]
+                        and n["revision"] > demo["source_revision"]), None)
+        if current is not None:
+            preview_dir = destination / "_visual-preview"
+            preview_dir.mkdir(exist_ok=True)
+            target = "../" + e(current["note_id"]) + "/"
+            (preview_dir / "index.html").write_text(
+                '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<meta http-equiv="refresh" content="0; url=' + target + '">'
+                '<link rel="canonical" href="' + target + '"><title>知識筆記正式版</title></head>'
+                '<body><p>圖形化展示已升級為正式筆記。</p><p><a href="' + target +
+                '">前往正式筆記</a></p></body></html>', encoding="utf-8")
     archive_template = (root / "site/knowledge-notes.html").read_text(encoding="utf-8")
     for asset in ("notes.css", "notes.js", "notes-reader.css", "notes-reader.js"):
         (destination / asset).write_bytes((root / "site" / asset).read_bytes())
