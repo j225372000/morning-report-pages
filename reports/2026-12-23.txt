@@ -48,19 +48,31 @@
 
 ### D02｜美國 ADP 每週就業初估
 
-待公布：官方排定 2026 年 12 月 22 日 08:15 美東時間、台北時間 21:15 公布。本版實際截稿時間為台北時間 20:30，尚未填入結果。
+待查核：原定台北時間2026年12月22日21:15公布的官方NER Pulse全文已可讀；截至本次23:30補查，尚未取得同一發布批次的合格完整媒體報導，政策及市場解讀QA未完成，暫不刊入結果數字。下一節點續查本項。
 
-來源：[ADP National Employment Report｜Release calendar](https://adpemploymentreport.com/subscribe.aspx)
+來源：[ADP｜National Employment Report Preliminary Estimate for December 5, 2026](https://mediacenter.adp.com/2026-12-22-ADP-National-Employment-Report-Preliminary-Estimate-for-December-5%2C-2026?asPDF=)
 
-### D03｜美國 12 月消費者信心指數
+### D03｜美國消費者信心降至92.2，就業觀感轉弱
 
-待公布：美國經濟評議會排定 2026 年 12 月 22 日 10:00 美東時間、台北時間 23:00 公布。本版實際截稿時間為台北時間 20:30，尚未填入結果；11 月前值為 103.3。
+美國12月消費者信心指數由11月下修後的102.4降至92.2，低於Reuters調查預期的102.0，幾乎回吐前月升幅。現況指數下降11.4點至119.9，預期指數下降9.2點至73.8；認為工作充裕與難找的受訪者占比差額縮小6.3個百分點至5.9個百分點，反映就業市場觀感轉弱。
 
-來源：[The Conference Board｜US Consumer Confidence](https://www.conference-board.org/topics/consumer-confidence/)
+美國經濟評議會經濟學家McCormick認為，股市下跌、Fed釋出更高利率訊號及持續通膨可能拖累信心，汽油降價則提供部分緩衝。家庭所得預期大致持平，但購屋與購車計畫減少，消費者對勞動市場的疑慮較個人財務展望明顯。
+
+來源：[The Conference Board｜US Consumer Confidence Retreated in December](https://www.conference-board.org/topics/consumer-confidence/)（台北時間2026年12月22日23:00公布）；[Reuters｜US consumer confidence falls in December amid stock market selloff](https://www.reuters.com/markets/wealth/us-consumer-confidence-falls-december-amid-stock-market-selloff-2026-12-22/)（台北時間2026年12月22日23:15:55）。
+
+數據口徑：指數以1985年=100；調查期間為12月1日至16日。11月總指數由原公布103.3下修為102.4，12月下降10.2點。預期102.0取自Reuters當次調查，不同日曆的預期口徑未混用。尚未確認可單獨歸因於本次發布的即時資產價格反應。
 
 ## 來源搜尋稽核
 
-- 實際搜尋與截稿時間：2026 年 12 月 22 日 20:30（Asia/Taipei）；主要新聞時窗為 11:00–20:30。
+- 六則新聞初版截稿時間：2026年12月22日20:30（Asia/Taipei）；本次經濟數據補查截止為同日23:30。六則既有正文沿用，新增數據另列D項。
 - 已直接檢查 Reuters、AP、瑞典央行、歐洲央行、英國國家統計局、ADP、美國經濟評議會及鉅亨網當日頁面；六則新聞使用四個來源機構，Reuters 主來源共三則。
 - N01–N06 均已核對事件日期、數字、歸屬、區域限制與事件去重；英國 GDP 依第一級數據規則另列，不占六則新聞名額。
-- 行情口徑與資料限制：本版為晚間正式稿，美股收盤、美元指數與美國 10 年期公債殖利率尚未形成同交易日收盤口徑，未以盤中值替代；D02、D03 留待公布後節點查核。
+- 行情口徑與資料限制：本版為晚間正式稿，美股收盤、美元指數與美國 10 年期公債殖利率尚未形成同交易日收盤口徑，未以盤中值替代；D03已於23:30節點完成公布後查核；D02官方結果已發布，完整媒體報導與解讀仍待查核。
+
+### 23:30經濟數據補查
+
+| 來源類別 | 搜尋狀態 | 合格內容 | 採用情形 | 未採用原因 |
+|---|---|---|---|---|
+| 鉅亨網 | 已直接檢查頭條入口，並補搜當期ADP與消費者信心 | 本次未取得兩項數據的合格完整報導 | 未採用 | 入口可見內容以台股及個股為主；補搜未取得同批數據全文 |
+| 官方機構 | 已重開ADP及美國經濟評議會全文 | ADP結果、期間與修正值；消費者信心及分項 | D03；D02保留待查核 | D02尚缺合格完整媒體解讀，未通過全部QA |
+| 國外媒體及日曆 | 已開啟Reuters消費者信心完整報導，並比對發布日曆 | D03結果、預期及前值修正 | D03 | ADP搜尋所得其餘內容為舊期或未更新日曆，未充作當期媒體報導 |
