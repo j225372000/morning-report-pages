@@ -1,0 +1,9 @@
+{
+  "2026-12-18-apple-1000805330927": {"general_domain": "psychology-behavior", "related_domains": ["management-work"]},
+  "2026-12-19-apple-1000807307418": {"general_domain": "management-work", "related_domains": ["technology-ai"]},
+  "2026-12-19-apple-1000807535544": {"general_domain": "psychology-behavior", "related_domains": ["philosophy"]},
+  "2026-12-20-apple-1000735551054": {"general_domain": "psychology-behavior", "related_domains": ["philosophy"]},
+  "2026-12-20-nonattachment-emotional-agency": {"general_domain": "philosophy", "related_domains": ["psychology-behavior"]},
+  "2026-12-20-youtube-b2sisncgfi0": {"general_domain": "psychology-behavior", "related_domains": ["natural-sciences"]},
+  "2026-12-21-apple-1000808127968": {"general_domain": "psychology-behavior", "related_domains": ["philosophy", "natural-sciences"]}
+}

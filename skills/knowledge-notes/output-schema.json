@@ -24,7 +24,8 @@
     "schema_version": {
       "enum": [
         "1.0.0",
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ]
     },
     "note_id": {
@@ -210,6 +211,51 @@
           ]
         }
       }
+    },
+    "general_domain": {
+      "enum": [
+        "psychology-behavior",
+        "philosophy",
+        "technology-ai",
+        "natural-sciences",
+        "management-work",
+        "history-society",
+        "health-sports",
+        "culture-arts",
+        "practical-life",
+        "other"
+      ],
+      "x-domain-labels": {
+        "psychology-behavior": "心理與行為",
+        "philosophy": "哲學與思想",
+        "technology-ai": "科技與 AI",
+        "natural-sciences": "自然科學",
+        "management-work": "管理與職場",
+        "history-society": "歷史與社會",
+        "health-sports": "健康與運動",
+        "culture-arts": "文化與藝術",
+        "practical-life": "生活與實用知識",
+        "other": "其他知識"
+      }
+    },
+    "related_domains": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "psychology-behavior",
+          "philosophy",
+          "technology-ai",
+          "natural-sciences",
+          "management-work",
+          "history-society",
+          "health-sports",
+          "culture-arts",
+          "practical-life",
+          "other"
+        ]
+      },
+      "maxItems": 3,
+      "uniqueItems": true
     }
   },
   "allOf": [
@@ -631,6 +677,42 @@
           "mode": {
             "const": "general"
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.2.0"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "general_domain",
+          "related_domains"
+        ],
+        "properties": {
+          "mode": {
+            "const": "general"
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "general_domain"
+              ]
+            },
+            {
+              "required": [
+                "related_domains"
+              ]
+            }
+          ]
         }
       }
     }

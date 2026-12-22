@@ -25,3 +25,14 @@ test("reflection copy is plain text and retains question order", () => {
     assert.equal(composeReflection(["問題一","問題二"],["答案一 <script>", " 答案二 "]), "問題一\n答案一 <script>\n\n問題二\n答案二");
     assert.equal(composeReflection(["問題"],[]), "問題\n");
 });
+
+test("primary general domain intersects search and tags, excludes related-domain-only and other modes",()=>{
+  const p={...b,domain:"philosophy",tags:["心理學"],search:"定心哲學 心理與行為"};
+  const q={...b,domain:"psychology-behavior",tags:["心理學"],search:"心理與行為 哲學與思想"};
+  assert.equal(matches(p,{query:"心理",mode:"general",domain:"philosophy",tag:"心理學"}),true);
+  assert.equal(matches(q,{query:"哲學",mode:"general",domain:"philosophy",tag:"心理學"}),false);
+  assert.equal(matches({...a,domain:"philosophy"},{query:"",mode:"",domain:"philosophy",tag:""}),false);
+  assert.equal(matches(q,{query:"哲學",mode:"general",domain:"",tag:""}),true);
+  assert.equal(matches(p,{query:"定心",mode:"general",domain:"philosophy",tag:"不相關"}),false);
+  assert.equal(matches({...b,domain:"unclassified"},{query:"",mode:"general",domain:"unclassified",tag:""}),true);
+});

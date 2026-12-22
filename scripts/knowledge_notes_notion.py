@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 
-from scripts.knowledge_notes import validate, read_json, MODES, ORIGINS, safe_url
+from scripts.knowledge_notes import validate, read_json, MODES, ORIGINS, safe_url, GENERAL_DOMAINS
 
 
 def literal(value):
@@ -89,7 +89,12 @@ def prepare(note, web_url=None):
         props["來源網址"] = first_url
     if web_url:
         props["網站網址"] = web_url
-    parts = ["## 摘要", inline(note["abstract"])]
+    parts = []
+    if note["schema_version"] == "1.2.0":
+        parts.append("主要領域：" + inline(GENERAL_DOMAINS[note["general_domain"]]))
+        if note["related_domains"]:
+            parts.append("相關領域：" + inline("、".join(GENERAL_DOMAINS[x] for x in note["related_domains"])))
+    parts.extend(["## 摘要", inline(note["abstract"])])
     for section in note["sections"]:
         parts.append("## " + inline(section["title"]))
         if section["status"] == "complete":

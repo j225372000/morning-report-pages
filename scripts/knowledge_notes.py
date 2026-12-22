@@ -32,6 +32,27 @@ def read_json(path):
                       parse_constant=lambda value: (_ for _ in ()).throw(ValueError("Invalid JSON constant: " + value)))
 
 
+GENERAL_DOMAINS = read_json(SCHEMA)["properties"]["general_domain"]["x-domain-labels"]
+DOMAIN_LABELS = {**GENERAL_DOMAINS, "unclassified": "待分類"}
+
+
+def domain_info(note, legacy=None):
+    """Canonical v1.2 metadata wins; old notes use only reviewed legacy metadata."""
+    if note["mode"] != "general":
+        return "", []
+    if note["schema_version"] == "1.2.0":
+        return note["general_domain"], note["related_domains"]
+    value = (legacy or {}).get(note["note_id"])
+    if value is None:
+        return "unclassified", []
+    primary, related = value["general_domain"], value["related_domains"]
+    if (primary not in GENERAL_DOMAINS or not isinstance(related, list)
+            or len(related) > 3 or len(set(related)) != len(related)
+            or primary in related or any(x not in GENERAL_DOMAINS for x in related)):
+        raise ValueError("Invalid legacy domain classification: " + note["note_id"])
+    return primary, related
+
+
 def safe_url(value):
     if not isinstance(value, str) or any(c.isspace() or ord(c) < 32 for c in value):
         return False
@@ -54,6 +75,21 @@ def validate(note, public=False):
     if errors:
         return [".".join(map(str, e.absolute_path)) + ": " + e.message for e in errors]
     issues = []
+    if note["schema_version"] == "1.2.0":
+        if note["general_domain"] in note["related_domains"]:
+            issues.append("primary domain must not repeat in related domains")
+        expected = (
+            ("一、快速掌握", ("核心洞見", "內容概覽")),
+            ("二、深入理解", ("知識解析", "延伸分析")),
+            ("三、知識轉化", ("知識應用", "知識連結")),
+        )
+        for section, (title, headings) in zip(note["sections"], expected):
+            if section["title"] != title:
+                issues.append("unexpected general section title: " + section["id"])
+            if section["status"] == "complete":
+                actual = tuple(b["text"] for b in section["blocks"] if b["type"] == "heading" and b["level"] == 1)
+                if actual != headings:
+                    issues.append("missing or out-of-order general headings: " + section["id"])
     sources = {s["id"]: s for s in note["sources"]}
     if len(sources) != len(note["sources"]):
         issues.append("duplicate source ID")
@@ -217,8 +253,15 @@ def render_block(b):
     return '<div class="note-block">' + body + '<small class="status">' + ORIGINS[b["origin"]] + ("｜" + refs if refs else "") + "</small></div>"
 
 
-def render_note(n, preview=False):
+def render_note(n, preview=False, legacy_domains=None):
     body = '<p><a href="../">返回知識筆記</a></p><p class="status">' + e(MODES[n["mode"]]) + "｜版本 " + e(n["revision"]) + "｜" + e(n["updated_at"]) + "</p>"
+    primary, related = domain_info(n, legacy_domains)
+    if primary:
+        domain_url = '../?mode=general&amp;domain=' + e(primary)
+        body += '<p class="nv-domain"><span>主要領域</span> <a href="' + domain_url + '">' + e(DOMAIN_LABELS[primary]) + '</a>'
+        if related:
+            body += ' <span class="nv-related">相關領域：' + "、".join(e(DOMAIN_LABELS[x]) for x in related) + '</span>'
+        body += '</p>'
     if preview:
         body += '<aside class="nv-preview"><strong>圖形化展示</strong><p>以已公開的正式筆記為基礎展示新版呈現方式；這不是正式新版本，原筆記未更動。</p><a href="../' + e(n["note_id"]) + '/">查看原正式筆記</a></aside>'
     body += "<h2>摘要</h2><p>" + text(n["abstract"]) + "</p>"
@@ -247,9 +290,12 @@ def render_note(n, preview=False):
 
 
 
-def archive_entry(n):
+def archive_entry(n, legacy_domains=None):
     # Include only approved, latest public-note content in the client search index.
     values = [n["title"], n["abstract"], MODES[n["mode"]], *n["tags"]]
+    primary, related = domain_info(n, legacy_domains)
+    if primary:
+        values.extend(DOMAIN_LABELS[x] for x in (primary, *related))
     for s in n["sections"]:
         values.append(s["title"])
         if s["reason"]:
@@ -270,7 +316,7 @@ def archive_entry(n):
                 values.extend([b["title"], *b["prompts"]])
     for s in n["sources"]:
         values.extend(s[k] for k in ("title", "author", "url", "locator") if s[k])
-    attrs = {"data-note-id": n["note_id"], "data-mode": n["mode"],
+    attrs = {"data-note-id": n["note_id"], "data-mode": n["mode"], "data-domain": primary,
              "data-tags": json.dumps(n["tags"], ensure_ascii=False),
              "data-search": "\n".join(values),
              "data-created": str(timestamp(n["created_at"]).timestamp()),
@@ -279,32 +325,51 @@ def archive_entry(n):
     tags = "".join('<a class="notes-tag" href="?tag=' + e(quote(t, safe="")) + '">' + text(t) + "</a>" for t in n["tags"])
     visual = any(b["type"] in ("diagram", "reflection_prompts") for section in n["sections"] for b in section["blocks"])
     visual_label = '<span class="notes-visual">圖形化閱讀</span>' if visual else ''
+    domain_label = ('<a class="notes-domain-label" href="?mode=general&amp;domain=' + e(primary) + '">' + e(DOMAIN_LABELS[primary]) + '</a>') if primary else ''
+    related_label = ('<div class="notes-related">相關領域：' + "、".join(e(DOMAIN_LABELS[x]) for x in related) + '</div>') if related else ''
     return (
         '<li class="notes-card" ' + attributes + '>'
         '<div class="notes-meta"><span class="notes-mode">' + e(MODES[n["mode"]]) +
         '</span><time datetime="' + e(n["created_at"]) + '">' + e(n["created_at"][:10]) +
-        '</time><span>v' + e(n["revision"]) + '</span>' + visual_label + '</div>' 
+        '</time><span>v' + e(n["revision"]) + '</span>' + visual_label + domain_label + '</div>' 
         '<h2><a href="' + e(n["note_id"]) + '/">' + text(n["title"]) + '</a></h2>'
         '<p class="notes-abstract">' + text(n["abstract"]) + '</p>'
-        '<div class="notes-tags">' + tags + '</div></li>'
+        '<div class="notes-tags">' + tags + '</div>' + related_label + '</li>'
     )
 
 
-def render_archive(notes, preview_available=False):
-    modes = '<option value="">全部分類</option>' + "".join(
-        '<option value="' + e(k) + '">' + e(v) + '</option>' for k, v in MODES.items())
+def render_archive(notes, preview_available=False, legacy_domains=None):
+    counts = {key: sum(n["mode"] == key for n in notes) for key in MODES}
+    mode_buttons = "".join(
+        '<button type="button" class="notes-mode-tab" data-mode-choice="' + e(k) +
+        '" aria-pressed="false"><span>' + e(label) + '</span><span class="notes-nav-count">' + str(count) + '</span></button>'
+        for k, label, count in [("", "全部筆記", len(notes)), *((k, label, counts[k]) for k, label in MODES.items())])
+    domain_counts = {key: 0 for key in DOMAIN_LABELS}
+    for note in notes:
+        primary, _ = domain_info(note, legacy_domains)
+        if primary:
+            domain_counts[primary] += 1
+    domains = [("", "全部領域", counts["general"]), *((k, label, domain_counts[k]) for k, label in GENERAL_DOMAINS.items())]
+    if domain_counts["unclassified"]:
+        domains.append(("unclassified", DOMAIN_LABELS["unclassified"], domain_counts["unclassified"]))
+    domain_buttons = "".join(
+        '<button type="button" class="notes-domain-tab" data-domain-choice="' + e(k) + '" aria-pressed="false"><span>' +
+        e(label) + '</span><span class="notes-nav-count">' + str(count) + '</span></button>'
+        for k, label, count in domains)
     tags = '<option value="">全部標籤</option>' + "".join(
         '<option value="' + e(t) + '">' + text(t) + '</option>'
         for t in sorted({tag for n in notes for tag in n["tags"]}))
-    entries = "".join(archive_entry(n) for n in notes)
+    entries = "".join(archive_entry(n, legacy_domains) for n in notes)
     return (
         '<p class="notes-intro">累積研究成果，從全文、分類與標籤快速查找。</p>'
         + ('<p><a class="nv-demo-link" href="_visual-preview/">查看圖形化展示：定心哲學</a></p>' if preview_available else '')
         +
         '<form id="notes-filters" class="notes-filters" hidden>'
+        '<div class="notes-category-nav" role="group" aria-label="分析分類">' + mode_buttons + '</div>'
+        '<div id="notes-domains" class="notes-domain-panel" hidden><h2>一般知識領域</h2>'
+        '<div class="notes-domain-nav" role="group" aria-label="一般知識領域">' + domain_buttons + '</div></div>'
         '<div class="notes-search"><label for="notes-query">全文搜尋</label>'
         '<input id="notes-query" type="search" placeholder="標題、內文、專有名詞…" autocomplete="off"></div>'
-        '<div><label for="notes-mode">分析分類</label><select id="notes-mode">' + modes + '</select></div>'
         '<div><label for="notes-tag">標籤</label><select id="notes-tag">' + tags + '</select></div>'
         '<div><label for="notes-sort">排序</label><select id="notes-sort">'
         '<option value="updated-desc">最近更新</option><option value="created-desc">建立日期：新到舊</option>'
@@ -349,6 +414,8 @@ def make_visual_preview(notes, config):
 
 def build_notes(root, output, render_page, render_tabs):
     notes, rejected = load_notes(root / "knowledge-notes")
+    legacy_path = root / "site/notes-domain-legacy.json"
+    legacy_domains = read_json(legacy_path) if legacy_path.is_file() else {}
     for failure in rejected:
         # Avoid GitHub workflow command injection and leaking raw note contents into logs.
         print("Knowledge note rejected: " + failure.split(": ", 1)[0].replace("\n", " "), file=sys.stderr)
@@ -359,7 +426,7 @@ def build_notes(root, output, render_page, render_tabs):
         note_dir = destination / n["note_id"]
         note_dir.mkdir(exist_ok=True)
         (note_dir / "index.html").write_text(render_page(template, {
-            "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n)
+            "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n, legacy_domains=legacy_domains)
         }), encoding="utf-8")
     preview_config = root / "site/notes-visual-demo.json"
     demo = read_json(preview_config) if preview_config.is_file() else None
@@ -369,7 +436,7 @@ def build_notes(root, output, render_page, render_tabs):
         preview_dir.mkdir(exist_ok=True)
         (preview_dir / "index.html").write_text(render_page(template, {
             "TITLE": e(preview["title"] + "｜圖形化展示"), "PREFIX": "../../",
-            "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(preview, preview=True)
+            "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(preview, preview=True, legacy_domains=legacy_domains)
         }), encoding="utf-8")
     elif demo:
         # Previously shared demo URLs should still work after the example becomes a formal revision.
@@ -390,7 +457,7 @@ def build_notes(root, output, render_page, render_tabs):
     for asset in ("notes.css", "notes.js", "notes-reader.css", "notes-reader.js"):
         (destination / asset).write_bytes((root / "site" / asset).read_bytes())
     (destination / "index.html").write_text(render_page(archive_template, {
-        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": render_archive(notes, preview_available=preview is not None)
+        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": render_archive(notes, preview_available=preview is not None, legacy_domains=legacy_domains)
     }), encoding="utf-8")
 
 

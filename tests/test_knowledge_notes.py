@@ -220,5 +220,71 @@ class VisualNotesTests(unittest.TestCase):
         self.assertIsNone(make_visual_preview([newer],config))
 
 
+class DomainNotesTests(unittest.TestCase):
+    def candidate(self):
+        n=read_json(ROOT / "knowledge-notes/2026-12-20-nonattachment-emotional-agency/v2.json")
+        n["note_id"]="synthetic-domain-in-memory"
+        n.update(schema_version="1.2.0",general_domain="philosophy",related_domains=["psychology-behavior"])
+        return n
+
+    def test_v12_new_note_domain_and_heading_contract(self):
+        from scripts.knowledge_notes import GENERAL_DOMAINS, domain_info, render_archive
+        from scripts.knowledge_notes_notion import prepare
+        n=self.candidate()
+        self.assertEqual(validate(n, public=True), [])
+        self.assertEqual(domain_info(n, {"synthetic-domain-in-memory":{"general_domain":"other","related_domains":[]}}), ("philosophy",["psychology-behavior"]))
+        schema=read_json(ROOT / "skills/knowledge-notes/output-schema.json")
+        self.assertEqual(list(GENERAL_DOMAINS),schema["properties"]["general_domain"]["enum"])
+        self.assertEqual(list(GENERAL_DOMAINS),schema["properties"]["related_domains"]["items"]["enum"])
+        html=render_note(n)
+        self.assertIn("哲學與思想",html)
+        self.assertIn("相關領域：心理與行為",html)
+        self.assertIn('data-domain="philosophy"',render_archive([n]))
+        self.assertIn("主要領域：哲學與思想",prepare(n)["content"])
+        self.assertIn("相關領域：心理與行為",prepare(n)["content"])
+
+    def test_invalid_domains_and_structure_rejected(self):
+        edits=[
+            lambda n: n.pop("general_domain"),
+            lambda n: n.pop("related_domains"),
+            lambda n: n.update(general_domain="invented"),
+            lambda n: n.update(related_domains=["philosophy"]),
+            lambda n: n.update(related_domains=["other","other"]),
+            lambda n: n.update(related_domains=["other","history-society","culture-arts","health-sports"]),
+            lambda n: n.update(schema_version="1.1.0"),
+            lambda n: n["sections"][0].update(title="舊標題"),
+            lambda n: n["sections"][0]["blocks"][0].update(text="錯誤標題"),
+            lambda n: n.update(mode="finance"),
+        ]
+        for edit in edits:
+            n=self.candidate()
+            edit(n)
+            with self.subTest(edit=edit):
+                self.assertTrue(validate(n,public=True))
+
+    def test_legacy_notes_keep_revisions_and_group_once(self):
+        from scripts.knowledge_notes import domain_info, render_archive
+        from collections import Counter
+        legacy=read_json(ROOT / "site/notes-domain-legacy.json")
+        notes, errors=load_notes(ROOT / "knowledge-notes")
+        self.assertEqual(errors,[])
+        general=[n for n in notes if n["mode"]=="general"]
+        self.assertEqual(set(legacy),{n["note_id"] for n in general if n["note_id"] in legacy})
+        indexed=[n for n in general if n["note_id"] in legacy]
+        self.assertEqual(len(indexed),7)
+        counts=Counter(domain_info(n,legacy)[0] for n in indexed)
+        self.assertEqual(counts, {"psychology-behavior":5,"philosophy":1,"management-work":1})
+        self.assertTrue(all(domain_info(n,legacy)==("",[]) for n in notes if n["mode"]!="general"))
+        original=copy.deepcopy(indexed[0])
+        html=render_archive(notes, legacy_domains=legacy)
+        self.assertEqual(indexed[0],original)
+        self.assertEqual(html.count('data-note-id='),len(notes))
+        self.assertIn('data-domain-choice="philosophy"',html)
+        self.assertIn('data-mode-choice="general"',html)
+        self.assertIn('data-domain="philosophy"',html)
+        self.assertIn('data-domain-choice="natural-sciences"',html)
+        self.assertEqual(domain_info(indexed[0],{}),("unclassified",[]))
+
+
 if __name__ == "__main__":
     unittest.main()

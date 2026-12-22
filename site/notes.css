@@ -21,3 +21,21 @@
 @media(max-width:22rem){.notes-filters{grid-template-columns:minmax(0,1fr)}}
 
 .notes-visual {display:inline-flex;align-items:center;padding:.18rem .55rem;border-radius:.35rem;background:#e8f4ee;color:#245e48;font-weight:700;border:1px solid #c3ded0}
+
+/* The second-level navigation is scoped to the knowledge archive. */
+.notes-category-nav {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
+.notes-category-nav button,.notes-domain-nav button {font:inherit;display:flex;align-items:center;gap:.5rem;justify-content:space-between;min-height:2.65rem;text-align:left;cursor:pointer;border:1px solid #c9d6e5;border-radius:.5rem;background:#fff;color:#1d3457;padding:.5rem .7rem;min-width:0;overflow-wrap:anywhere}
+.notes-category-nav button {font-weight:650}
+.notes-category-nav button[aria-pressed="true"] {background:#234f8f;border-color:#234f8f;color:#fff}
+.notes-nav-count {font-size:.8rem;color:inherit;font-variant-numeric:tabular-nums;opacity:.85;white-space:nowrap}
+.notes-domain-panel {grid-column:1/-1;border:1px solid #c3ded0;background:#edf5f1;border-radius:.65rem;padding:.85rem}
+.notes-domain-panel h2 {font-size:1.05rem;margin:0 0 .65rem;color:#254c3e}
+.notes-domain-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.notes-domain-nav button {border-color:#c3ded0;color:#28543f;font-weight:600}
+.notes-domain-nav button[aria-pressed="true"] {background:#316953;color:white;border-color:#316953}
+.notes-category-nav button:hover,.notes-domain-nav button:hover {border-color:#537ea5}
+.notes-domain-label {color:#245e48;text-decoration:none;padding:.15rem .55rem;background:#edf5f1;border:1px solid #c3ded0;border-radius:.35rem;font-weight:650}
+.notes-domain-label:hover {text-decoration:underline}
+.notes-related {font-size:.82rem;color:#526178;margin-top:.55rem}
+@media(max-width:48rem){.notes-domain-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.notes-category-nav button{flex:1 1 9rem}}
+@media(max-width:22rem){.notes-domain-nav{grid-template-columns:1fr}.notes-category-nav button{flex-basis:100%}}

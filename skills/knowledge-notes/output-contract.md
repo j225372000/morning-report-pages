@@ -1,4 +1,4 @@
-# 共用筆記資料契約 v1.0.0／v1.1.0
+# 共用筆記資料契約 v1.0.0／v1.1.0／v1.2.0
 
 本文件適用 knowledge-notes，不適用既有早報及 FOMC 發布。內容分析不限格式；正式機器交付才須序列化為 UTF-8 JSON，符合 `output-schema.json` (JSON Schema Draft 2020-12)。不是要求使用者閱讀 JSON，也不要求 Markdown。網站 HTML、Notion 原生區塊從同一份 JSON 轉換。
 
@@ -15,11 +15,16 @@
 - general (3): summary → key_insights → reflection
 
 ## 一般知識圖形化擴充（v1.1.0，向後相容）
-- 仍為同一 general 三區 section ID；原 v1.0.0 筆記無須改版，繼續使用既有 block。v1.1.0 僅允許 general，新增兩種 block；不改其他模式及發布條件。
+- 仍為同一 general 三區 section ID；原 v1.0.0 筆記無須改版，繼續使用既有 block。v1.1.0 及 v1.2.0 僅允許 general，新增兩種 block；不改其他模式及發布條件。
 - diagram：必要欄位 type、origin、source_ids、title、description、layout、nodes。nodes 是有序陣列，每項包含 label（最多40字）及 detail（最多300字）。title 最多100字；description 最多400字，註明關係及限制。layout=flow 或 timeline 時為2至8個依序節點（timeline 的時間可放 label）；rings 為3個由內至外節點；hub 為3至7個節點（第一個核心，其餘相關概念）。不能填寫座標、任意線條、樣式、HTML/SVG/JS 或外部資產。圖形不是額外事實，來源與歸因守門不變。
 - reflection_prompts：必要欄位 type、origin、source_ids、title、prompts，prompts 為1至6個不重複的純文字問題，每題最多200字；只保存問題而非使用者回答。網頁填寫僅在當前頁面本機記憶體處理，使用者可主動複製，不使用網路或儲存；Notion 原生文字列出同樣的標題及問題，無互動回答或同步。
 - 以固定版型輸出可存取的圖形（不依色彩單獨傳遞語意）與文字說明、同一節點順序；Notion 以有序或無序條列呈現全部資料並明示差異。搜尋索引涵蓋圖形標題、說明、節點及反思題；不把填寫內容納入索引。僅在適合時選用新 block，不要求每筆製成圖形。
 - 網站展示範例由已公開且符合原守門的筆記與專用視覺設定建立，與正式筆記路徑、版本、索引及 Notion 交付分離；不將測試稿當正式筆記。本例不授權任何未經查核的資料公開。
+
+## 一般知識領域擴充（v1.2.0）
+- 新的一般知識稿採 schema_version=1.2.0，兩個必填欄位：general_domain（單一主要領域代碼）及 related_domains（0–3 個不重複相關領域代碼）。允許值與網站標籤由 output-schema.json 的 general_domain.enum 及 x-domain-labels 定義；相關領域不得含主要領域。tags 仍為自由概念標籤。非 general 保持 v1.0.0，不得填寫領域欄位。
+- v1.2.0 保留圖形化及反思 block，非必填；要求 references/general.md 固定三區標題與每個 complete 區塊的兩個 level=1 heading 順序，不適用／證據不足依既有狀態守門。舊 v1.0.0／v1.1.0 不受新標題及領域驗證限制。
+- 既有正式主稿不改 revision；網站透過核定的 site/notes-domain-legacy.json 顯示舊稿分類，無對照者「待分類」。新稿以正式欄位為準，分類索引不得覆蓋。主要領域篩選與篇數不重複；相關領域為跨域連結且納入搜尋；Notion 新稿於正文轉為同名文字，不增設資料庫欄位或擅改舊頁。
 
 ## 驗證守門
 1. JSON Schema：必要欄位、型別、列舉、版本、區塊數／順序、狀態、QA 一致性、來源網址格式；驗證器須啟用 date/date-time/uri format 檢查。

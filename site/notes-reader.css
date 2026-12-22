@@ -80,3 +80,7 @@
   .notes-reader .nv-toc,.notes-reader .nv-copy,.notes-reader .nv-feedback {display:none}
   .notes-reader .nv-diagram {break-inside:avoid}
 }
+
+.notes-reader .nv-domain {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;font-size:.88rem;color:#526178;margin:.6rem 0 1rem}
+.notes-reader .nv-domain a {padding:.18rem .6rem;border:1px solid #c3ded0;border-radius:.4rem;background:#edf5f1;color:#245e48;font-weight:650;text-decoration:none}
+.notes-reader .nv-domain a:hover {text-decoration:underline}
