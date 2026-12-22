@@ -138,5 +138,70 @@ class NotionAdapterTests(unittest.TestCase):
             prepare(n, "https://example.org")
 
 
+class VisualNotesTests(unittest.TestCase):
+    def candidate(self):
+        n = read_json(ROOT / "skills/knowledge-notes/fixtures/general.example.json")
+        n["note_id"] = "synthetic-visual-in-memory"
+        n["schema_version"] = "1.1.0"
+        n["distribution"] = {"public_web": "eligible", "notion": "eligible", "reason": None}
+        common = {"origin": "ai_analysis", "source_ids": []}
+        for layout, length in (("flow", 2), ("timeline", 3), ("rings", 3), ("hub", 5)):
+            n["sections"][1]["blocks"].append({**common, "type":"diagram", "title":"關聯測試 " + layout,
+                "description":"條件說明", "layout":layout, "nodes":[{"label":"節點 " + str(i),"detail":"可搜尋文字 <script>"} for i in range(length)]})
+        n["sections"][2]["blocks"].append({**common,"type":"reflection_prompts","title":"思考問題","prompts":["如何檢核？", "還有哪些可能性？"]})
+        return n
+
+    def test_visual_compatibility_and_escaping(self):
+        from scripts.knowledge_notes import render_archive
+        from scripts.knowledge_notes_notion import prepare
+        n = self.candidate()
+        self.assertEqual(validate(n, public=True), [])
+        html = render_note(n)
+        for cls in ("nv-flow", "nv-timeline", "nv-rings", "nv-hub", "nv-reflection"):
+            self.assertIn(cls, html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn("<script>", html)
+        self.assertIn("可搜尋文字", render_archive([n]))
+        self.assertIn("如何檢核", render_archive([n]))
+        self.assertIn('href="_visual-preview/"', render_archive([n], preview_available=True))
+        self.assertNotIn('href="_visual-preview/"', render_archive([n]))
+        notion = prepare(n)["content"]
+        for value in ("關聯測試 flow", "時間軸", "由內至外", "核心概念及關聯", "如何檢核？", "回答不儲存或同步"):
+            self.assertIn(value, notion)
+        n["schema_version"] = "1.0.0"
+        self.assertTrue(validate(n, public=True))
+
+    def test_invalid_visual_data(self):
+        edits = [
+            lambda n: n["sections"][1]["blocks"][-1].update(layout="script"),
+            lambda n: n["sections"][1]["blocks"][-2]["nodes"].pop(),
+            lambda n: n["sections"][1]["blocks"][-1]["nodes"][0].update(html="<script>"),
+            lambda n: n["sections"][1]["blocks"][-1].update(source_ids=["missing"]),
+            lambda n: n["sections"][2]["blocks"][-1].update(prompts=["same","same"]),
+            lambda n: n["sections"][2]["blocks"][-1].update(answer="private"),
+            lambda n: n["sections"][1]["blocks"][-1]["nodes"][0].update(label="x"*41),
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit):
+                n=self.candidate()
+                edit(n)
+                self.assertTrue(validate(n, public=True))
+
+    def test_demo_is_a_visualization_of_public_source_only(self):
+        from scripts.knowledge_notes import make_visual_preview
+        config=read_json(ROOT / "site/notes-visual-demo.json")
+        original=read_json(ROOT / "knowledge-notes" / config["source_note_id"] / "v1.json")
+        snapshot=copy.deepcopy(original)
+        n=make_visual_preview([original],config)
+        self.assertIsNotNone(n)
+        self.assertEqual(original,snapshot)
+        self.assertEqual(n["sources"],original["sources"])
+        self.assertEqual(n["note_id"],original["note_id"])
+        self.assertIn("原筆記未更動", render_note(n,preview=True))
+        self.assertIsNone(make_visual_preview([],config))
+        newer=copy.deepcopy(original); newer["revision"]=2
+        self.assertIsNone(make_visual_preview([newer],config))
+
+
 if __name__ == "__main__":
     unittest.main()

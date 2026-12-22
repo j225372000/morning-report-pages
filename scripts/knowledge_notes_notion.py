@@ -52,6 +52,18 @@ def render_block(b):
             values.append(b["translation"])
         values.append(b["attribution"] + ("｜" + b["locator"] if b["locator"] else ""))
         body = "\n".join("> " + inline(v).replace("\n", "\n> ") for v in values)
+    elif kind == "diagram":
+        # Preserve node order, content and relation; Notion gets native lists
+        # rather than a screenshot of the graphical website.
+        names = {"flow": "流程", "timeline": "時間軸", "rings": "由內至外", "hub": "核心概念及關聯"}
+        marker = "1. " if b["layout"] != "hub" else "- "
+        values = []
+        for i, node in enumerate(b["nodes"]):
+            prefix = "核心：" if b["layout"] == "hub" and i == 0 else ""
+            values.append(marker + inline(prefix + node["label"] + "：" + node["detail"]))
+        body = "**" + inline(b["title"] + "（" + names[b["layout"]] + "）") + "**\n\n" + "\n".join(values) + "\n\n" + inline(b["description"])
+    elif kind == "reflection_prompts":
+        body = "**" + inline(b["title"]) + "**\n\n" + "\n".join("- " + inline(q) for q in b["prompts"]) + "\n\n" + inline("網站可填寫及複製；回答不儲存或同步。")
     elif kind == "link":
         body = link(b["label"], b["url"])
     else:

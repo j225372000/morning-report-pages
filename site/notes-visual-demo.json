@@ -1,0 +1,366 @@
+{
+  "source_note_id": "2026-12-20-nonattachment-emotional-agency",
+  "source_revision": 1,
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、快速掌握",
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "核心洞見"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1"
+          ],
+          "text": "放下的不是努力，而是對結果的執著。保有內在自主權，是把外在結果與自己的價值分開。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "內容概覽"
+        },
+        {
+          "from": [
+            "summary",
+            0
+          ]
+        },
+        {
+          "from": [
+            "summary",
+            1
+          ]
+        },
+        {
+          "from": [
+            "summary",
+            2
+          ]
+        },
+        {
+          "from": [
+            "summary",
+            3
+          ]
+        },
+        {
+          "from": [
+            "summary",
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、深入理解",
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識解析"
+        },
+        {
+          "type": "diagram",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "title": "執著如何增加心理負擔？",
+          "description": "這是根據貼文及認知重評概念整理的示意模型，不是所有痛苦的必然成因。",
+          "layout": "flow",
+          "nodes": [
+            {
+              "label": "外在事件",
+              "detail": "他人評價、工作挫折、關係變化"
+            },
+            {
+              "label": "主觀詮釋",
+              "detail": "我被否定了、我不夠好"
+            },
+            {
+              "label": "形成執著",
+              "detail": "認定事情必須符合期待"
+            },
+            {
+              "label": "反覆思考",
+              "detail": "試圖控制已發生或不可控的事"
+            },
+            {
+              "label": "心理負擔",
+              "detail": "注意力與行動可能受到限制"
+            }
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            0
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            1
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            2
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            3
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            4
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            5
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            6
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            7
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            8
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            9
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "延伸分析"
+        },
+        {
+          "from": [
+            "key_insights",
+            12
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            13
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            14
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、知識轉化",
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識應用"
+        },
+        {
+          "type": "diagram",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1"
+          ],
+          "title": "把注意力放在自己能採取的行動",
+          "description": "圈層為概念示意；內、中、外三圈代表不同程度的可控制性，不表示量化比例。",
+          "layout": "rings",
+          "nodes": [
+            {
+              "label": "可以控制",
+              "detail": "自己的準備、態度、行動與持續學習"
+            },
+            {
+              "label": "可以影響",
+              "detail": "透過溝通、合作和改善來增加達成目標的機會"
+            },
+            {
+              "label": "無法完全控制",
+              "detail": "他人的評價、期待與最終結果"
+            }
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            10
+          ]
+        },
+        {
+          "from": [
+            "key_insights",
+            11
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            0
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            1
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            2
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            3
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            4
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            5
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            6
+          ]
+        },
+        {
+          "from": [
+            "reflection",
+            7
+          ]
+        },
+        {
+          "type": "reflection_prompts",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "title": "自我反思練習",
+          "prompts": [
+            "發生了什麼事？",
+            "我是否正在執著某個特定結果？",
+            "哪些事情是我可以掌握的？",
+            "接下來最有價值的行動是什麼？"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識連結"
+        },
+        {
+          "type": "diagram",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "title": "從不同觀點理解內在自主權",
+          "description": "不同理論可提供互補的理解角度，不代表彼此具有相同的科學證據。",
+          "layout": "hub",
+          "nodes": [
+            {
+              "label": "內在自主權",
+              "detail": "選擇如何回應"
+            },
+            {
+              "label": "佛學哲思",
+              "detail": "不執著於事物或結果"
+            },
+            {
+              "label": "認知心理學",
+              "detail": "認知重評：重新理解事件"
+            },
+            {
+              "label": "斯多葛哲學",
+              "detail": "區別可控制與不可控制的事"
+            },
+            {
+              "label": "正念",
+              "detail": "覺察當下，不急於評判"
+            }
+          ]
+        },
+        {
+          "type": "link",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "label": "相關筆記：掌控與放手的平衡：重塑大腦、找回心流與創造力",
+          "url": "https://j225372000.github.io/morning-report-pages/knowledge-notes/2026-12-20-youtube-b2sisncgfi0/"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "兩篇筆記皆關注掌控與放手，但哲學觀點與神經科學演講中的機制說明不應視為相同證據。"
+        }
+      ]
+    }
+  ]
+}

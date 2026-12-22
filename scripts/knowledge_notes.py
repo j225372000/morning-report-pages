@@ -1,4 +1,5 @@
 """Validate canonical notes and build only public, approved note pages."""
+from copy import deepcopy
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -62,8 +63,14 @@ def validate(note, public=False):
     for s in note["sources"]:
         if s["url"] is not None and not safe_url(s["url"]):
             issues.append("unsafe source URL: " + s["id"])
-    if timestamp(note["updated_at"]) < timestamp(note["created_at"]):
-        issues.append("updated_at precedes created_at")
+    try:
+        updated, created = timestamp(note["updated_at"]), timestamp(note["created_at"])
+        if updated.tzinfo is None or created.tzinfo is None:
+            issues.append("date-time must include timezone")
+        elif updated < created:
+            issues.append("updated_at precedes created_at")
+    except (ValueError, TypeError):
+        issues.append("invalid created_at or updated_at date-time")
     for section in note["sections"]:
         for b in section["blocks"]:
             ids = set(b["source_ids"])
@@ -131,6 +138,50 @@ def text(value):
     return e(value).replace("\n", "<br>")
 
 
+def render_diagram(b):
+    """Render only fixed layouts and escaped labels; the data cannot supply markup."""
+    nodes = b["nodes"]
+    title = text(b["title"])
+    desc = text(b["description"])
+    layout = b["layout"]
+    def node_card(item):
+        return '<strong>' + text(item["label"]) + '</strong><span>' + text(item["detail"]) + '</span>'
+    if layout in ("flow", "timeline"):
+        body = '<ol class="nv-steps nv-' + layout + '">' + "".join(
+            '<li class="nv-step">' + node_card(n) + '</li>' for n in nodes) + '</ol>'
+    elif layout == "rings":
+        # The input is ordered inner to outer. Numbered rings and a visible
+        # legend retain legibility without relying on color or tiny labels.
+        body = ('<div class="nv-rings-layout"><div class="nv-rings" aria-hidden="true">'
+                '<div class="nv-ring nv-ring-out"><span>3</span></div>'
+                '<div class="nv-ring nv-ring-mid"><span>2</span></div>'
+                '<div class="nv-ring nv-ring-in"><span>1</span></div></div>'
+                '<ol class="nv-ring-legend">' + "".join(
+                    '<li>' + node_card(n) + '</li>' for n in nodes) + '</ol></div>')
+    elif layout == "hub":
+        # Center is node 0; remaining nodes are related concepts, not inferred edges.
+        positions = [(17,17), (83,17), (17,83), (83,83), (50,17), (50,83)]
+        lines = "".join(f'<line x1="50" y1="50" x2="{x}" y2="{y}"/>' for x,y in positions[:len(nodes)-1])
+        body = ('<div class="nv-hub"><svg class="nv-hub-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+                lines + '</svg><div class="nv-hub-center">' + node_card(nodes[0]) + '</div>')
+        body += '<ul class="nv-hub-spokes">' + "".join('<li>' + node_card(n) + '</li>' for n in nodes[1:]) + '</ul></div>'
+    else:
+        raise ValueError("Unsupported diagram layout")
+    return '<figure class="nv-diagram"><figcaption><strong>' + title + '</strong></figcaption>' + body + '<p class="nv-description">' + desc + '</p></figure>'
+
+
+def render_reflection(b):
+    fields = "".join('<label class="nv-question"><span>' + text(question) +
+                     '</span><textarea rows="3" maxlength="4000" autocomplete="off" spellcheck="true" aria-label="' +
+                     e(question) + '" placeholder="記錄自己的想法"></textarea></label>' for question in b["prompts"])
+    return ('<div class="nv-reflection" data-reflection><h4>' + text(b["title"]) + '</h4>'
+            '<p class="nv-description">僅在目前頁面處理，不會上傳、儲存或同步。離開頁面前可複製紀錄。</p>'
+            + fields + '<button type="button" class="nv-copy" data-copy hidden>複製反思紀錄</button>'
+            '<p class="nv-feedback" role="status" aria-live="polite"></p>'
+            '<textarea class="nv-copy-fallback" aria-label="手動複製完整紀錄" rows="6" readonly hidden></textarea>'
+            '<noscript><p>未啟用 JavaScript，仍可填寫與手動選取文字。</p></noscript></div>')
+
+
 def render_block(b):
     kind = b["type"]
     if kind == "paragraph":
@@ -149,6 +200,10 @@ def render_block(b):
         if b["translation"]:
             body += "<p>" + text(b["translation"]) + "</p>"
         body += "<footer>" + text(b["attribution"]) + ("｜" + text(b["locator"]) if b["locator"] else "") + "</footer></blockquote>"
+    elif kind == "diagram":
+        body = render_diagram(b)
+    elif kind == "reflection_prompts":
+        body = render_reflection(b)
     elif kind == "link":
         if not safe_url(b["url"]):
             raise ValueError("Unsafe link")
@@ -159,11 +214,15 @@ def render_block(b):
     return '<div class="note-block">' + body + '<small class="status">' + ORIGINS[b["origin"]] + ("｜" + refs if refs else "") + "</small></div>"
 
 
-def render_note(n):
+def render_note(n, preview=False):
     body = '<p><a href="../">返回知識筆記</a></p><p class="status">' + e(MODES[n["mode"]]) + "｜版本 " + e(n["revision"]) + "｜" + e(n["updated_at"]) + "</p>"
+    if preview:
+        body += '<aside class="nv-preview"><strong>圖形化展示</strong><p>以已公開的正式筆記為基礎展示新版呈現方式；這不是正式新版本，原筆記未更動。</p><a href="../' + e(n["note_id"]) + '/">查看原正式筆記</a></aside>'
     body += "<h2>摘要</h2><p>" + text(n["abstract"]) + "</p>"
     if n["tags"]:
         body += "<p>標籤：" + "、".join(map(e, n["tags"])) + "</p>"
+    body += '<nav class="nv-toc" aria-label="筆記章節">' + "".join(
+        '<a href="#section-' + e(section["id"]) + '">' + text(section["title"]) + '</a>' for section in n["sections"]) + '</nav>'
     for s in n["sections"]:
         body += '<section id="section-' + e(s["id"]) + '"><h2>' + text(s["title"]) + "</h2>"
         if s["status"] == "complete":
@@ -200,6 +259,12 @@ def archive_entry(n):
                 values.extend(b.get(key, []))
             for row in b.get("rows", []):
                 values.extend(row)
+            if b["type"] == "diagram":
+                values.extend([b["title"], b["description"]])
+                for node in b["nodes"]:
+                    values.extend([node["label"], node["detail"]])
+            if b["type"] == "reflection_prompts":
+                values.extend([b["title"], *b["prompts"]])
     for s in n["sources"]:
         values.extend(s[k] for k in ("title", "author", "url", "locator") if s[k])
     attrs = {"data-note-id": n["note_id"], "data-mode": n["mode"],
@@ -220,7 +285,7 @@ def archive_entry(n):
     )
 
 
-def render_archive(notes):
+def render_archive(notes, preview_available=False):
     modes = '<option value="">全部分類</option>' + "".join(
         '<option value="' + e(k) + '">' + e(v) + '</option>' for k, v in MODES.items())
     tags = '<option value="">全部標籤</option>' + "".join(
@@ -229,6 +294,8 @@ def render_archive(notes):
     entries = "".join(archive_entry(n) for n in notes)
     return (
         '<p class="notes-intro">累積研究成果，從全文、分類與標籤快速查找。</p>'
+        + ('<p><a class="nv-demo-link" href="_visual-preview/">查看圖形化展示：定心哲學</a></p>' if preview_available else '')
+        +
         '<form id="notes-filters" class="notes-filters" hidden>'
         '<div class="notes-search"><label for="notes-query">全文搜尋</label>'
         '<input id="notes-query" type="search" placeholder="標題、內文、專有名詞…" autocomplete="off"></div>'
@@ -245,12 +312,42 @@ def render_archive(notes):
     )
 
 
+def make_visual_preview(notes, config):
+    """Assemble a non-canonical demonstration from an eligible published note."""
+    original = next((n for n in notes if n["note_id"] == config["source_note_id"]
+                     and n["revision"] == config["source_revision"]), None)
+    if original is None:
+        return None
+    result = deepcopy(original)
+    result["schema_version"] = "1.1.0"
+    previous = {s["id"]: s["blocks"] for s in original["sections"]}
+    by_id = {s["id"]: s for s in result["sections"]}
+    for item in config["sections"]:
+        section = by_id[item["id"]]
+        section["title"] = item["title"]
+        blocks = []
+        for entry in item["blocks"]:
+            if "from" in entry:
+                sid, index = entry["from"]
+                block = deepcopy(previous[sid][index])
+                if block["type"] == "heading":
+                    block["level"] = 2
+                blocks.append(block)
+            else:
+                blocks.append(deepcopy(entry))
+        section["blocks"] = blocks
+    errors = validate(result, public=True)
+    if errors:
+        raise ValueError("Invalid visual demonstration: " + "; ".join(errors))
+    return result
+
+
 def build_notes(root, output, render_page, render_tabs):
     notes, rejected = load_notes(root / "knowledge-notes")
     for failure in rejected:
         # Avoid GitHub workflow command injection and leaking raw note contents into logs.
         print("Knowledge note rejected: " + failure.split(": ", 1)[0].replace("\n", " "), file=sys.stderr)
-    template = (root / "site/fomc.html").read_text(encoding="utf-8")
+    template = (root / "site/notes-reader.html").read_text(encoding="utf-8")
     destination = output / "knowledge-notes"
     destination.mkdir(parents=True, exist_ok=True)
     for n in notes:
@@ -259,11 +356,20 @@ def build_notes(root, output, render_page, render_tabs):
         (note_dir / "index.html").write_text(render_page(template, {
             "TITLE": e(n["title"]), "PREFIX": "../../", "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(n)
         }), encoding="utf-8")
+    preview_config = root / "site/notes-visual-demo.json"
+    preview = make_visual_preview(notes, read_json(preview_config)) if preview_config.is_file() else None
+    if preview is not None:
+        preview_dir = destination / "_visual-preview"
+        preview_dir.mkdir(exist_ok=True)
+        (preview_dir / "index.html").write_text(render_page(template, {
+            "TITLE": e(preview["title"] + "｜圖形化展示"), "PREFIX": "../../",
+            "TABS": render_tabs("../../", "NOTES"), "REPORT": render_note(preview, preview=True)
+        }), encoding="utf-8")
     archive_template = (root / "site/knowledge-notes.html").read_text(encoding="utf-8")
-    for asset in ("notes.css", "notes.js"):
+    for asset in ("notes.css", "notes.js", "notes-reader.css", "notes-reader.js"):
         (destination / asset).write_bytes((root / "site" / asset).read_bytes())
     (destination / "index.html").write_text(render_page(archive_template, {
-        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": render_archive(notes)
+        "TITLE": "知識筆記", "PREFIX": "../", "TABS": render_tabs("../", "NOTES"), "REPORT": render_archive(notes, preview_available=preview is not None)
     }), encoding="utf-8")
 
 

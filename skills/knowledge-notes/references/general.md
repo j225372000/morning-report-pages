@@ -19,7 +19,7 @@
 
 ## 1. 固定閱讀層次：三區六項
 
-保留 JSON Schema v1.0.0 固定的三個 section ID、順序、status/reason/blocks 語意及所有既有欄位。不得新增第 4–6 個 section ID，也不得新增 schema 不支援的 block type。以下六項以 section 內 level=1 的 heading block 呈現，標題固定；其他子標題依需要使用 level=2 或 3。摘要 abstract 仍供索引及快速閱讀，避免冗長重複。
+保留 JSON Schema v1.0.0／v1.1.0 固定的三個 section ID、順序、status/reason/blocks 語意及所有既有欄位。不得新增第 4–6 個 section ID，也不得新增 schema 不支援的 block type。以下六項以 section 內 level=1 的 heading block 呈現，標題固定；其他子標題依需要使用 level=2 或 3。摘要 abstract 仍供索引及快速閱讀，避免冗長重複。
 
 | section ID | 讀者可見區塊標題 | 內部閱讀層次 |
 |---|---|---|
@@ -54,8 +54,9 @@
 ## 3. 呈現與查核規則
 
 - 先判斷內容的關係（比較、因果、先後、組成、步驟或條件），再選用真正有助理解的呈現。比例與數據必須可追溯且同一比較基準，不為了視覺化而杜撰數字。單純概念可直接用文字或條列；不強制每一篇都有表格。
-- 目前共用主稿支援 paragraph、heading、list、table、quote、sequence、link；以這些結構表達模型、流程、時間軸及比較，讓網站與 Notion 從同一稿件原生轉換。對話可另用圖示輔助，但不將對話專有元件、SVG、HTML、圖像連結或未支援的 chart/diagram block 塞入正式 JSON。正式網站真正的圖形化渲染仍需另經授權的開發及測試，不宣稱現行轉換器已具備。
+- 主稿支援 paragraph、heading、list、table、quote、sequence、link。一般知識模式可在確有助益時使用 v1.1.0 新增的 diagram（流程、時間軸、圈層、中心知識關聯）與 reflection_prompts（反思問題），具體欄位及限制依 output-schema.json、output-contract.md。沒有使用新 block 的稿件仍可用 v1.0.0；其他模式仍為 v1.0.0。以結構化文字資料呈現，不塞入自訂 SVG、HTML、JS、外部圖片、未支援的圖表或前端程式碼。網站使用固定版型繪製圖示與反思欄；Notion 轉為同序原生文字及條列，保留所有標題、節點、說明、問題及來源，不宣稱 Notion 具備相同互動性。
 - 依來源完整程度及主題複雜度調整深度；核心洞見與摘要不是同一句文字重複排列，應由短到深。資料完整性、引文、來源、限制及 origin/source_ids 均沿用上位規則；不得將推論冒稱來源事實。
 - 僅當確有可區分的內容才新增 AI 延伸分析，保留相關反證與不確定性。不將哲學比喻、來賓經驗或科學猜想當作已證明的普遍規律。
+- 視覺資料規則：diagram 的 layout 只能是 flow（節點有先後／論證順序）、timeline（依時間順序，標籤含可查核時間）、rings（內到外三個層次，非數量比例）、hub（第一節點為核心，其他節點為相關概念，不暗示因果）；每個節點含 label 與 detail，description 註明關係及必要限制。反思問題僅依主題適用時新增 reflection_prompts；不預填個人資料或要求提供機敏內容。網站上的回答僅存在目前瀏覽器頁面，可複製，不儲存、不上傳、不寫入 Notion 或 GitHub。真正的全庫知識網絡尚未建立；hub 僅是單篇概念圖。
 - 單篇正式主稿的 source IDs、origin、表格欄列、段落層級及六項順序均須檢核。實際執行既有驗證器及 Notion 轉換器後，仍遵守原發布授權與雙端回讀規則。
 - 正式升級後的新稿採上述架構；既有筆記、穩定 ID、revision、GitHub 舊版及 Notion 頁面不得自動重編、遷移或覆寫，除非使用者另行指定。測試副本不得提交至正式筆記路徑或寫入 Notion。

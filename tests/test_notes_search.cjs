@@ -19,3 +19,9 @@ test("three date orders and deterministic ties",()=>{
   assert.deepEqual([a,b].sort((x,y)=>compare(x,y,"updated-desc")).map(x=>x.id),["a","b"]);
   assert.equal(compare(a,{...a,id:"b"},"updated-desc"),-1);
 });
+
+test("reflection copy is plain text and retains question order", () => {
+    const {composeReflection} = require("../site/notes-reader.js");
+    assert.equal(composeReflection(["問題一","問題二"],["答案一 <script>", " 答案二 "]), "問題一\n答案一 <script>\n\n問題二\n答案二");
+    assert.equal(composeReflection(["問題"],[]), "問題\n");
+});
