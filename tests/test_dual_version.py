@@ -66,5 +66,69 @@ class DualVersionTests(unittest.TestCase):
         self.assertEqual(self.render(), "")
 
 
+    def version3(self):
+        payload = copy.deepcopy(self.payload)
+        payload["schema_version"] = 3
+        payload["articles"]["N01"]["omitted_numbers"] = []
+        return payload
+
+    def test_v3_all_numbers_retained(self):
+        self.assertIn("潤飾版", self.render(self.version3()))
+
+    def test_v3_explicit_optional_omission_keeps_full_checked(self):
+        payload = self.version3()
+        article = payload["articles"]["N01"]
+        article["body"] = ("政策利率目前為2.00%。\\n\\n"
+                           "惟景氣壓力仍在，詳見[內文連結](https://example.com/example)。")
+        article["omitted_numbers"] = ["1.75"]
+        html = self.render(payload)
+        self.assertIn("政策利率目前為2.00%", html)
+        self.assertIn("政策利率為2.00%，前值1.75%", html)
+        self.assertIn("查核版", html)
+        self.assertEqual(html.count("https://example.com/news"), 1)
+
+    def test_v3_missing_omission_fails(self):
+        payload = self.version3()
+        payload["articles"]["N01"]["body"] = payload["articles"]["N01"]["body"].replace("由1.75%調整至", "維持")
+        self.assertEqual(self.render(payload), "")
+
+    def test_v3_cannot_invent_number_with_omission(self):
+        payload = self.version3()
+        article = payload["articles"]["N01"]
+        article["body"] = article["body"].replace("1.75%", "1.50%")
+        article["omitted_numbers"] = ["1.75"]
+        self.assertEqual(self.render(payload), "")
+
+    def test_v3_duplicate_omission_or_numeric_type_fails(self):
+        for omissions in (["1.75", "1.75"], [1.75], ["1.75%"], ["bogus"], "1.75"):
+            payload = self.version3()
+            article = payload["articles"]["N01"]
+            article["body"] = article["body"].replace("由1.75%調整至", "維持")
+            article["omitted_numbers"] = omissions
+            self.assertEqual(self.render(payload), "")
+
+    def test_v3_link_and_identical_rejections_remain(self):
+        payload = self.version3()
+        article = payload["articles"]["N01"]
+        article["body"] = article["body"].replace("https://example.com/example", "https://example.com/other")
+        self.assertEqual(self.render(payload), "")
+        payload = self.version3()
+        payload["articles"]["N01"]["body"] = payload["articles"]["N01"]["checked_body"]
+        self.assertEqual(self.render(payload), "")
+
+    def test_v3_unknown_version_or_missing_field_fails(self):
+        payload = self.version3()
+        del payload["articles"]["N01"]["omitted_numbers"]
+        self.assertEqual(self.render(payload), "")
+        payload = self.version3()
+        payload["schema_version"] = 4
+        self.assertEqual(self.render(payload), "")
+
+    def test_v2_still_rejects_numeric_omission(self):
+        payload = copy.deepcopy(self.payload)
+        payload["articles"]["N01"]["body"] = payload["articles"]["N01"]["body"].replace("由1.75%調整至", "維持")
+        self.assertEqual(self.render(payload), "")
+
+
 if __name__ == "__main__":
     unittest.main()

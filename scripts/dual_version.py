@@ -4,8 +4,11 @@ import re
 
 
 def polished_news_v2(news, payload, markdown):
-    """Render a separately written article, only against its exact checked source."""
-    if set(payload) != {"schema_version", "articles"} or payload["schema_version"] != 2:
+    """Render schema 2 (exact numbers) or schema 3 (explicit, verified omissions)."""
+    if not isinstance(payload, dict) or set(payload) != {"schema_version", "articles"}:
+        return ""
+    version = payload["schema_version"]
+    if type(version) is not int or version not in (2, 3):
         return ""
     articles = payload["articles"]
     if not isinstance(articles, dict):
@@ -47,7 +50,8 @@ def polished_news_v2(news, payload, markdown):
         return ""
 
     def digits(value):
-        return Counter(re.findall(r"[0-9][0-9,.]*", value))
+        pattern = r"[0-9][0-9,.]*" if version == 2 else r"[0-9]+(?:[,.][0-9]+)*"
+        return Counter(re.findall(pattern, value))
 
     def normalized(value):
         return re.sub(r"[\W_]+", "", value)
@@ -64,7 +68,8 @@ def polished_news_v2(news, payload, markdown):
     for group in groups:
         article = articles[group["id"]]
         required = {"checked_title", "checked_body", "title", "body"}
-        if not isinstance(article, dict) or set(article) != required:
+        keys = required | ({"omitted_numbers"} if version == 3 else set())
+        if not isinstance(article, dict) or set(article) != keys:
             return ""
         if not all(isinstance(article[key], str) and article[key].strip() for key in required):
             return ""
@@ -84,8 +89,23 @@ def polished_news_v2(news, payload, markdown):
         types = [part.type for part in parsed]
         if types not in [["paragraph_open", "inline", "paragraph_close"] * n for n in (1, 2, 3)]:
             return ""
-        if digits(original) != digits(revised) or links(tokens[first:last]) != links(parsed):
+        before, after = digits(original), digits(revised)
+        if links(tokens[first:last]) != links(parsed):
             return ""
+        if version == 2:
+            if before != after:
+                return ""
+        else:
+            omitted = article["omitted_numbers"]
+            if not isinstance(omitted, list) or not all(
+                isinstance(item, str) and re.fullmatch(r"[0-9]+(?:[,.][0-9]+)*", item)
+                for item in omitted
+            ):
+                return ""
+            # Required exact accounting: no introduced, altered or silently omitted numeric token.
+            # The editorial QA must separately verify meaning, units, comparisons and necessity.
+            if after + Counter(omitted) != before:
+                return ""
         if digits(title) - digits(group["heading"][4:] + " " + original):
             return ""
         # Source lines and every other section stay exactly as in the checked Markdown.
