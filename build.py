@@ -10,6 +10,7 @@ import sys
 
 from markdown_it import MarkdownIt
 from scripts.knowledge_notes import build_notes
+from scripts.dual_version import polished_news_v2
 
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1])
@@ -64,6 +65,8 @@ def polished_news(news, path):
         return ""
     if not isinstance(edits, dict):
         return ""
+    if "schema_version" in edits:
+        return polished_news_v2(news, edits, markdown)
 
     lines = news.splitlines(keepends=True)
     env = {}
