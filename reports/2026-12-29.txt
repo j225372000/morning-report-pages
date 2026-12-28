@@ -1,0 +1,55 @@
+# 2026-12-29 國際金融早報｜晚間正式稿
+
+## 國際重大新聞
+
+### N01｜美國對中晶片出口管制法案預計元旦成為法律
+
+美聯社報導，美國國會通過的晶片出口管制法案預計於2027年1月1日成為法律。川普表示將讓法案生效，但不會簽署。法案要求加強追蹤輸往海外的先進晶片，並擴大對中國取得晶片製造設備與服務的限制。部分第三國企業若要為已售往中國的設備提供服務，可能須先取得美方許可。美聯社指出，法案要求盟友在150天內配合管制，荷蘭設備商ASML在中國的浸潤式微影設備銷售與維修可能受影響。歐盟已表達遺憾，中國外交部重申將採取反制措施，具體內容尚未公布。
+
+來源：[美聯社](https://apnews.com/article/trump-china-chips-ai-controls-46ae492ad0c609810f270a41f8b913cd)（12月28日18:28）、[Reuters](https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/)。
+
+### N02｜美國對古巴發動空襲，油價短暫上揚
+
+美國總統川普12月28日宣布美軍對古巴發動空襲，古巴政府譴責行動違反國際法。美國聯邦航空總署因軍事活動風險，暫時禁止美國航空公司飛越古巴空域。美聯社指出，美國此前已擴大對古巴能源、金融及製造業的制裁，並實施石油封鎖，古巴原有的供電困難因此加劇。Reuters報導，消息傳出後，布蘭特與西德州原油期貨一度較前一交易日收盤高約1美元，隨後回吐漲幅。該報導引述分析師認為，古巴為石油淨進口國，這次行動增加地緣政治風險溢酬，但對整體石油供給的直接影響有限。
+
+來源：[美聯社全文（ABC News刊載）](https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917)（12月28日15:32）、[Reuters油市報導](https://www.reuters.com/business/energy/oil-falls-us-push-direct-talks-with-iran-reduces-middle-east-tensions-2026-12-28/)。
+
+### N03｜伊朗要求解除制裁與封鎖，美伊直接談判仍有分歧
+
+伊朗外交部發言人巴加埃12月28日表示，美方提出直接談判，但排除討論制裁與海上封鎖。伊朗則要求先解除制裁、結束封鎖及各方戰事，才會啟動談判。白宮及相關部門未立即回應Reuters詢問。伊朗國營電視台引述安全官員稱，德黑蘭提出7項條件，還包括解凍伊朗資產。該官員並稱，條件獲滿足後才會展開談判並重開荷姆茲海峽。Reuters指出，美方海上封鎖已大幅限制伊朗石油出口，美伊在核計畫及安全保證上也仍有分歧。
+
+來源：[Reuters](https://www.reuters.com/world/middle-east/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended-2026-12-28/)（12月28日18:20）。
+
+### N04｜歐盟禁令將生效，俄羅斯稱液化天然氣將轉售他國
+
+俄羅斯副總理諾瓦克12月28日表示，歐盟自1月1日起開始執行俄羅斯天然氣進口禁令，俄方已安排自2027年起把原供歐洲的液化天然氣轉售其他國家。他估計，歐盟每年將少進口250億至300億立方公尺俄羅斯液化天然氣。Reuters指出，歐盟本週完成俄羅斯液化天然氣的退場安排，俄羅斯管線天然氣預定於2027年9月底停止進口。依Reuters估算，俄羅斯占歐洲天然氣進口總量的比重將由今年13%降至約6%，低於2022年前的逾40%。俄羅斯業者Novatek已公布與土耳其、中國及越南買家的供應安排。
+
+來源：[Reuters](https://www.reuters.com/business/energy/russia-redirect-lng-supplies-away-europe-eu-ban-looms-2026-12-28/)（12月28日17:13）。
+
+### N05｜南韓公平會重申對外企一體執法，回應美方疑慮
+
+南韓公平交易委員會委員長朱秉基12月28日說明，公平會高階官員隨貿易部長赴華府，是為向美方說明公平會依違法情節執法，適用標準不因企業國籍而異。他表示，美方迄未對提高罰款及引入結構性補救措施的立法提案提出異議。公平會認為現行電子商務法的罰款上限與違法所得規模不相稱。美國眾議院一個委員會曾指控南韓對Coupang等美國企業差別執法。南韓資料保護主管機關6月因隱私違規對Coupang處以6,247億韓元罰款，相關事件涉及逾3,700萬名用戶。
+
+來源：[韓聯社](https://en.yna.co.kr/view/AEN20261228005800320?section=national/diplomacy)（12月28日14:00）。
+
+### N06｜馬來亞銀行新加坡網銀資安事件後，部分客戶轉赴分行
+
+馬來亞銀行新加坡業務12月24日發現異常活動後，暫停網頁版網銀服務。銀行表示，約1,160名客戶受影響，其中138名客戶發生未授權轉帳，合計22.7萬新加坡元，銀行將補償受影響款項。行動銀行、卡片及自動櫃員機等服務仍可使用。《海峽時報》12月28日走訪發現，有客戶改到分行查詢帳戶，其中一處分行公告等候時間最長達3小時。該報指出，另外兩處分行當日上午多維持正常營運。銀行仍在調查事件。
+
+來源：[海峽時報](https://www.straitstimes.com/business/concerned-customers-head-to-maybank-branches-to-check-on-accounts-following-cyberattack)（12月28日13:41，19:53更新）、[馬來亞銀行公告](https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page)、[Reuters](https://www.reuters.com/world/asia-pacific/singapore-cyber-breach-led-to-unauthorised-transfers-says-malayan-banking-2026-12-28/)。
+
+## 第一級經濟數據與央行事件
+
+截至本次截稿，在已核對的當期行事曆中未辨識出符合第一級門檻的發布批次。美國人口普查局列12月28日21:30發布11月商品貿易與庫存先行指標，依分級屬貿易與庫存資料，列入追蹤。
+
+來源：[美國人口普查局發布日曆](https://www.census.gov/economic-indicators/calendar-listview-2026.html)、[美國經濟分析局發布日曆](https://www.bea.gov/news/schedule)、[美國勞工統計局12月發布日曆](https://www.bls.gov/schedule/2026/12_sched.htm)。
+
+## 來源搜尋稽核
+
+採稿區間為台北時間2026年12月28日11:00至20:30。六則新聞依晶片管制、古巴局勢、美伊談判、歐洲天然氣供應、南韓監管及新加坡金融服務事件分列。
+
+| 來源 | 查核情形 | 採用 |
+|---|---|---|
+| 鉅亨網 | 直查頭條及美股分類，可見盤勢與個股稿，六則主來源採其他可核對發布時間的全文 | 0則 |
+| 官方機構 | 核對美國發布日曆及馬來亞銀行原公告 | 新加坡事件交叉查核、數據行程 |
+| 國外媒體 | 重開美聯社、Reuters、韓聯社與海峽時報全文 | 美聯社N01、N02，Reuters N03、N04，韓聯社N05，海峽時報N06 |
