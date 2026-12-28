@@ -1,6 +1,6 @@
 # 2026-12-29 國際金融早報｜清晨更新中
 
-待補項目為費城半導體收盤數值、美國10年期公債尾盤報導。
+待補項目為美國10年期公債尾盤報導。
 
 ## 隔夜檢查
 
@@ -70,7 +70,7 @@
 
 ### 美股與美元指數（S01／F01）
 
-晶片出口限制與美國空襲古巴壓抑風險偏好，美國12月28日三大股指收跌。道瓊下跌57.23點（0.11%），收50,481.92點；那斯達克下跌96.52點（0.38%），收25,090.63點。美元受避險需求及進一步緊縮的市場預期支撐，紐約尾盤美元指數上漲0.25%，報106.40。
+晶片出口限制與美國空襲古巴壓抑風險偏好，美國12月28日三大股指收跌。道瓊下跌57.23點（0.11%），收50,481.92點；那斯達克下跌96.52點（0.38%），收25,090.63點。費城半導體指數逆勢上漲0.84%，收9,825.0點。美元受避險需求及進一步緊縮的市場預期支撐，紐約尾盤美元指數上漲0.25%，報106.40。
 
 來源：[Reuters美股收盤報導](https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/)（頁面結構化更新時間為台北時間12月29日05:26:38）、[鉅亨網紐約匯市](https://news.cnyes.com/news/id/6706909)（台北時間12月29日05:30）、[美聯社美股盤後](https://apnews.com/article/stocks-markets-ai-trump-oil-a810c9f2147ee8a8e9b1cfc45771f3fe)。
 
@@ -93,18 +93,18 @@
 | 道瓊工業指數 | 50,481.92 | -57.23 | -0.11% | Reuters，12月28日現貨收盤 |
 | S&P 500 | 7,418.97 | -11.96 | -0.16% | Reuters，12月28日現貨收盤 |
 | 那斯達克綜合指數 | 25,090.63 | -96.52 | -0.38% | Reuters，12月28日現貨收盤 |
-| 費城半導體指數 | 待補 | 待補 | 待補 | 同日來源數值存在差異，尚未完成收盤口徑核對 |
+| 費城半導體指數 | 9,825.0 | +81.8 | +0.84% | Investing.com，12月28日現貨收盤，點數與漲跌幅採同頁收盤報價 |
 | 美元指數DXY | 106.40 | 不適用 | +0.25% | 鉅亨網正文紐約尾盤報價 |
 | 美國10年期公債殖利率 | 待補 | 待補 | 不適用 | 尾盤行情及直接原因尚待完整報導驗收 |
 
-鉅亨網匯市報導正文的紐約尾盤報價與文末約05:30即時報價採不同時點，本稿採正文106.40及上漲0.25%的同組數值。費半行情及美債仍待補，尚未據此判定四大股指共同方向或匯債共同驅動。
+鉅亨網匯市報導正文的紐約尾盤報價與文末約05:30即時報價採不同時點，本稿採正文106.40及上漲0.25%的同組數值。費半補查截至台北時間2026年12月29日06:13。Investing.com的12月28日歷史資料列與頁首已收盤報價一致，採該頁同組數字。Nasdaq指數頁所列水準及漲幅相近，但點數變動欄與前收不一致。美債尾盤報導仍待補。
 
 | 來源 | 本次直接查核 | 採用及限制 |
 |---|---|---|
 | 鉅亨網頭條、美股、外匯分類 | 已直查入口及分類，重開紐約匯市全文 | F01採用；美股分類當時可見早盤、盤中及個股稿，未見可驗收的整體收盤稿 |
 | Reuters與美聯社 | 已重開美股收盤全文及匯市報導 | S01採Reuters，AP交叉核對三大股指；Reuters更新時刻另核頁面結構化資料 |
 | Reuters轉載美債稿 | 已讀Mint所載全文 | 僅明示下午行情，尚不足以確認尾盤，未採為B01 |
-| Nasdaq指數頁與其他費半報價 | 已核對同日頁面 | 顯示值、漲跌及前收尚有差異，收盤數值待補 |
+| Nasdaq指數頁與Investing.com費半歷史資料 | 已核對12月28日交易日及收盤狀態 | 採Investing.com收盤同組報價，Nasdaq指數頁僅供水準及方向交叉比對 |
 | 官方發布日曆與紐約Fed日曆 | 已重開BLS、BEA、Census及紐約Fed日曆 | 已核對行程範圍未見隔夜新增第一級批次；第二級既有結果保留 |
 
-補查來源：[Reuters美股全文](https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/)、[AP美股全文](https://apnews.com/article/stocks-markets-ai-trump-oil-a810c9f2147ee8a8e9b1cfc45771f3fe)、[鉅亨網匯市全文](https://news.cnyes.com/news/id/6706909)、[Reuters美債稿（Mint轉載）](https://www.livemint.com/market/us-treasury-yields-rise-after-weak-auctions-revive-supply-worries-11798488358408.html)、[Nasdaq費半指數](https://indexes.nasdaq.com/index/Overview/SOX)、[紐約Fed經濟行事曆](https://www.newyorkfed.org/research/calendars/i-dec26)。
+補查來源：[Reuters美股全文](https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/)、[AP美股全文](https://apnews.com/article/stocks-markets-ai-trump-oil-a810c9f2147ee8a8e9b1cfc45771f3fe)、[鉅亨網匯市全文](https://news.cnyes.com/news/id/6706909)、[Reuters美債稿（Mint轉載）](https://www.livemint.com/market/us-treasury-yields-rise-after-weak-auctions-revive-supply-worries-11798488358408.html)、[Investing.com費半歷史資料](https://hk.investing.com/indices/phlx-semiconductor-historical-data)、[Nasdaq費半指數](https://indexes.nasdaq.com/index/Overview/SOX)、[紐約Fed經濟行事曆](https://www.newyorkfed.org/research/calendars/i-dec26)。
