@@ -1,6 +1,4 @@
-# 2026-12-30 國際金融早報｜清晨更新中
-
-待補：D01。
+# 2026-12-30 國際金融早報｜清晨正式稿
 
 ## 隔夜檢查
 
@@ -12,9 +10,15 @@
 
 已核對的[紐約聯邦準備銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)及[Scotiabank財經日曆](https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html)在本期晚間檢查區間內未顯示美國第一級發布批次。房價與地方景氣調查未列為第一級。
 
-D01｜俄羅斯12月製造業PMI：待查核。已有媒體報導，發布機構當期原文及發布時點尚待核對。[S&P Global PMI](https://www.spglobal.com/market-intelligence/en/solutions/products/pmi)
+### D01｜俄羅斯12月製造業PMI回升至51.9，出口訂單仍減少
 
-清晨另核對[紐約聯邦準備銀行日曆](https://www.newyorkfed.org/research/calendars/i-dec26)、[BLS發布日曆](https://www.bls.gov/schedule/2026/12_sched.htm)及前列交叉日曆，台北12月29日23:30至12月30日06:05未見美國第一級數據發布批次。D01原發布機構當期原文仍未取得，維持待查核，不填入未驗收結果。
+S&P Global於台北時間12月29日14:00公布，俄羅斯12月製造業採購經理人指數（PMI）經季節調整後由11月的48.9升至51.9，結束連續4個月的營運狀況下滑。11月前值維持48.9，本次發布未列前值修正，亦未取得可信的市場共識預期。
+
+新訂單與產出同步回升，兩者增速均為近兩年最快，就業微增，外銷訂單則持續減少，降幅略收窄。供應商交貨延誤加劇，投入成本漲幅仍降至2026年最低，出廠售價漲幅略為加快。調查於12月4日至17日進行，反映製造業受訪企業較上月的營運變化。
+
+來源：[S&P Global當期發布原文](https://www.pmi.spglobal.com/Public/Home/PressRelease/47453c746115406e8fe5990a9693b4cb)、[Reuters全文轉載](https://www.investing.com/news/economic-indicators/russias-manufacturing-grows-in-december-for-first-time-in-five-months--pmi-5105747)、[Investing.com發布日曆](https://www.investing.com/economic-calendar/pmi-manufaktur-markit-rusia-1630)。
+
+清晨另核對[紐約聯邦準備銀行日曆](https://www.newyorkfed.org/research/calendars/i-dec26)、[BLS發布日曆](https://www.bls.gov/schedule/2026/12_sched.htm)及前列交叉日曆，台北12月29日23:30至12月30日06:05未見美國第一級數據發布批次。
 
 ## 國際重大新聞
 
@@ -108,7 +112,7 @@ AI資安疑慮與借貸成本上升壓抑科技股，美股四大指數全數收
 | 來源 | 搜尋狀態 | 本期採用 | 採用及限制 |
 |---|---|---|---|
 | 鉅亨網 | 已直查頭條、國際政經與美股分類 | 1則（N05） | 採能源運輸報導，排除純盤勢及個股稿。 |
-| 官方機構 | 已重開財政部公告、核對美國發布日曆及PMI發布機構 | 1則（N01） | 財政部通知確認適用範圍與時程。俄羅斯PMI仍待核對發布機構當期原文。 |
+| 官方機構 | 已重開財政部公告、核對美國發布日曆及PMI發布機構 | 1則（N01） | 財政部通知確認適用範圍與時程。俄羅斯PMI的當期原文於清晨補查取得。 |
 | 國外媒體 | 已查Reuters、美聯社、韓聯社及PA通訊社 | 4則（N02、N03、N04、N06） | 採可讀全文。古巴事件以英方當日新表態為主，同事件的其他報導不另占一則。 |
 
 ### 清晨來源搜尋稽核
@@ -120,6 +124,6 @@ AI資安疑慮與借貸成本上升壓抑科技股，美股四大指數全數收
 | Reuters／Mint | 已讀同日股票與債市全文 | 股票核對收盤數字；Mint債市稿更新為台北03:03，屬盤中版本，不採為尾盤主稿。MarketScreener較晚Reuters債市版本受會員限制，未以摘要替代全文。 |
 | AP | 已讀收盤與古巴事件完整報導 | 核對前三大股指收盤點數及隔夜外交後續；不重複占用N編號。 |
 | 美國官方及交叉日曆 | 已讀紐約Fed、BLS、BEA發布日曆與Scotiabank日曆 | 目前未取得需要新增的美國隔夜第一級發布結果。 |
-| S&P Global PMI | 已重查官方入口及搜尋當期俄羅斯發布 | 當期原文與發布時點仍未取得；D01保留待查核。 |
+| S&P Global PMI／Reuters | 清晨補查已讀俄羅斯製造業PMI發布原文及完整媒體報導 | 核對D01發布時間、季調值、前值及主要分項。市場共識預期未取得。 |
 
-已刊N01至N06與獨立潤飾沿用同日GitHub驗收版本。本次部分舊新聞原來源連線未成功，未據此改寫或重新選題。清晨新交內容為隔夜檢查及S01／F01／B01；市場與數據分開驗收。尚缺D01，不標示清晨完整正式稿。
+已刊N01至N06與獨立潤飾沿用同日GitHub驗收版本。本次部分舊新聞原來源連線未成功，未據此改寫或重新選題。清晨更新納入隔夜檢查、S01／F01／B01及D01。
