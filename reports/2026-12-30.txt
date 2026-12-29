@@ -1,4 +1,20 @@
-# 2026-12-30 國際金融早報｜晚間正式稿
+# 2026-12-30 國際金融早報｜清晨更新中
+
+待補：D01。
+
+## 隔夜檢查
+
+本次檢查自台北時間2026年12月29日20:33至12月30日06:05，市場報導補查截止為06:05。美國與古巴代表於聯合國安理會緊急會議交鋒，安理會未採取行動；聯合國秘書長呼籲各方克制。此為原古巴事件的外交後續，六則已刊新聞及原編號均保留。
+
+來源：[AP完整報導](https://apnews.com/article/us-cuba-strikes-trump-weapons-criticism-6abbc8ff56392875063e3f21aeb073dd)（更新：台北時間12月30日04:40）。
+
+## 第一級經濟數據與央行事件
+
+已核對的[紐約聯邦準備銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)及[Scotiabank財經日曆](https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html)在本期晚間檢查區間內未顯示美國第一級發布批次。房價與地方景氣調查未列為第一級。
+
+D01｜俄羅斯12月製造業PMI：待查核。已有媒體報導，發布機構當期原文及發布時點尚待核對。[S&P Global PMI](https://www.spglobal.com/market-intelligence/en/solutions/products/pmi)
+
+清晨另核對[紐約聯邦準備銀行日曆](https://www.newyorkfed.org/research/calendars/i-dec26)、[BLS發布日曆](https://www.bls.gov/schedule/2026/12_sched.htm)及前列交叉日曆，台北12月29日23:30至12月30日06:05未見美國第一級數據發布批次。D01原發布機構當期原文仍未取得，維持待查核，不填入未驗收結果。
 
 ## 國際重大新聞
 
@@ -50,11 +66,40 @@ Reuters於12月29日引述三名交易商指出，中國買方買進逾70萬公�
 
 來源：[PA通訊社／Evening Standard（AOL刊載）](https://www.aol.co.uk/articles/miliband-says-uk-government-cannot-083013000.html)（12月29日16:30）。
 
-## 第一級經濟數據與央行事件
+## 國際金融市場
 
-已核對的[紐約聯邦準備銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)及[Scotiabank財經日曆](https://www.scotiabank.com/ca/en/about/economics/economics-publications/post.other-publications.calendar-of-economic-release-dates.calendar-of-economic-release-dates--december-2026-.html)在本期晚間檢查區間內未顯示美國第一級發布批次。房價與地方景氣調查未列為第一級。
+### 美股（S01）
 
-D01｜俄羅斯12月製造業PMI：待查核。已有媒體報導，發布機構當期原文及發布時點尚待核對。[S&P Global PMI](https://www.spglobal.com/market-intelligence/en/solutions/products/pmi)
+AI資安疑慮與借貸成本上升壓抑科技股，美股四大指數全數收黑。12月29日紐約交易日，道瓊下跌25.98點、0.05%，收50,455.94點；那斯達克下跌154.30點、0.61%，收24,936.33點。半導體股跌勢較重，費城半導體指數下跌1.94%。
+
+來源：[鉅亨網美股盤後](https://m.cnyes.com/news/id/6708224)（台北時間12月30日05:55）；[Reuters收盤報導](https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/)及[AP收盤報導](https://apnews.com/article/stock-markets-ai-earnings-oil-cuba-8073a570b4d5bb0bf674b10c9cfafad6)核對指數收盤點數。
+
+### 美元指數（F01）
+
+美國進一步緊縮的預期持續支撐美元，市場等待利率政策線索。12月29日紐約尾盤，美元指數上漲0.36%，報106.76；此為主新聞所列尾盤報價，並非統一官方定盤價。
+
+來源：[鉅亨網紐約匯市](https://m.cnyes.com/news/id/6708182)（台北時間12月30日05:36）。
+
+### 美國10年期公債（B01）
+
+利率與明年財政赤字前景牽動美債，7年期公債標售需求偏弱也帶來壓力。12月29日紐約交易日尾段報導所列的10年期殖利率上升2.8個基點，報5.064%。報導未列逐筆報價時刻，不能視為統一收盤定盤值。
+
+來源：[The Economic Times完整報導](https://economictimes.indiatimes.com/world/business/us-bonds-why-are-10-year-2-year-treasury-yields-up-record-highs-in-2026/articleshow/137152398.cms)（更新：印度時間12月30日03:21:41，即台北時間05:51:41）。
+
+## 公開行情口徑與資料限制
+
+| 項目 | 交易日／時點與口徑 | 已核對水準 | 變動 |
+|---|---|---:|---:|
+| 道瓊工業指數 | 紐約12月29日現貨收盤 | 50,455.94點 | -25.98點（-0.05%） |
+| S&P 500 | 紐約12月29日現貨收盤 | 7,393.40點 | -25.57點（-0.34%） |
+| Nasdaq綜合指數 | 紐約12月29日現貨收盤 | 24,936.33點 | -154.30點（-0.61%） |
+| 費城半導體指數 | 紐約12月29日現貨收盤 | 9,634.80點 | -190.28點（-1.94%） |
+| 美元指數 | 紐約12月29日尾盤；主新聞正文口徑 | 106.76 | +0.36% |
+| 美國10年期公債殖利率 | 紐約12月29日交易日尾段報導；逐筆時刻未列 | 5.064% | +2.8個基點 |
+
+股指點數經鉅亨網與Reuters、AP可核對部分交叉確認；費半採鉅亨網盤後稿。鉅亨網將Nasdaq跌幅列為0.62%，Reuters列為0.61%；依同日收盤24,936.33點與下跌154.30點，前收為25,090.63點，跌幅約0.61497%，本稿採0.61%，不沿用不一致的小數位。此計算只核對股指百分比，未用於推算美債變動。
+
+美元正文尾盤報價為106.76、上漲0.36%；同篇另列台北05:30報價106.7943、上漲0.3404%，兩者時點與口徑不同，不混用。美債2.8個基點由主新聞直接提供；05:51:41為報導更新時刻，並非逐筆報價時間。較早Reuters／Mint盤中版本所列5.07%、上升3.6個基點未當作尾盤值；美國財政部固定期限殖利率與新聞即期指標口徑不同，亦未混用。
 
 ## 來源搜尋稽核
 
@@ -65,3 +110,16 @@ D01｜俄羅斯12月製造業PMI：待查核。已有媒體報導，發布機構
 | 鉅亨網 | 已直查頭條、國際政經與美股分類 | 1則（N05） | 採能源運輸報導，排除純盤勢及個股稿。 |
 | 官方機構 | 已重開財政部公告、核對美國發布日曆及PMI發布機構 | 1則（N01） | 財政部通知確認適用範圍與時程。俄羅斯PMI仍待核對發布機構當期原文。 |
 | 國外媒體 | 已查Reuters、美聯社、韓聯社及PA通訊社 | 4則（N02、N03、N04、N06） | 採可讀全文。古巴事件以英方當日新表態為主，同事件的其他報導不另占一則。 |
+
+### 清晨來源搜尋稽核
+
+| 來源 | 本次直接查閱 | 採用／未採用與限制 |
+|---|---|---|
+| 鉅亨網頭條、美股及外匯分類 | 已查入口、分類及兩篇完整市場稿 | 美股盤後05:55稿採S01；紐約匯市05:36稿採F01。兩篇均晚於常規05:30截止，依清晨補查採同一紐約交易日收盤／尾盤稿。 |
+| The Economic Times | 已開啟完整美債報導及更新時間 | 採B01，05:51:41更新；保留原文報價時刻未列的限制。利率與財政供給是債市主線，未把美元年度資金流原因一併套用。 |
+| Reuters／Mint | 已讀同日股票與債市全文 | 股票核對收盤數字；Mint債市稿更新為台北03:03，屬盤中版本，不採為尾盤主稿。MarketScreener較晚Reuters債市版本受會員限制，未以摘要替代全文。 |
+| AP | 已讀收盤與古巴事件完整報導 | 核對前三大股指收盤點數及隔夜外交後續；不重複占用N編號。 |
+| 美國官方及交叉日曆 | 已讀紐約Fed、BLS、BEA發布日曆與Scotiabank日曆 | 目前未取得需要新增的美國隔夜第一級發布結果。 |
+| S&P Global PMI | 已重查官方入口及搜尋當期俄羅斯發布 | 當期原文與發布時點仍未取得；D01保留待查核。 |
+
+已刊N01至N06與獨立潤飾沿用同日GitHub驗收版本。本次部分舊新聞原來源連線未成功，未據此改寫或重新選題。清晨新交內容為隔夜檢查及S01／F01／B01；市場與數據分開驗收。尚缺D01，不標示清晨完整正式稿。
