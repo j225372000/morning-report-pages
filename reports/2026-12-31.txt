@@ -34,6 +34,12 @@ S&P Global於台北時間12月30日14:00公布，俄羅斯12月服務業經季�
 
 來源：[義大利國家統計局發布原文](https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/)、[Reuters全文轉載](https://www.investing.com/news/economic-indicators/italy-business-confidence-rises-in-december-consumer-morale-unexpectedly-falls-5107154)、[製造業前值核對](https://live.euronext.com/en/financial-news/italy-business-confidence-rises-december-consumer-morale-unexpectedly-falls)。
 
+### D05｜法國11月求職登記資料：待查核
+
+12月30日的法國求職登記發布批次尚待完成原始資料、前值及修正值核對。
+
+來源：[Dares官方資料入口](https://dares.travail-emploi.gouv.fr/donnees/les-demandeurs-demploi-inscrits-pole-emploi-0)、[Dares發布日曆](https://dares.travail-emploi.gouv.fr/calendrier-des-parutions)、[交叉發布日曆](https://www.myfxbook.com/forex-economic-calendar/france/jobseekers-total)。
+
 ## 國際重大新聞
 
 ### N01｜沙烏地吉贊煉油廠油輪遭擊，民防解除當地警報
@@ -95,3 +101,5 @@ Reuters於12月30日公布調查，受訪者預估中國12月官方製造業採�
 | 國外媒體 | 已開啟Reuters、美聯社、韓聯社、EFE及Europa Press相關全文 | 5則主來源（N02–N06），部分另作查核 | 同一通訊社的轉載以一個來源計。中國PMI為數據公布前調查，明示預估。 |
 
 晚間數據檢查涵蓋台北時間12月30日11:00至23:30。另核對[紐約聯邦準備銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)與[財經發布日曆](https://finobird.com/calendar/economic/analysis/fomc-minutes-and-china-pmi-headline-year-end-calendar-2026-12-30/)。地方景氣調查、例行貨幣供給及房貸申請未列為第一級。
+
+23:30補查截至台北時間2026年12月30日23:31。D01–D04沿用已查核結果；D05法國求職登記原始資料待查核。
