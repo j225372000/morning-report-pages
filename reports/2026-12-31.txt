@@ -1,0 +1,97 @@
+# 2026-12-31 國際金融早報｜晚間正式稿
+
+## 第一級經濟數據與央行事件
+
+### D01｜俄羅斯12月服務業PMI降至47.6，新業務減幅擴大
+
+S&P Global於台北時間12月30日14:00公布，俄羅斯12月服務業經季節調整的商業活動指數由49.2降至47.6，連續兩個月低於50，降幅為2025年9月以來最大。整體民間部門綜合產出指數同批公布，由49.1降至48.9。發布稿未列前值修正，未取得可信的市場共識預期。
+
+服務業受訪企業反映客戶需求轉弱，新訂單降幅為四年來最大，就業減幅為半年來最大。投入成本漲幅及售價漲幅放緩，企業信心回升至三個月高點，但仍低於調查長期平均。調查期間為12月4日至21日。
+
+來源：[S&P Global發布原文](https://www.pmi.spglobal.com/Public/Home/PressRelease/7a97f8a48b7f47dab475b6f96a255e7a)、[Reuters](https://www.reuters.com/markets/europe/russias-services-sector-contracts-fastest-pace-since-september-2025-pmi-shows-2026-12-30/)、[發布日曆](https://finobird.com/calendar/economic/analysis/fomc-minutes-and-china-pmi-headline-year-end-calendar-2026-12-30/)。
+
+### D02｜西班牙12月CPI初估降至3.5%，核心年增率持平
+
+西班牙國家統計局於台北時間12月30日16:00公布，12月消費者物價指數（CPI）初估年增3.5%，低於11月的4.0%。車用燃料與潤滑油較上年同月走低的幅度擴大，套裝旅遊價格漲幅也較小。扣除未加工食品和能源的核心CPI年增率維持2.6%。
+
+供歐元區比較的調和消費者物價指數（HICP）年增率由4.1%降至3.4%，低於《華爾街日報》調查的3.6%。整體CPI月減0.2%，HICP月減0.3%。本次為初估，未列前值修正。未取得可信的西班牙國內CPI口徑共識預期。
+
+來源：[西班牙國家統計局發布原文](https://www.ine.es/dyngs/Prensa/en/adIPC1226.htm)、[EFE](https://efe.com/economia/2026-12-30/inflacion-modera-mes-diciembre/)、[華爾街日報](https://www.wsj.com/economy/global/spanish-inflation-cools-to-nine-month-low-on-lower-fuel-prices-8b856d5b)。
+
+### D03｜西班牙11月實質零售銷售年減0.9%，月增0.6%
+
+西班牙國家統計局12月30日公布，11月實質零售銷售經季節及日曆調整後年減0.9%，與修正後的10月持平，10月原報年減1.0%。11月月增0.6%，高於10月的0.3%。未取得可信的市場共識預期，本次為暫定結果。
+
+按月觀察，扣除加油站後的銷售增加0.5%，其中食品月增0.6%、其他商品月增0.4%。零售就業年增1.0%。經調整的銷售較上月回升，但仍低於上年同期。
+
+來源：[西班牙國家統計局11月發布](https://www.ine.es/dyngs/Prensa/ICM1126.htm)、[10月原發布](https://www.ine.es/dyngs/Prensa/en/ICM1026.htm)、[Europa Press](https://www.europapress.es/economia/macroeconomia-00338/noticia-ventas-comercio-minorista-bajan-09-noviembre-encadena-cinco-meses-caidas-20261230093403.html)、[發布日曆](https://www.ine.es/dynt3/Calendario/calenHTML.htm)。
+
+### D04｜義大利12月消費者信心降至89.8，企業信心回升
+
+義大利國家統計局12月30日公布，12月消費者信心指數由91.3降至89.8，低於Reuters調查中位數91.5，為2022年11月以來最低。民眾對整體經濟、個人狀況及未來情勢的評價均走弱，官方新聞稿未列消費者信心前值修正。
+
+企業綜合信心指數由93.9升至95.0，服務、零售及營建信心改善。製造業信心則由修正後的90.9降至90.4，前月原報91.1。企業整體信心的回升未延伸至製造業，亦與同月家庭信心走向不同。
+
+來源：[義大利國家統計局發布原文](https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/)、[Reuters全文轉載](https://www.investing.com/news/economic-indicators/italy-business-confidence-rises-in-december-consumer-morale-unexpectedly-falls-5107154)、[製造業前值核對](https://live.euronext.com/en/financial-news/italy-business-confidence-rises-december-consumer-morale-unexpectedly-falls)。
+
+## 國際重大新聞
+
+### N01｜沙烏地吉贊煉油廠油輪遭擊，民防解除當地警報
+
+英國海上貿易行動辦公室（UKMTO）通報，12月30日台北時間09:46，一艘油輪在沙烏地阿拉伯吉贊煉油廠遭不明物體擊中，船員安全，通報當時未發現環境影響。沙烏地民防部門已解除吉贊警報，未說明警報是否與油輪事件有關。
+
+葉門胡塞武裝另宣稱已攻擊沙烏地南部能源設施及延布附近的沙烏地阿美泵站，並要求撤離紅海沿岸7座沙烏地港口。相關設施損害及港口營運影響尚未確認。吉贊煉油廠設計處理量為每日40萬桶，紅海航線是荷姆茲海峽受阻之際波斯灣產油國的替代出口通道。
+
+來源：[鉅亨網](https://news.cnyes.com/news/id/6708768)（12月30日11:00）、[Reuters全文轉載](https://www.investing.com/news/commodities-news/saudi-arabia-lifts-jazan-alert-ukmto-says-tanker-hit-at-refinery-5107086)（12月30日17:48更新）。
+
+### N02｜比利時與荷蘭銀行延長網銀限制，部分服務仍待恢復
+
+比利時銀行Degroof Petercam與荷蘭銀行NIBC於12月30日連續第二天限制部分線上服務。Degroof Petercam表示，限制是預防措施，讓資訊團隊有時間完成安全檢查。NIBC前一天下午曾短暫恢復網銀，當天又因維護暫停儲蓄帳戶登入。
+
+荷蘭Ayvens已於前一晚恢復客戶網頁服務，手機應用程式仍待處理。服務地方政府、學校和醫院的BNG先前表示，問題預計會延續到週三。鉅亨網引述前一日情況指出，部分市政部門未能按時發放補助。各銀行恢復進度不同，延長限制本身不足以判定客戶資金受損。
+
+來源：[Reuters](https://www.reuters.com/technology/belgian-dutch-banks-continue-limit-services-due-cyber-threats-2026-12-30/)（12月30日17:33）、[鉅亨網](https://news.cnyes.com/news/id/6708622)（12月30日11:37）。
+
+### N03｜俄軍攻擊烏克蘭能源設施，短期停火前多地停電
+
+烏克蘭總統澤倫斯基12月30日表示，俄軍隔夜發射約55枚飛彈及近350架無人機，攻擊能源、供暖及供水設施，造成逾42萬戶斷電。基輔部分地區及其他4州的部分地區出現供電或供水中斷。俄國國防部稱行動針對軍事及能源目標，烏方未證實軍事設施遭擊中。
+
+俄烏原訂於12月30日至31日交換俘虜，雙方各交還700人，另安排自12月31日至1月2日短暫停火。美國斡旋促成節日期間的安排，雙方在持久和平協議的主要爭議上仍未取得突破。
+
+來源：[美聯社](https://apnews.com/article/d0b8232d8d353420dae9849ba5166116)（12月30日16:40）、[Reuters全文轉載](https://www.investing.com/news/commodities-news/russia-launches-around-55-missiles-and-350-drones-at-ukraine-zelenskiy-says-5107156)（12月30日17:54首發）。
+
+### N04｜南韓公平會否決Naver Financial換股併購Upbit母公司
+
+南韓公平交易委員會12月30日否決Naver Financial以換股方式併購Dunamu。依原方案，每股Dunamu約可換得2.54股Naver Financial股票，Dunamu將成為其全資子公司。Dunamu經營南韓交易平台Upbit，約占當地加密資產交易市場70%。
+
+公平會認為，合併將結合搜尋、線上支付與加密資產交易平台的既有優勢，也可能使業者在韓元穩定幣的流通及支付端提早取得優勢。委員會推翻審查人員原先附條件批准的建議，理由是行為補救難以及時監督並阻止排除競爭。雙方仍可透過商業協議合作。
+
+來源：[韓聯社](https://en.yna.co.kr/view/AEN20261230003500320)（12月30日11:00）、[鉅亨網](https://news.cnyes.com/news/id/6709041)（12月30日16:20）。
+
+### N05｜SK海力士將向ASML採購65.3億歐元曝光設備
+
+SK海力士12月30日表示，將在兩年內向荷蘭ASML採購價值65.3億歐元、約69.4億美元的深紫外光（DUV）微影設備，以因應人工智慧帶動的記憶體需求。設備將依生產計畫逐步引進，預計於2028年完成採購，並按各批設備收貨進度付款。
+
+SK海力士計畫於2027年初啟用南韓龍仁新廠，以因應資料中心晶片需求。公司表示，估計合約價款涵蓋新機、安裝與改裝，仍會隨交付時程和付款條件變動。Omdia分析師估計，此批設備約能支應每月20萬片晶圓的產能，此為外部估算。
+
+來源：[Reuters](https://www.reuters.com/world/asia-pacific/south-koreas-sk-hynix-acquire-duv-scanners-asml-69-billion-2026-12-30/)（12月30日16:11）、[鉅亨網](https://news.cnyes.com/news/id/6709364)（12月30日20:20）。
+
+### N06｜Reuters調查估中國官方製造業PMI仍低於50
+
+Reuters於12月30日公布調查，受訪者預估中國12月官方製造業採購經理人指數（PMI）為49.5，較11月49.4略升，仍低於50的榮枯線。若符合預估，將是連續3個月低於50。調查報導指出，成本偏高及內需疲弱仍壓抑製造業，半導體等高科技商品需求則支撐部分出口。
+
+同一報導另估，民間RatingDog製造業PMI將由11月的51.6降至51.1，該指數預定2027年1月4日發布。中國國家統計局預定12月31日公布官方製造業、非製造業和綜合PMI。兩項調查口徑不同，調查預估均有待正式發布核對。
+
+來源：[Reuters](https://www.reuters.com/markets/asia/chinas-factory-sector-expected-extend-declines-december-2026-12-30/)（12月30日）、[Reuters全文轉載](https://www.aol.com/articles/chinas-factory-sector-expected-extend-045004000.html)（12月30日12:54更新）。
+
+## 來源搜尋稽核
+
+新聞採稿區間為台北時間2026年12月30日11:00至20:34。六則全數納入。第一級數據另列，發布日期與新聞時間均依台北時間。
+
+| 來源類別 | 搜尋狀態 | 本期採用 | 採用與限制 |
+| --- | --- | --- | --- |
+| 鉅亨網 | 已直查頭條、國際政經與美股分類，開啟相關完整報導 | 1則主來源（N01），另作3則交叉核對（N02、N04、N05） | 排除一般個股、盤中行情及僅重述既有發展的報導。 |
+| 官方及統計機構 | 已查S&P Global、INE、Istat發布原文，並核對官方與交叉發布日曆 | D01–D04 | 實際值以發布機構為準。對於可取得的預期值，按同口徑列明來源。 |
+| 國外媒體 | 已開啟Reuters、美聯社、韓聯社、EFE及Europa Press相關全文 | 5則主來源（N02–N06），部分另作查核 | 同一通訊社的轉載以一個來源計。中國PMI為數據公布前調查，明示預估。 |
+
+晚間數據檢查涵蓋台北時間12月30日11:00至23:30。另核對[紐約聯邦準備銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)與[財經發布日曆](https://finobird.com/calendar/economic/analysis/fomc-minutes-and-china-pmi-headline-year-end-calendar-2026-12-30/)。地方景氣調查、例行貨幣供給及房貸申請未列為第一級。
