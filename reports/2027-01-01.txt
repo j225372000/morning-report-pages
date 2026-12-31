@@ -1,0 +1,67 @@
+# 2027-01-01 國際金融早報｜晚間正式稿
+
+採稿時段：2026-12-31 11:00–20:35（台北時間）。下列來源時間除另註外均為台北時間。
+
+## 第一級經濟數據與央行事件
+
+### D01｜美國每週初領失業救濟金人數
+
+待公布｜台北時間 2026-12-31 21:30｜[美國勞工部發布頁](https://oui.doleta.gov/unemploy/claims.asp) · [紐約聯準銀行發布日曆](https://www.newyorkfed.org/research/calendars/i-dec26)
+
+## 國際重大新聞
+
+### N01｜美國敲定精煉銅關稅，倫敦與紐約銅價盤中急升
+
+美國總統川普簽署公告，自2027年1月1日起對進口精煉銅課徵15%關稅，2028年1月1日提高至30%。適用品項包括陰極銅及部分未鍛造銅合金，銅礦、精礦和廢銅排除。符合條件的貿易夥伴產品用於出口製造時，可申請退稅，並須符合銅材冶煉與鑄造地等要求。
+
+關稅落地前，交易商已提前把銅運往美國。路透指出，美國2026年前10個月精煉銅與銅合金進口量已超過上一年度紀錄。公告後鉅亨網報導，倫敦金屬交易所銅價盤中一度漲8.5%，至每噸13,029.50美元，紐約商品交易所銅價一度漲18%。
+
+來源：[鉅亨網，2026-12-31 12:42](https://news.cnyes.com/news/id/6710123)、[白宮公告，美東 2026-12-30](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/)、[路透供應與措施明細，2026-12-31 16:11](https://www.reuters.com/world/us/what-do-trumps-new-copper-tariffs-cover-who-supplies-us-2026-12-31/)
+
+### N02｜中國通過金融法及兩項配套修法，加強銀行與跨境監管
+
+中國全國人大常委會通過《金融法》、修訂後的《銀行業監督管理法》，以及修改《中國人民銀行法》的決定，三項均自2027年4月1日起施行。《金融法》為金融機構、產品與服務及風險處置建立共同規範。路透引述三審稿指出，未經批准的境外機構及個人不得在中國境內提供金融產品或服務，損害中國公民或組織合法權益的境外金融活動也可能須負法律責任。
+
+銀行監管修法加強穿透式及數位化監管，並強化金融消費者保護。人行法修法則明確宏觀審慎管理目標，完善制度框架。
+
+來源：[新華社，2026-12-31 15:09](https://www.xinhuanet.com/politics/20261231/71eab9e4a0bf4a4085adbd739a88dcc2/c.html)、[路透，2026-12-31 16:38](https://www.reuters.com/world/china-passes-financial-sector-law-tighten-oversight-protect-investors-2026-12-31/)
+
+### N03｜中東供應風險升高，布蘭特與西德州原油期貨均漲逾6%
+
+台北時間12月31日19:30，布蘭特原油期貨上漲5.14美元、漲幅6.1%，報每桶89.46美元。美國西德州中級原油期貨上漲4.76美元、漲幅6.2%，報81.12美元，均為盤中報價。路透報導，油價先受沙烏地阿拉伯局勢推升，隨後在《紐約時報》報導美國考慮對伊朗採取新一輪軍事行動後擴大漲幅。美方尚未作出最終決定。
+
+盛寶銀行商品策略主管漢森指出，年末交易清淡可能放大漲幅。Phillip Nova分析師則指出，荷姆茲海峽航運受阻仍是主要供應風險。
+
+來源：[路透，2026-12-31 19:30 盤中報價](https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/)、[《衛報》即時報導，2026-12-31](https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates)
+
+### N04｜Xcel揭露AI資料中心供電合約，估新增資本支出約80億美元
+
+美國公用事業商Xcel Energy在申報文件中揭露，已與一家未具名的超大規模運算業者簽訂20年資料中心供電合約，估計需新增約80億美元資本支出。合約將以約4,400兆瓦新增發電資源支應，其中3,000兆瓦為自有資源，另外1,400兆瓦透過購電協議取得。
+
+依約，客戶須在合約期間承擔供應新增用電負載所衍生的成本，安排須符合適用監管要求。公司預計於2027年為供電合約及配套發電資源送件申請監管核准。
+
+來源：[Xcel Energy Form 8-K 全文，2026-12-31 19:03 刊載](https://www.streetinsider.com/SEC%2BFilings/Form%2B8-K%2BXCEL%2BENERGY%2BINC%2BFor%3A%2BDec%2B30/27529063.html)、[路透，2026-12-31 19:37](https://new.streetinsider.com/Reuters/Xcel%2BEnergy%2Bsigns%2BAI%2Bdata-center%2Bpower%2Bdeal%2Bwith%2Bhyperscaler%2C%2Bto%2Binvest%2B%248%2Bbillion/27529212.html)
+
+### N05｜黃循財稱新加坡連三年成長至少5%，提醒高成長難長期維持
+
+新加坡總理兼財政部長黃循財在新年談話中表示，儘管面臨能源價格上升與美國關稅等外部壓力，新加坡經濟已連續三年成長5%或以上。他同時指出，全球情勢仍不明朗，這個增速難以一直維持。
+
+新加坡2024年與2025年GDP分別成長5.3%及5%。貿工部11月將2026年成長預測由4.5%至5.5%上調至約6%，並預測2027年成長2.5%至4.5%。2026年第4季及全年GDP初估預定1月4日公布，約6%仍是先前的官方預測。
+
+來源：[新加坡《商業時報》，2026-12-31 18:00](https://www.businesstimes.com.sg/singapore/singapores-economy-has-performed-better-expected-pace-may-not-continue-indefinitely-pm-wong)、[新加坡總理公署，2026-12-31](https://www.pmo.gov.sg/newsroom/2027-new-year-message-by-pm-lawrence-wong/)、[路透，2026-12-31 18:03](https://www.reuters.com/world/asia-pacific/singapore-pm-says-economy-grew-faster-than-expected-despite-challenges-2026-12-31/)
+
+### N06｜俄烏跨年停火啟動，再交換700名戰俘
+
+俄羅斯與烏克蘭展開48小時跨年停火，並在12月31日各交還350名戰俘，當天共交換700人。雙方前一天也各交還350人。美聯社報導，美方期望透過短期停火及換俘建立互信。俄方表示，美方斡旋人員希望1月再促成俄烏代表於阿布達比會談，主要爭議仍未取得突破。
+
+烏克蘭副能源部長表示，能源人員仍在搶修停火前受損的設施。停火前的攻擊已使數十萬戶失去電力、供暖或自來水，換俘完成之際，烏克蘭仍面對冬季能源供應受損。
+
+來源：[美聯社，2026-12-31 15:45 首發](https://apnews.com/article/russia-ukraine-war-ceasefire-prisoner-exchange-bd174b4676c52a669054ea42af13f14a)、[路透，2026-12-31 18:35 報導](https://www.reuters.com/world/europe/russia-accuses-ukraine-violating-new-year-truce-700-pows-are-exchanged-2026-12-31/)
+
+## 來源搜尋稽核
+
+| 來源類別 | 搜尋狀態 | 符合採稿條件的主來源篇數 | 採用情形 | 其他來源處理 |
+| --- | --- | ---: | --- | --- |
+| 鉅亨網 | 直查[頭條](https://m.cnyes.com/news/cat/headline)、[國際政經](https://news.cnyes.com/news/cat/wd_macro)、美股及原物料 | 1 | N01 | 晶片設備與加州社群法報導的原始消息早於時段，本期未採。 |
+| 官方機構 | 直查白宮、紐約聯準銀行、新加坡總理公署及公開監管文件 | 1 | N04，另核對 D01、N01、N05 | 公告及日曆同時用來核對生效與發布時間。 |
+| 國外媒體 | 已查路透、美聯社、衛報、新加坡《商業時報》及新華社 | 4 | N02、N03、N05、N06 | 同事件報導用於核對。一般盤勢及缺少足夠新增事實的報導未列入。 |
