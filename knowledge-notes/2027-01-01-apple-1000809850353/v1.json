@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.2.0",
+  "note_id": "2027-01-01-apple-1000809850353",
+  "revision": 1,
+  "skill_commit": "6597ca49af5af6d4d910658e7946da10fcfb775a",
+  "mode": "general",
+  "title": "好策略，壞策略｜AI 時代的決策力：從找答案到做取捨",
+  "created_at": "2027-01-01T23:19:00+08:00",
+  "updated_at": "2027-01-01T23:29:00+08:00",
+  "language": "zh-TW",
+  "tags": [
+    "策略思考",
+    "AI 協作",
+    "決策",
+    "機會成本",
+    "認知偏誤"
+  ],
+  "general_domain": "management-work",
+  "related_domains": [
+    "technology-ai",
+    "psychology-behavior"
+  ],
+  "abstract": "好策略不是追求最多答案，而是在有限資源下釐清核心障礙、選定方向、做出取捨，並以協調一致的行動落實。AI 可協助創造選項、挑戰假設及分析，但人類須提供現實脈絡、判斷證據並承擔選擇。",
+  "sources": [
+    {
+      "id": "podcast",
+      "type": "other",
+      "title": "EP.685 《好策略，壞策略》讀後心得：答案愈多，決定為何更難",
+      "author": "瓦基、李海碩",
+      "url": "https://podcasts.apple.com/tw/podcast/id1532820533?i=1000809850353",
+      "published_date": "2026-12-29",
+      "accessed_date": "2027-01-01",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "私人 ASR，非官方校訂逐字稿；57:33.498、2,428 段、時間覆蓋率 99.65%；重要概念與主持人公開文字版交叉核對。個別語音誤辨不作直接引文。"
+    },
+    {
+      "id": "article",
+      "type": "web",
+      "title": "《好策略，壞策略》讀後心得：答案愈多，決定為何更難",
+      "author": "瓦基",
+      "url": "https://readingoutpost.com/good-strategy-bad-strategy/",
+      "published_date": "2026-12-29",
+      "accessed_date": "2027-01-01",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "主持人同一場訪談整理之六個體悟及後記；非逐字稿。"
+    },
+    {
+      "id": "related-note",
+      "type": "web",
+      "title": "AI 時代的簡報競爭力：從製作投影片轉向策略、表達與說服",
+      "author": null,
+      "url": "https://github.com/j225372000/morning-report-pages/blob/6597ca49af5af6d4d910658e7946da10fcfb775a/knowledge-notes/2026-12-19-apple-1000807307418/v1.json",
+      "published_date": null,
+      "accessed_date": "2027-01-01",
+      "language": "zh-TW",
+      "coverage": "complete",
+      "rights": "summary_only",
+      "locator": "既有主稿 v1.json，公開 GitHub 資料；引用概念連結，不作本集事實來源。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "summary",
+      "title": "一、快速掌握",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "level": 1,
+          "text": "核心洞見"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "article"
+          ],
+          "text": "資訊多寡不等於決策品質；策略的價值在於辨認關鍵障礙，以有限資源作出有理由的取捨，並落實為彼此支持的行動。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "level": 1,
+          "text": "內容概覽"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "text": "本集以魯梅特的策略著作為起點，主持人瓦基與李海碩討論 AI 普及後的決策難題。來賓從教育及工作經驗出發，主張當選項各有優劣時，先診斷問題、突破既有選項，再衡量可執行性。訪談亦談到用 AI 辨識盲點及扮演不同立場，並強調真實情境中的人際資訊不能只靠網路搜尋替代。選項增加之後，人類仍須衡量機會成本、現實條件和自身價值。AI 的價值應是讓人思考得更深入，而非省略思考；透過來回提問、查證與修正，才能提升決策品質。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "article"
+          ],
+          "text": "本筆記將這些觀念整合成兩個相連的任務：用 AI 擴大可行選項與檢視證據，再由人類依限制條件、機會成本及目標評估做決定；不把 AI 的建議等同於正確答案。"
+        }
+      ]
+    },
+    {
+      "id": "key_insights",
+      "title": "二、深入理解",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識解析"
+        },
+        {
+          "type": "table",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "columns": [
+            "觀念",
+            "決策意義"
+          ],
+          "rows": [
+            [
+              "診斷先於答案",
+              "掌握真正阻礙及現實限制，再尋找解法。"
+            ],
+            [
+              "選項重新組合",
+              "當兩難互有利弊，可嘗試設計兼具優點的替代方案。"
+            ],
+            [
+              "執行與資源",
+              "知道方法不等於具備實施條件，策略須能落地。"
+            ],
+            [
+              "機會成本",
+              "選擇一項方案，即放棄其他可能性；價值排序不能忽略。"
+            ],
+            [
+              "反向思考",
+              "利用不同立場的 AI 角色挑戰既有假設，再自行判斷。"
+            ]
+          ]
+        },
+        {
+          "type": "diagram",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "title": "好策略的核心結構",
+          "description": "依本集提及的魯梅特策略架構整理；不是單向不可逆流程，執行回饋也可能促使重新診斷。",
+          "layout": "flow",
+          "nodes": [
+            {
+              "label": "問題診斷",
+              "detail": "辨識關鍵障礙與限制。"
+            },
+            {
+              "label": "指導方針",
+              "detail": "選擇優先方向，決定哪些事情不做。"
+            },
+            {
+              "label": "一致行動",
+              "detail": "配置資源，讓措施互相支持。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "text": "訪談約 14 分鐘處以「系統三」描述 AI 加入人類的分析過程；約 48–53 分鐘處則談到應依不同決策情境選擇框架，AI 先釐清條件再提出分析，人類回應及判斷。這是受訪者分享的決策方法，不宣稱其為已獲普遍證實的認知模型。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "speaker_view",
+          "source_ids": [
+            "podcast",
+            "article"
+          ],
+          "text": "約 40–46 分鐘處，來賓談到藉由不同立場的 AI 角色辨識自身盲點，也強調實際接觸不同背景的人，能補足網路資料不容易反映的在地脈絡。兩者應相互補充，不宜把 AI 角色扮演當作真實利害關係人的意見。"
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "延伸分析"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "article"
+          ],
+          "text": "可執行性是好策略的必要條件之一，但不是充分條件：一個容易執行卻無法解決根因的方案仍可能是壞策略。對於重大決策，應要求決策依據可追溯、替代方案具備相同比較基準，並先測試最可能造成失敗的假設。"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "article"
+          ],
+          "text": "反方 AI 不等於獨立證據。若模型依據相同資料與訓練偏誤，角色扮演可能僅創造多樣文字，而非真正獨立的觀點。應搭配權威資料、實際利害關係人與反向證據，辨別意見與事實。"
+        },
+        {
+          "type": "diagram",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "article"
+          ],
+          "title": "人與 AI 的循環決策",
+          "description": "原創應用框架：人先定義條件，AI 提問與形成選項，人核實並取捨，再以行動結果修正問題。",
+          "layout": "flow",
+          "nodes": [
+            {
+              "label": "人類：定義條件",
+              "detail": "確認問題、目標、硬性限制與價值排序。"
+            },
+            {
+              "label": "AI：追問與產生方案",
+              "detail": "要求補問資訊、提出可行替代方案與其代價。"
+            },
+            {
+              "label": "人類：查證與取捨",
+              "detail": "核對關鍵事實，說明犧牲哪些選項及原因。"
+            },
+            {
+              "label": "人類：落實與回饋",
+              "detail": "指定最小可驗證行動及停損、修正條件。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "三、知識轉化",
+      "status": "complete",
+      "reason": null,
+      "blocks": [
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識應用"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "text": "以導入工作用 AI 工具為例，不宜直接選擇功能最多的平台。若核心障礙是資料正確性與作業成本，先將不可外送的資料、現有環境及查核要求設為硬性限制；優先比較流程簡化、錯誤率、維護成本，再透過小規模實測決定是否擴大。"
+        },
+        {
+          "type": "list",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "items": [
+            "先問：我真正想改善的是什麼？成功要如何衡量？",
+            "要求 AI 對問題提出至少一種反面解釋，找出未經證實的假設。",
+            "比較可行選項的代價、效益、風險與不可妥協條件。",
+            "選擇最小可驗證的下一步；設定停止或擴大的條件。"
+          ],
+          "ordered": true
+        },
+        {
+          "type": "reflection_prompts",
+          "origin": "ai_analysis",
+          "source_ids": [],
+          "title": "下一次做決策前，先問自己",
+          "prompts": [
+            "我現在是在解決真正的問題，還是最容易描述的症狀？",
+            "有沒有一項沒想到的替代方案，能讓我少犧牲重要價值？",
+            "如果只能選一個方向，我願意放棄什麼？",
+            "哪些事實或結果會讓我改變目前的選擇？"
+          ]
+        },
+        {
+          "type": "heading",
+          "origin": "editorial",
+          "source_ids": [],
+          "level": 1,
+          "text": "知識連結"
+        },
+        {
+          "type": "paragraph",
+          "origin": "ai_analysis",
+          "source_ids": [
+            "related-note"
+          ],
+          "text": "與既有 AI 簡報競爭力筆記互補：AI 讓製作與整理的成本下降，人類的差異化在於洞察、選擇、說服，以及提出能支持實際決策的證據。策略架構能先回答該解決哪個問題，簡報架構再將理由清楚傳遞。"
+        },
+        {
+          "type": "link",
+          "origin": "editorial",
+          "source_ids": [
+            "related-note"
+          ],
+          "label": "延伸閱讀：AI 時代的簡報競爭力",
+          "url": "https://github.com/j225372000/morning-report-pages/blob/6597ca49af5af6d4d910658e7946da10fcfb775a/knowledge-notes/2026-12-19-apple-1000807307418/v1.json"
+        }
+      ]
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "issues": [],
+    "checks": {
+      "source_integrity": "pass",
+      "facts_and_quotes": "pass",
+      "mode_coverage": "pass",
+      "analysis_attribution": "pass",
+      "language_and_structure": "pass",
+      "rights_and_privacy": "pass"
+    }
+  },
+  "distribution": {
+    "public_web": "eligible",
+    "notion": "eligible",
+    "reason": null
+  }
+}
