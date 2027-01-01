@@ -1,0 +1,67 @@
+# 2027-01-02 國際金融早報｜晚間正式稿
+
+採稿時段：2027-01-01 11:00–20:33（台北時間）。有實質增量的報導另列更新時間。來源時間除另註外均為台北時間。
+
+## 第一級經濟數據與央行事件
+
+本期晚間檢查區間為2027-01-01 11:00–23:30。已核對的主要經濟體發布日曆未列適用的第一級數據或利率決策。南韓出口屬貿易數據，本期因大幅超出預期及半導體出貨創高，列入重大新聞。
+
+來源：[美國主要聯邦經濟指標發布日曆](https://statspolicy.gov/assets/fcsm/files/docs/OMB_pfei_schedule_release_dates_cy2027.pdf#page=4) 、[美國勞工統計局日曆](https://www.bls.gov/schedule/2027/01_sched.htm) 、[Eurostat日曆](https://ec.europa.eu/eurostat/documents/d/main/eurostat-calendar-a4-2027#page=1) 、[S&P Global PMI發布日曆](https://www.pmi.spglobal.com/Public/Home/PDF/UK_Rel_Dates#page=2) 、[財經日曆交叉核對](https://www.kvbfx.net/en/insights/economic-calendar-2026-12-28)
+
+## 國際重大新聞
+
+### N01｜印度央行公布優惠換匯資金流入達1,668.8億美元
+
+印度央行1月1日公布，優惠外匯換匯方案累計收到1,668.8億美元。路透引述央行資料，已於8月底結束的非居民外幣存款管道流入1,329.8億美元，另兩項境外商業借款及境外外幣借款管道分別流入224.3億及114.8億美元。總額與各分項依原發布精度列示，相加略有差異。
+
+這項措施於2026年6月公布，讓銀行及國營企業籌集海外資金時能以較低成本避險，並用於支撐國際收支與盧比。部分於年底前募集資金的換匯安排仍在處理，央行將在2027年1月15日後公布最終累計金額。
+
+來源：[路透全文，2027-01-01 19:26](https://www.reuters.com/world/india/india-rbi-receives-16688-billion-under-concessional-forex-swap-schemes-2027-01-01/)
+
+### N02｜美宣布提高加拿大汽車關稅，加拿大總理將評估回應
+
+美國白宮宣布，加拿大乘用車進口關稅將從25%提高至35%，加拿大核心汽車零件也將適用35%從價稅。符合《美墨加協定》優惠資格的乘用車與核心零件，僅就非美國成分價值課稅。新稅率將在美國商務部於《聯邦公報》刊出通知後一週內生效。
+
+加拿大總理卡尼表示，加方認為措施違反美國在貿易協定下的義務，正評估影響，若措施實施，將採取適當行動。他指出，加稅會打亂北美汽車供應鏈、提高成本並削弱競爭力。
+
+來源：[路透全文，台北2027-01-01 05:45首發、17:48更新](https://uk.marketscreener.com/news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-ce7959d9dd88f620) 、[美國白宮說明，美東2026-12-31](https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/) 、[加拿大總理聲明，當地2026-12-31](https://www.pm.gc.ca/en/news/statements/2026/12/31/statement-prime-minister-carney-proposed-us-auto-tariffs)
+
+### N03｜中國商務部稱將反制美國連網車輛新法
+
+中國商務部1月1日表示，將對美國限制中國汽車進入其市場的新法採取反制，具體措施將在適當時候公布。美國總統川普已於美東2026年12月30日簽署《連網車輛安全法》。路透報導，禁令至少延續至2042年，美國商務部可延長限制。
+
+鉅亨網引述路透指出，美國車廠支持立法，理由是中國車廠競爭可能影響市占率及製造業就業。中方先前曾就車廠支持立法約見通用汽車等業者，警告此事可能影響雙邊貿易關係。
+
+來源：[鉅亨網全文，2027-01-01 14:10](https://news.cnyes.com/news/id/6711137) 、[路透全文，2027-01-01 13:01](https://new.streetinsider.com/Reuters/China%2Bvows%2Bcountermeasures%2Bover%2BUS%2Blaw%2Bbanning%2BChinese%2Bcars/27531868.html) 、[白宮簽署公告](https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/)
+
+### N04｜南韓12月出口年增103.3%，半導體出貨刷新紀錄
+
+南韓產業通商部公布，2026年12月出口年增103.3%，至1,413億美元，創單月紀錄，連續19個月成長。出口增幅高於11月的100.3%及路透調查預期的87.9%。半導體出口增258.5%至744.5億美元，受人工智慧基礎設施投資需求及年底集中出貨帶動，同樣創單月新高。
+
+全年出口增68.2%至1兆1,931億美元，首度突破1兆美元。韓聯社在更新報導中指出，南韓全年對美貿易順差為1,444億美元，超過2024年先前高點556億美元，對中國也錄得655億美元順差，為四年來首見。
+
+來源：[韓聯社補充雙邊貿易全文，2027-01-01 13:39](https://en.yna.co.kr/view/AEN20270101001453320?section=k-biz%2Findex) 、[南韓產業通商部原始統計，2027-01-01 10:00](https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1f9c3c1c10b8ae0e72679c5f1f729af3#page=1) 、[路透調查與實際數據](https://www.reuters.com/world/asia-pacific/south-korea-exports-post-best-year-more-than-half-century-ai-boom-2027-01-01/)
+
+### N05｜紐約州人工智慧安全法生效，設重大事故通報義務
+
+紐約州人工智慧安全法於2027年1月1日生效。州長霍楚表示，在州內營運的前沿人工智慧模型開發商須在確認重大安全事故後72小時內向州政府通報，推出新模型或有重大變更的模型時，也須公開透明度報告。
+
+年總營收連同關係企業超過5億美元的大型開發商，另須建立並公布安全框架，按季提交災難性風險評估，並向州監管辦公室登記。路透報導，州檢察長可因大型開發商未依規定申報或作不實陳述提起民事訴訟，初犯最高罰100萬美元，再犯最高300萬美元。
+
+來源：[路透全文，2027-01-01 19:10](https://www.reuters.com/legal/litigation/new-yorks-ai-safety-law-takes-effect-requiring-developers-report-critical-2027-01-01/) 、[紐約州政府立法說明](https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models)
+
+### N06｜俄烏互指跨年停火遭違反，後續停火安排仍受考驗
+
+美聯社1月1日報導，烏克蘭參謀總部稱，跨年停火開始後，俄方攻擊已造成6人死亡、15人受傷，並指俄方違反停火逾5,700次。俄羅斯國防部則指烏方違反停火逾4,000次，雙方就停火執行情況各有說法。
+
+這次停火由美國斡旋，是華府推動俄烏談判少數已落實的安排之一。美聯社指出，先前耶誕節停火期間雙方也互控違規，停火期滿後恢復攻擊。下一輪暫停交火預定於1月6日至8日實施，以配合東正教耶誕節。 美聯社同時指出，烏克蘭近期仍對俄羅斯石油部門發動遠程攻擊，本次報導未提供產量或出口變動。
+
+來源：[美聯社全文](https://apnews.com/article/russia-ukraine-war-new-year-ceasefire-kyiv-fb1f9355495cc735fd996a8810320e53) 、[Winnipeg Free Press刊載時間，2027-01-01 18:38](https://www.winnipegfreepress.com/world/2027/01/01/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations)
+
+## 來源搜尋稽核
+
+| 來源類別 | 搜尋狀態 | 符合採稿條件的主來源篇數 | 採用情形 | 其他來源處理 |
+| --- | --- | --- | --- | --- |
+| 鉅亨網 | 直查[頭條](https://m.cnyes.com/news/cat/headline)及[國際政經](https://news.cnyes.com/news/cat/wd_macro) | 1 | N03 | 台股個股、一般企業新聞、新年談話綜述及前期已收的簽署消息未採。 |
+| 官方機構 | 查白宮、加拿大總理辦公室、南韓產業通商部、紐約州政府及統計發布日曆 | 0 | 核對N02至N05及第一級數據檢查範圍 | 舊公告用於核對措施內容。南韓統計原始公告早於主採稿窗，其後採雙邊貿易有實質增量的韓聯社全文。 |
+| 國外媒體 | 開啟路透、美聯社、韓聯社、彭博等來源 | 5 | N01、N02、N04–N06 | 同源轉載僅用於取得全文或時間。加拿大車關稅採納含加拿大總理回應的更新版。加拿大從價稅與中國連網車輛禁令分屬不同政策。未採純盤勢、舊聞重述及缺乏時段內實質新進展的評論。 |
